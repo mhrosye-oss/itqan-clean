@@ -1,0 +1,98 @@
+<?php
+namespace App\Filament\Pages;
+
+use App\Models\Setting;
+use Filament\Forms\Components\Section;
+use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\Grid;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Notifications\Notification;
+use Filament\Pages\Page;
+use Filament\Schemas\Schema;
+
+class NotificationSettings extends Page implements HasForms
+{
+    use InteractsWithForms;
+
+    // v4 signatures
+    protected static string|\UnitEnum|null $navigationGroup = 'الإعدادات';
+    protected static ?string $navigationLabel = 'إعدادات الإشعارات';
+    protected static ?string $title = 'إدارة إشعارات التطبيق (FCM)';
+    protected static ?string $slug = 'notification-settings';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-bell';
+    protected static ?int $navigationSort = 10;
+
+    // non-static في v4
+    protected string $view = 'filament.pages.notification-settings';
+
+    public ?array $data = [];
+
+    public function mount(): void
+    {
+        $this->form->fill([
+            'global_enabled'  => Setting::get('push_notifications_enabled', '1') === '1',
+            'task_alerts'     => Setting::get('push_task_alerts_enabled', '1') === '1',
+            'whisper_alerts'  => Setting::get('push_whisper_alerts_enabled', '1') === '1',
+            'circle_alerts'   => Setting::get('push_circle_alerts_enabled', '1') === '1',
+        ]);
+    }
+
+    // ✅ التوقيع الصحيح لـ v4: Schema بدل Form
+    public function form(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                Section::make('التحكم العام')
+                    ->description('تشغيل أو إيقاف جميع الإشعارات في التطبيق بضغطة واحدة.')
+                    ->schema([
+                        Toggle::make('global_enabled')
+                            ->label('تفعيل الإشعارات للتطبيق بالكامل')
+                            ->helperText('إذا تم إيقافه، لن يتم إرسال أي إشعار لأي مستخدم.')
+                            ->default(true)
+                            ->onColor('success')
+                            ->offColor('danger'),
+                    ]),
+                Section::make('أنواع الإشعارات')
+                    ->description('تحكم في الإشعارات التي تصل للمستخدمين حسب نوعها.')
+                    ->schema([
+                        Grid::make(2)->schema([
+                            Toggle::make('task_alerts')
+                                ->label('إشعارات المهام (إسناد مهمة جديدة)')
+                                ->default(true)->onColor('success'),
+                            Toggle::make('whisper_alerts')
+                                ->label('إشعارات الهمسات (رسالة من القائد)')
+                                ->default(true)->onColor('success'),
+                            Toggle::make('circle_alerts')
+                                ->label('إشعارات أحداث الدائرة (دعوات، انضمام)')
+                                ->default(true)->onColor('success'),
+                        ]),
+                    ]),
+            ])
+            ->statePath('data');
+    }
+
+    public function save(): void
+    {
+        $data = $this->form->getState();
+
+        Setting::set('push_notifications_enabled',  $data['global_enabled'] ? '1' : '0');
+        Setting::set('push_task_alerts_enabled',    $data['task_alerts'] ? '1' : '0');
+        Setting::set('push_whisper_alerts_enabled', $data['whisper_alerts'] ? '1' : '0');
+        Setting::set('push_circle_alerts_enabled',  $data['circle_alerts'] ? '1' : '0');
+
+        Notification::make()
+            ->title('تم حفظ الإعدادات بنجاح')
+            ->success()
+            ->send();
+    }
+
+
+    protected function getHeaderWidgets(): array
+    {
+        return [
+            \App\Filament\Widgets\NotificationStatsWidget::class,
+        ];
+    }
+
+}

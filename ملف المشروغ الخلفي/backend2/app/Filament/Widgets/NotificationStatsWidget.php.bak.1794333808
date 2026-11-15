@@ -1,0 +1,38 @@
+<?php
+namespace App\Filament\Widgets;
+
+use Filament\Widgets\StatsOverviewWidget as BaseWidget;
+use Filament\Widgets\StatsOverviewWidget\Stat;
+use Illuminate\Support\Facades\DB;
+
+class NotificationStatsWidget extends BaseWidget
+{
+    protected static ?string $pollingInterval = '30s';
+
+    protected function getStats(): array
+    {
+        $devicesCount = DB::table('app_user_push_installations')->count();
+        $activeTodayCount = DB::table('app_user_push_installations')
+            ->whereDate('last_seen_at', now()->today())
+            ->count();
+        $androidCount = DB::table('app_user_push_installations')
+            ->where('platform', 'android')->count();
+        $iosCount = DB::table('app_user_push_installations')
+            ->where('platform', 'ios')->count();
+
+        return [
+            Stat::make('الأجهزة المسجلة', $devicesCount)
+                ->description('إجمالي الأجهزة المتصلة بـ FCM')
+                ->descriptionIcon('heroicon-m-device-phone-mobile')
+                ->color('primary'),
+            Stat::make('نشطة اليوم', $activeTodayCount)
+                ->description('أجهزة فُتح فيها التطبيق اليوم')
+                ->descriptionIcon('heroicon-m-bolt')
+                ->color('success'),
+            Stat::make('Android / iOS', $androidCount . ' / ' . $iosCount)
+                ->description('توزيع المنصات')
+                ->descriptionIcon('heroicon-m-chart-pie')
+                ->color('info'),
+        ];
+    }
+}

@@ -1,0 +1,128 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\AppAuthController;
+use App\Http\Controllers\Api\KhatmahApiController;
+use App\Http\Controllers\Api\HifzApiController;
+use App\Http\Controllers\Api\WaqfApiController;
+use App\Http\Controllers\Api\ContributorApiController;
+
+Route::prefix('v1')->group(function () {
+
+    Route::get('/health', function () {
+        return response()->json([
+            'success' => true,
+            'service' => 'Itqan API',
+            'version' => '1.0',
+        ]);
+    });
+
+    // Authentication
+    Route::post('/auth/register', [AppAuthController::class, 'register'])
+        ->middleware('throttle:10,1');
+
+    Route::post('/auth/login', [AppAuthController::class, 'login'])
+        ->middleware('throttle:10,1');
+
+    // Public contributor directory
+    Route::get('/contributors', [ContributorApiController::class, 'index']);
+
+    // Protected application services
+    Route::middleware('app.user')->group(function () {
+
+        Route::get('/auth/me', [AppAuthController::class, 'me']);
+        Route::post('/auth/logout', [AppAuthController::class, 'logout']);
+
+        // Group Khatmah
+        Route::post('/khatmahs', [KhatmahApiController::class, 'create'])
+            ->middleware('throttle:10,1');
+
+        Route::post('/khatmahs/join', [KhatmahApiController::class, 'join'])
+            ->middleware('throttle:20,1');
+
+        // Hifz challenges
+        Route::post('/hifz/challenges', [HifzApiController::class, 'create'])
+            ->middleware('throttle:10,1');
+
+        Route::post('/hifz/join', [HifzApiController::class, 'join'])
+            ->middleware('throttle:20,1');
+
+        // Waqf statistics
+        Route::get('/waqf/stats', [WaqfApiController::class, 'stats']);
+
+        Route::post('/waqf/activity', [WaqfApiController::class, 'addActivity'])
+            ->middleware('throttle:60,1');
+
+        // Contributor registration
+        Route::post('/contributors', [ContributorApiController::class, 'store'])
+            ->middleware('throttle:5,1');
+    });
+});
+
+
+// ITQAN_GAMIFICATION_TASKS_API_V1
+use App\\Http\\Controllers\\Api\\GamificationTaskController;
+
+Route::prefix('v1/gamification')
+    ->middleware('app.user')
+    ->group(function () {
+        Route::get('/tasks', [GamificationTaskController::class, 'index']);
+    });
+// END ITQAN_GAMIFICATION_TASKS_API_V1
+
+
+// ITQAN_GAMIFICATION_JOURNEY_API_V1
+use App\\Http\\Controllers\\Api\\GamificationJourneyController;
+
+Route::prefix('v1/gamification')
+    ->middleware('app.user')
+    ->group(function () {
+        Route::get('/journey', [GamificationJourneyController::class, 'index']);
+    });
+// END ITQAN_GAMIFICATION_JOURNEY_API_V1
+
+
+// ITQAN_GAMIFICATION_ACHIEVEMENTS_API_V1
+use App\\Http\\Controllers\\Api\\GamificationAchievementController;
+
+Route::prefix('v1/gamification')
+    ->middleware('app.user')
+    ->group(function () {
+        Route::get('/achievements', [GamificationAchievementController::class, 'index']);
+    });
+// END ITQAN_GAMIFICATION_ACHIEVEMENTS_API_V1
+
+
+// ITQAN_GAMIFICATION_STREAK_API_V1
+use App\\Http\\Controllers\\Api\\GamificationStreakController;
+
+Route::prefix('v1/gamification')
+    ->middleware('app.user')
+    ->group(function () {
+        Route::get('/streak', [GamificationStreakController::class, 'index']);
+    });
+// END ITQAN_GAMIFICATION_STREAK_API_V1
+
+
+// ITQAN_GAMIFICATION_REFERRALS_API_V1
+
+Route::prefix('v1/gamification/referrals')->group(function () {
+    Route::post('/visit', [
+        \\App\\Http\\Controllers\\Api\\GamificationReferralController::class,
+        'visit'
+    ])->middleware('throttle:20,1');
+
+    Route::middleware('app.user')->group(function () {
+        Route::get('/', [
+            \\App\\Http\\Controllers\\Api\\GamificationReferralController::class,
+            'index'
+        ]);
+
+        Route::post('/attribute', [
+            \\App\\Http\\Controllers\\Api\\GamificationReferralController::class,
+            'attribute'
+        ])->middleware('throttle:10,1');
+    });
+});
+
+// END ITQAN_GAMIFICATION_REFERRALS_API_V1

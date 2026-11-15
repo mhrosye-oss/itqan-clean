@@ -1,0 +1,85 @@
+{
+  "completed": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+  "failed": [],
+  "modified_files": [
+    "lib/app.dart",
+    "lib/core/services/auth_service.dart",
+    "lib/features/auth/screens/login_screen.dart",
+    "lib/features/itqan_journey/data/journey_auth_api.dart",
+    "lib/features/circles/application/circle_context_provider.dart",
+    "lib/features/circles/data/circle_api_service.dart",
+    "lib/features/circles/data/circles_api.dart",
+    "lib/features/circles/domain/circle_models.dart",
+    "lib/features/circles/domain/circles_providers.dart",
+    "lib/features/circles/presentation/circle_community_features_screen.dart",
+    "lib/features/circles/presentation/circle_lessons_screen.dart",
+    "lib/features/circles/presentation/circle_leader_dashboard_screen.dart",
+    "lib/features/circles/presentation/circle_dashboard_screen.dart",
+    "lib/features/circles/presentation/owner_dashboard_screen.dart",
+    "lib/features/circles/presentation/screens/members/circle_members_screen.dart",
+    "lib/features/circles/presentation/notification_circle_members_screen.dart",
+    "lib/features/circles/presentation/widgets/task_tile.dart",
+    "lib/features/circles/presentation/my_tasks_screen.dart",
+    "lib/features/mushaf/mushaf_page_screen.dart",
+    "lib/features/circles/data/models/circle_task.dart",
+    "pubspec.yaml",
+    "pubspec.lock",
+    "test/unit/auth_service_test.dart",
+    "test/unit/circles/circle_models_test.dart",
+    "test/unit/circles/circle_api_service_test.dart",
+    "test/unit/circles/direct_invitation_api_test.dart",
+    "test/unit/circles/circles_v2_test.dart"
+  ],
+  "flutter_analyze": {
+    "command": "flutter analyze lib",
+    "errors": 0,
+    "warnings": 0,
+    "result": "passed"
+  },
+  "tests": {
+    "command": "flutter test",
+    "passed": 231,
+    "failed": 0
+  },
+  "recent_fixes": {
+    "red_screen": {
+      "automated_reproduction_test": "passed",
+      "fix": "Moved the dua request TextEditingController into the dialog State lifecycle and guarded async screen updates with mounted checks."
+    },
+    "whisper_templates": {
+      "fixed": true,
+      "details": "Supports both template endpoints, nested data/templates response envelopes, and text_ar/text/content/message/body/title."
+    },
+    "task_card": {
+      "fixed": true,
+      "details": "Parses and displays target_type, progress, and evidence_required; completion submits the validated evidence_url."
+    },
+    "deep_linking": {
+      "fixed": true,
+      "details": "member_role_changed opens the circle members screen when circle_uuid is present; ownership_transferred opens HomeScreen."
+    }
+  },
+  "apk_build": {
+    "ran": true,
+    "result": "passed",
+    "path": "build/app/outputs/flutter-apk/app-release.apk",
+    "size_mb": 90.3
+  },
+  "device_test": {
+    "manual_ui_test": false,
+    "connected_device": "SM G998U",
+    "automated_dua_flow": "passed",
+    "physical_device_dua_flow": "not verified",
+    "red_screen_device_confirmation": false
+  },
+  "notes": [
+    "المهمة 4: لم يوجد استدعاء /users/search؛ تدفق البحث الموجود يستخدم /circles/{uuid}/search-user ويحلل data كقائمة.",
+    "قوالب الهمسات: أضيف دعم endpoint البديل وبنى الاستجابة المتداخلة وحقول النص البديلة؛ لم يُختبر الاتصال بالخادم البعيد.",
+    "المهمة 13: واجهة الدراسة تستدعي GET /circles/{uuid}/study-sessions.",
+    "المهمة 14: تسجيل Google يرسل Firebase ID token إلى auth/firebase ويحفظ جلسة الخادم.",
+    "تم اختبار مسارات API الجديدة باستخدام mocks؛ لم تُختبر على الخادم البعيد.",
+    "اختبار واجهة آلي يحاكي إرسال طلب دعاء ثم إعادة تحميل القائمة، ولم يرصد استثناء Flutter.",
+    "سجل Android المرسل لا يحتوي stack trace لخطأ Flutter؛ أظهر الاختبار الآلي لمسار إرسال الدعاء وإعادة تحميل القائمة عدم وجود استثناء، لكن التأكيد على الجهاز لم يُجرَ.",
+    "تم بناء APK release بنجاح؛ لم يُثبت على الجهاز ولم يُختبر تسليم إشعارات FCM من الخادم."
+  ]
+}

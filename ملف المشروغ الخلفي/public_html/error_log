@@ -1,0 +1,4 @@
+[05-Nov-2026 22:40:11 UTC] PHP Warning:  Undefined variable $host in Standard input code on line 10
+[05-Nov-2026 22:40:11 UTC] PHP Warning:  Undefined variable $dbname in Standard input code on line 11
+[05-Nov-2026 22:40:11 UTC] PHP Warning:  Undefined variable $username in Standard input code on line 12
+[05-Nov-2026 22:40:11 UTC] PHP Warning:  Undefined variable $password in Standard input code on line 13
