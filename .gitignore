@@ -25,3 +25,5 @@ ios/.symlinks/
 # Generated files
 *.freezed.dart
 *.g.dart
+
+android/replay_pid*.log

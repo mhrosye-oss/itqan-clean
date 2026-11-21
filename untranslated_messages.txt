@@ -1,0 +1,14 @@
+"bn": 107 untranslated message(s).
+"en": 1 untranslated message(s).
+"es": 116 untranslated message(s).
+"fr": 6 untranslated message(s).
+"hi": 116 untranslated message(s).
+"id": 116 untranslated message(s).
+"tr": 116 untranslated message(s).
+"ur": 116 untranslated message(s).
+"uz": 116 untranslated message(s).
+
+To see a detailed report, use the untranslated-messages-file option in the l10n.yaml file:
+untranslated-messages-file: desiredFileName.txt
+
+This will generate a JSON format file containing all messages that need to be translated.

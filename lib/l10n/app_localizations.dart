@@ -354,6 +354,36 @@ abstract class AppLocalizations {
   /// **'إعادة المحاولة'**
   String get recitationRetry;
 
+  /// No description provided for @expected_text_label.
+  ///
+  /// In ar, this message translates to:
+  /// **'النص المتوقع'**
+  String get expected_text_label;
+
+  /// No description provided for @retry_button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get retry_button;
+
+  /// No description provided for @save_progress_button.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ التقدم'**
+  String get save_progress_button;
+
+  /// No description provided for @progress_saved_message.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ التقدم'**
+  String get progress_saved_message;
+
+  /// No description provided for @transcript_label.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص التفريغ'**
+  String get transcript_label;
+
   /// No description provided for @recitationNextAyah.
   ///
   /// In ar, this message translates to:
@@ -509,6 +539,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إتقان التجويد'**
   String get progressTajweedMastery;
+
+  /// No description provided for @teacher_home_title.
+  ///
+  /// In ar, this message translates to:
+  /// **'شاشة المعلم'**
+  String get teacher_home_title;
 
   /// No description provided for @settingsTitle.
   ///

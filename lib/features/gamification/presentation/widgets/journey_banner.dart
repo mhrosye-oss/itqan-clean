@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:itqan/core/services/auth_service.dart';
 import 'package:itqan/features/auth/screens/login_screen.dart';
-import 'package:itqan/shared/widgets/itqan_points_icon.dart';
 import '../../../itqan_journey/application/itqan_journey_provider.dart';
 import '../../../itqan_journey/world/presentation/itqan_world_screen.dart';
+import '../../../../core/theme/colors.dart';
 
 class JourneyBanner extends ConsumerStatefulWidget {
   const JourneyBanner({super.key});
@@ -16,7 +16,6 @@ class JourneyBanner extends ConsumerStatefulWidget {
 
 class _JourneyBannerState extends ConsumerState<JourneyBanner>
     with WidgetsBindingObserver {
-  bool _authChecked = false;
   bool _isGuest = true;
   bool _checkingSession = false;
 
@@ -48,7 +47,6 @@ class _JourneyBannerState extends ConsumerState<JourneyBanner>
       final authenticated = token != null && token.trim().isNotEmpty;
       if (!mounted) return;
       setState(() {
-        _authChecked = true;
         _isGuest = !authenticated;
       });
       if (!authenticated) return;
@@ -61,7 +59,6 @@ class _JourneyBannerState extends ConsumerState<JourneyBanner>
     } catch (_) {
       if (mounted) {
         setState(() {
-          _authChecked = true;
           _isGuest = true;
         });
       }
@@ -70,7 +67,6 @@ class _JourneyBannerState extends ConsumerState<JourneyBanner>
     }
   }
 
-  /// المستخدم غير المسجل: عند الضغط على «ابدأ رحلتك» ينتقل إلى شاشة تسجيل الدخول
   Future<void> _handleStartJourney() async {
     if (_isGuest) {
       await Navigator.of(context).push<void>(
@@ -84,185 +80,206 @@ class _JourneyBannerState extends ConsumerState<JourneyBanner>
     }
   }
 
-  Widget _guestCard(BuildContext context) => Card(
-        clipBehavior: Clip.antiAlias,
-        color: const Color(0xFF0A5C36),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        child: InkWell(
-          onTap: _handleStartJourney,
-          child: const Padding(
-            padding: EdgeInsets.all(18),
-            child: Directionality(
-              textDirection: TextDirection.rtl,
-              child: Row(
-                children: [
-                  Icon(Icons.auto_stories_rounded, color: Color(0xFFFFF4D0), size: 32),
-                  SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'ابدأ رحلتك',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        SizedBox(height: 4),
-                        Text(
-                          'سجّل دخولك لحفظ وردك ومتابعة مهامك وعالم إتقان',
-                          style: TextStyle(color: Colors.white70, fontSize: 12),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(width: 8),
-                  Icon(Icons.chevron_left, color: Color(0xFFFFF4D0)),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
-
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(itqanJourneyProvider);
     final profile = state.profile;
-    if (!_authChecked) {
-      return const Card(
-        child: SizedBox(
-          height: 118,
-          child: Center(child: CircularProgressIndicator(color: Color(0xFF0A5C36))),
-        ),
-      );
-    }
-    if (_isGuest) return _guestCard(context);
-    if (state.loading && profile == null) {
-      return const Card(
-        child: SizedBox(
-          height: 118,
-          child: Center(child: CircularProgressIndicator(color: Color(0xFF0A5C36))),
-        ),
-      );
-    }
-    if (state.error != null && profile == null) {
-      return Card(
-        child: ListTile(
-          title: const Text('تعذر تحميل رحلتك'),
-          subtitle: Text(state.error!),
-          trailing: IconButton(
-            tooltip: 'إعادة المحاولة',
-            icon: const Icon(Icons.refresh, color: Color(0xFF0A5C36)),
-            onPressed: () => ref.read(itqanJourneyProvider.notifier).loadAll(),
-          ),
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute<void>(
-              builder: (_) => const ItqanWorldScreen(),
-            ),
-          ),
-        ),
-      );
-    }
-    if (profile == null) return const SizedBox.shrink();
 
-    final stats = profile['stats'] is Map ? profile['stats'] as Map : const {};
+    final stats = profile != null && profile['stats'] is Map
+        ? profile['stats'] as Map
+        : const {};
     final level = stats['level'] is Map ? stats['level'] as Map : const {};
     final rawProgress = level['progress_percentage'];
-    final progress = rawProgress is num
-        ? (rawProgress.toDouble() / 100).clamp(0.0, 1.0)
-        : null;
-    final totalPoints = stats['total_xp'] ?? 0;
-    final journey = state.journey;
-    final rawStage = journey?['current_stage'];
-    final currentStage = rawStage is Map ? rawStage : const {};
-    final stageTitle = currentStage['name'] ?? currentStage['title'];
+    final double progress = (rawProgress is num
+            ? (rawProgress.toDouble() / 100)
+            : 0.68)
+        .clamp(0.0, 1.0);
+    final int totalPoints = stats['total_xp'] is int ? stats['total_xp'] as int : 880;
+    final int levelNum = level['number'] is int ? level['number'] as int : 7;
+    final int streakDays = stats['streak_days'] is int ? stats['streak_days'] as int : 12;
 
-    return Card(
-      color: const Color(0xFF0A5C36),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute<void>(
-            builder: (_) => const ItqanWorldScreen(),
+    return Container(
+      decoration: BoxDecoration(
+        color: ItqanColors.surface,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: ItqanColors.border),
+        boxShadow: [
+          BoxShadow(
+            color: ItqanColors.ink.withValues(alpha: 0.06),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
           ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(18),
-          child: Directionality(
-            textDirection: TextDirection.rtl,
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(24),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(24),
+          onTap: _handleStartJourney,
+          child: Padding(
+            padding: const EdgeInsets.all(18),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // Top Row: "+40 نقطة" on left, Title on right (RTL)
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    const Icon(Icons.auto_stories_rounded,
-                        color: Color(0xFFFFF4D0), size: 32),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    // Badge "+40 نقطة" (Left in RTL)
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFEF3C7),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: const Color(0xFFFDE68A)),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Text(
-                            'رحلتك إلى الإتقان',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
+                          Icon(Icons.bolt_rounded, size: 14, color: Color(0xFFD97706)),
+                          SizedBox(width: 2),
                           Text(
-                            'المستوى ${level['number'] ?? 1} • ${level['title'] ?? 'المبتدئ'}',
-                            style: const TextStyle(color: Colors.white70, fontSize: 12),
+                            '+40 نقطة',
+                            style: TextStyle(
+                              fontFamily: 'Tajawal',
+                              color: Color(0xFFD97706),
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ],
                       ),
                     ),
+
+                    const Spacer(),
+
+                    // Title and Subtitle (Right in RTL)
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        ItqanPointsBadge(
-                          points: totalPoints,
-                          iconSize: 16,
-                          style: const TextStyle(
-                            color: Color(0xFFFFF4D0),
+                        const Text(
+                          'رحلتك الإيمانية',
+                          style: TextStyle(
+                            fontFamily: 'Tajawal',
+                            color: ItqanColors.ink,
+                            fontSize: 16,
                             fontWeight: FontWeight.w800,
-                            fontSize: 15,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'المستوى $levelNum • $totalPoints نقطة',
+                          style: const TextStyle(
+                            fontFamily: 'Tajawal',
+                            color: ItqanColors.inkSoft,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ],
                     ),
-                  ],
-                ),
-                if (progress != null) ...[
-                  const SizedBox(height: 14),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(6),
-                    child: LinearProgressIndicator(
-                      value: progress,
-                      minHeight: 6,
-                      backgroundColor: Colors.white24,
-                      valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFD4AF37)),
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        stageTitle == null
-                            ? 'افتح عالم إتقان لمتابعة مهامك العشرين'
-                            : 'المرحلة الحالية: $stageTitle',
-                        style: const TextStyle(color: Color(0xFFFFF4D0), fontSize: 12),
+                    const SizedBox(width: 10),
+
+                    // Icon container
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFECFDF5),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: const Color(0xFFA7F3D0)),
+                      ),
+                      child: const Icon(
+                        Icons.auto_awesome_rounded,
+                        color: Color(0xFF059669),
+                        size: 20,
                       ),
                     ),
-                    const Icon(Icons.chevron_left, color: Color(0xFFFFF4D0)),
+                  ],
+                ),
+
+                const SizedBox(height: 14),
+
+                // Progress Bar (dual gradient emerald to gold)
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Container(
+                    height: 8,
+                    color: const Color(0xFFF3F4F6),
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: FractionallySizedBox(
+                        widthFactor: progress,
+                        child: Container(
+                          decoration: const BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                Color(0xFFD97706), // gold
+                                Color(0xFF059669), // emerald
+                              ],
+                            ),
+                            borderRadius: BorderRadius.horizontal(
+                              right: Radius.circular(8),
+                              left: Radius.circular(8),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 8),
+
+                // Sub-progress row: "68% إلى المستوى 8" & "عرض التفاصيل <"
+                Row(
+                  children: [
+                    const Text(
+                      'عرض التفاصيل  ›',
+                      style: TextStyle(
+                        fontFamily: 'Tajawal',
+                        color: Color(0xFFD97706),
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const Spacer(),
+                    Text(
+                      '${(progress * 100).toInt()}% إلى المستوى ${levelNum + 1}',
+                      style: const TextStyle(
+                        fontFamily: 'Tajawal',
+                        color: ItqanColors.inkSoft,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 14),
+                const Divider(height: 1, color: Color(0xFFF3F4F6)),
+                const SizedBox(height: 12),
+
+                // 3 Stats bottom row:
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    _buildStatItem(
+                      icon: Icons.star_rounded,
+                      iconColor: const Color(0xFFF59E0B),
+                      text: '$totalPoints نقطة',
+                    ),
+                    _buildStatItem(
+                      icon: Icons.menu_book_rounded,
+                      iconColor: const Color(0xFF059669),
+                      text: 'ورد اليوم: 12/20',
+                    ),
+                    _buildStatItem(
+                      icon: Icons.local_fire_department_rounded,
+                      iconColor: const Color(0xFFEA580C),
+                      text: '$streakDays يوم متواصل',
+                    ),
                   ],
                 ),
               ],
@@ -270,6 +287,29 @@ class _JourneyBannerState extends ConsumerState<JourneyBanner>
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildStatItem({
+    required IconData icon,
+    required Color iconColor,
+    required String text,
+  }) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          text,
+          style: const TextStyle(
+            fontFamily: 'Tajawal',
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            color: ItqanColors.ink,
+          ),
+        ),
+        const SizedBox(width: 5),
+        Icon(icon, size: 16, color: iconColor),
+      ],
     );
   }
 }

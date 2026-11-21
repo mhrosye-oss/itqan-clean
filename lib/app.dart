@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'core/theme/app_theme.dart';
 import 'core/localization/app_localizations.dart';
 import 'core/services/auth_service.dart';
 import 'core/services/fcm_service.dart';
@@ -16,6 +17,17 @@ import 'features/circles/presentation/screens/whispers/whispers_sheet.dart';
 import 'features/auth/screens/login_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
+import 'features/nearby_mosques/presentation/nearby_mosques_screen.dart';
+import 'features/notifications/screens/system_notifications_screen.dart';
+import 'features/prayer/screens/prayer_notifications_screen.dart';
+import 'features/quran_teacher/presentation/screens/memorization_screen.dart';
+import 'features/quran_teacher/presentation/screens/quran_teacher_recitation_screen.dart';
+import 'features/quran_teacher/presentation/screens/recitation_intro_screen.dart';
+import 'features/quran_teacher/presentation/screens/recitation_result_screen.dart';
+import 'features/quran_teacher/presentation/screens/quran_teacher_home_screen.dart';
+import 'features/quran_teacher/presentation/screens/revision_screen.dart';
+import 'features/quran_teacher/presentation/screens/tajweed_lessons_screen.dart';
+import 'features/tajweed/tajweed_screen.dart';
 import 'l10n/app_localizations.dart' as generated_l10n;
 
 const List<LocalizationsDelegate<dynamic>> itqanLocalizationsDelegates = [
@@ -304,27 +316,8 @@ class _ItqanAppState extends State<ItqanApp> with WidgetsBindingObserver {
     }
   }
 
-  ThemeData get _lightTheme => ThemeData(
-        brightness: Brightness.light,
-        primaryColor: const Color(0xFF1B5E20),
-        scaffoldBackgroundColor: const Color(0xFFF9F6F0),
-        cardColor: Colors.white,
-        dividerColor: Colors.grey.shade300,
-        colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF1B5E20), brightness: Brightness.light),
-        useMaterial3: true,
-      );
-
-  ThemeData get _darkTheme => ThemeData(
-        brightness: Brightness.dark,
-        primaryColor: const Color(0xFF1B5E20),
-        scaffoldBackgroundColor: const Color(0xFF121212),
-        cardColor: const Color(0xFF1E1E1E),
-        dividerColor: Colors.grey.shade800,
-        colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF1B5E20), brightness: Brightness.dark),
-        useMaterial3: true,
-      );
+  ThemeData get _lightTheme => AppTheme.light;
+  ThemeData get _darkTheme => AppTheme.dark;
 
   @override
   Widget build(BuildContext context) {
@@ -343,6 +336,20 @@ class _ItqanAppState extends State<ItqanApp> with WidgetsBindingObserver {
             locale: _settings.locale,
             supportedLocales: itqanSupportedLocales,
             localizationsDelegates: itqanLocalizationsDelegates,
+            routes: {
+              '/smart_quran_teacher': (context) => const RecitationIntroScreen(),
+              '/recitation_intro': (context) => const RecitationIntroScreen(),
+              '/teacher_recitation': (context) => const QuranTeacherRecitationScreen(),
+              '/recitation_result': (context) => const RecitationResultScreen(),
+              '/memorization': (context) => const MemorizationScreen(),
+              '/revision': (context) => const RevisionScreen(),
+              '/tajweed': (context) => const TajweedLessonsScreen(),
+              '/tajweed_mushaf': (context) => const TajweedScreen(),
+              '/teacher_home': (context) => const QuranTeacherHomeScreen(),
+              '/nearby_mosques': (context) => const NearbyMosquesScreen(),
+              '/prayer_notifications': (context) => const PrayerNotificationsScreen(),
+              '/system_notifications': (context) => const SystemNotificationsScreen(),
+            },
             home: !_isLoaded
                 ? const _SplashScreen()
                 : _showOnboarding

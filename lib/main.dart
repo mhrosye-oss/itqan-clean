@@ -5,10 +5,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'app.dart';
 import 'core/services/fcm_service.dart';
+import 'core/notification/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  try {
+    await NotificationService().init();
+  } catch (e) {
+    debugPrint('NotificationService initialization error: $e');
+  }
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await Hive.initFlutter();
   await Hive.openBox('settings');
@@ -21,6 +27,5 @@ void main() async {
     debugPrint('FCM initialization failed: $error');
   }
 
-  // إعادة غلاف Riverpod الأساسي لمنع الانهيار
   runApp(const ProviderScope(child: ItqanApp()));
 }
