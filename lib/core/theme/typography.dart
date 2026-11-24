@@ -5,8 +5,8 @@ import 'colors.dart';
 class ItqanTypography {
   ItqanTypography._();
 
-  static const String uiFont = 'NotoNaskhArabic';
-  static const String arabicFont = 'NotoNaskhArabic';
+  static const String uiFont = 'Tajawal';
+  static const String arabicFont = 'Amiri';
 
   // Keep Quranic text visually distinct from the compact, highly readable UI font.
   static const TextStyle arabicLarge = TextStyle(

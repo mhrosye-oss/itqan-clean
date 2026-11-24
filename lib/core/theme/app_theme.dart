@@ -6,7 +6,7 @@ import 'spacing.dart';
 class AppTheme {
   AppTheme._();
 
-  static const String _uiFont = 'NotoNaskhArabic';
+  static const String _uiFont = 'Tajawal';
 
   static ThemeData get light {
     final baseText = ThemeData.light().textTheme.apply(fontFamily: _uiFont);
