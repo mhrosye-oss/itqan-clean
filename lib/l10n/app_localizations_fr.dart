@@ -161,6 +161,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recitationProcessing => 'Analyse en cours...';
 
   @override
+  String get recitationNextAyahLabel => 'الآية التالية';
+
+  @override
+  String get recitationLastAyah => 'هذه آخر آية';
+
+  @override
   String get resultsTitle => 'Résultats';
 
   @override
@@ -316,6 +322,39 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsBookmarks => 'Signets';
 
   @override
+  String get settingsSaveLanguageError => 'تعذّر حفظ اللغة';
+
+  @override
+  String get settingsLangArabic => 'العربية';
+
+  @override
+  String get settingsLangEnglish => 'الإنجليزية';
+
+  @override
+  String get settingsLangFrench => 'الفرنسية';
+
+  @override
+  String get settingsLangTurkish => 'التركية';
+
+  @override
+  String get settingsLangUrdu => 'الأردية';
+
+  @override
+  String get settingsLangBengali => 'البنغالية';
+
+  @override
+  String get settingsLangHindi => 'الهندية';
+
+  @override
+  String get settingsLangSpanish => 'الإسبانية';
+
+  @override
+  String get settingsLangIndonesian => 'الإندونيسية';
+
+  @override
+  String get settingsLangUzbek => 'الأوزبكية';
+
+  @override
   String get bookmarksTitle => 'Signets';
 
   @override
@@ -404,4 +443,214 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wordDetailPracticeAyah => 'Pratiquer ce verset';
+
+  @override
+  String get aboutTitle => 'حول التطبيق';
+
+  @override
+  String get aboutWhoWeAre => 'من نحن';
+
+  @override
+  String get aboutContact => 'تواصل معنا';
+
+  @override
+  String get aboutWhatsapp => 'واتساب';
+
+  @override
+  String get aboutEmail => 'البريد الإلكتروني';
+
+  @override
+  String get adhkarMorning => 'أذكار الصباح';
+
+  @override
+  String get adhkarEvening => 'أذكار المساء';
+
+  @override
+  String get adhkarSleep => 'أذكار النوم';
+
+  @override
+  String get adhkarRepeatCount => 'عدد مرات الترديد';
+
+  @override
+  String get duasTitle => 'الأدعية';
+
+  @override
+  String get duasCopied => 'تم نسخ الدعاء';
+
+  @override
+  String get smartAdhkarTitle => 'الأذكار الذكية';
+
+  @override
+  String get aiChatTitle => 'المساعد الذكي';
+
+  @override
+  String get aiChatHint => 'اكتب سؤالك هنا...';
+
+  @override
+  String get aiChatSend => 'إرسال';
+
+  @override
+  String get audioQuranTitle => 'القرآن الصوتي';
+
+  @override
+  String get audioQuranSearchHint => 'ابحث عن سورة...';
+
+  @override
+  String get audioQuranSearchTooltip => 'بحث';
+
+  @override
+  String get loginEmail => 'البريد الإلكتروني';
+
+  @override
+  String get loginPassword => 'كلمة المرور';
+
+  @override
+  String get loginSignIn => 'تسجيل الدخول';
+
+  @override
+  String get loginOr => 'أو';
+
+  @override
+  String get registerTitle => 'إنشاء حساب';
+
+  @override
+  String get registerFullName => 'الاسم الكامل';
+
+  @override
+  String get registerEmail => 'البريد الإلكتروني';
+
+  @override
+  String get registerPhone => 'رقم الهاتف';
+
+  @override
+  String get registerPassword => 'كلمة المرور';
+
+  @override
+  String get registerReferralCode => 'رمز الإحالة';
+
+  @override
+  String get registerValidation => 'يرجى ملء جميع الحقول';
+
+  @override
+  String get registerGoogleError => 'تعذّر تسجيل الدخول بجوجل';
+
+  @override
+  String get registerError => 'تعذّر إنشاء الحساب';
+
+  @override
+  String get registerNotifError => 'تعذّر تفعيل الإشعارات';
+
+  @override
+  String get prayerTimesTitle => 'مواقيت الصلاة';
+
+  @override
+  String get prayerFajr => 'الفجر';
+
+  @override
+  String get prayerDhuhr => 'الظهر';
+
+  @override
+  String get prayerAsr => 'العصر';
+
+  @override
+  String get prayerMaghrib => 'المغرب';
+
+  @override
+  String get prayerIsha => 'العشاء';
+
+  @override
+  String get prayerSunrise => 'الشروق';
+
+  @override
+  String get qiblaTitle => 'القبلة';
+
+  @override
+  String get qiblaDirection => 'اتجاه القبلة';
+
+  @override
+  String get qiblaLoading => 'جارٍ تحديد الاتجاه...';
+
+  @override
+  String get qiblaError => 'تعذّر تحديد اتجاه القبلة';
+
+  @override
+  String get nearbyMosquesTitle => 'المساجد القريبة';
+
+  @override
+  String get nearbyMosquesLoading => 'جارٍ البحث عن المساجد...';
+
+  @override
+  String get nearbyMosquesError => 'تعذّر تحميل المساجد';
+
+  @override
+  String get nearbyMosquesEmpty => 'لا توجد مساجد قريبة';
+
+  @override
+  String get hijriCalendarTitle => 'التقويم الهجري';
+
+  @override
+  String get tasbihTitle => 'السبحة';
+
+  @override
+  String get tasbihReset => 'إعادة الضبط';
+
+  @override
+  String get tasbihResetConfirm => 'هل تريد إعادة ضبط العداد؟';
+
+  @override
+  String get tasbihResetYes => 'نعم';
+
+  @override
+  String get tasbihResetCancel => 'إلغاء';
+
+  @override
+  String get tafsirTitle => 'التفسير';
+
+  @override
+  String get tafsirNoSurahs => 'لا توجد سور';
+
+  @override
+  String get tafsirNoAyahs => 'لا توجد آيات';
+
+  @override
+  String get tafsirRetry => 'إعادة المحاولة';
+
+  @override
+  String get zakatTitle => 'حاسبة الزكاة';
+
+  @override
+  String get zakatCurrency => 'العملة';
+
+  @override
+  String get zakatWaterMethod => 'طريقة حساب الماء';
+
+  @override
+  String get zakatRain => 'مطري';
+
+  @override
+  String get zakatCost => 'تكلفة';
+
+  @override
+  String get waqfTitle => 'الوقف';
+
+  @override
+  String get waqfSubtitle => 'تبرع بالوقف';
+
+  @override
+  String get waqfStats => 'إحصائيات الوقف';
+
+  @override
+  String get sacredPlacesTitle => 'الأماكن المقدسة';
+
+  @override
+  String get sacredPlacesComingSoon => 'قريباً...';
+
+  @override
+  String get tajweedLessonsTitle => 'دروس التجويد';
+
+  @override
+  String get tajweedMushafTooltip => 'فتح المصحف';
+
+  @override
+  String get hadithadTitle => 'الأحاديث النبوية';
 }

@@ -402,6 +402,18 @@ abstract class AppLocalizations {
   /// **'جارٍ التحليل...'**
   String get recitationProcessing;
 
+  /// No description provided for @recitationNextAyahLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية التالية'**
+  String get recitationNextAyahLabel;
+
+  /// No description provided for @recitationLastAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه آخر آية'**
+  String get recitationLastAyah;
+
   /// No description provided for @resultsTitle.
   ///
   /// In ar, this message translates to:
@@ -708,6 +720,72 @@ abstract class AppLocalizations {
   /// **'الإشارات المرجعية'**
   String get settingsBookmarks;
 
+  /// No description provided for @settingsSaveLanguageError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر حفظ اللغة'**
+  String get settingsSaveLanguageError;
+
+  /// No description provided for @settingsLangArabic.
+  ///
+  /// In ar, this message translates to:
+  /// **'العربية'**
+  String get settingsLangArabic;
+
+  /// No description provided for @settingsLangEnglish.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإنجليزية'**
+  String get settingsLangEnglish;
+
+  /// No description provided for @settingsLangFrench.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفرنسية'**
+  String get settingsLangFrench;
+
+  /// No description provided for @settingsLangTurkish.
+  ///
+  /// In ar, this message translates to:
+  /// **'التركية'**
+  String get settingsLangTurkish;
+
+  /// No description provided for @settingsLangUrdu.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأردية'**
+  String get settingsLangUrdu;
+
+  /// No description provided for @settingsLangBengali.
+  ///
+  /// In ar, this message translates to:
+  /// **'البنغالية'**
+  String get settingsLangBengali;
+
+  /// No description provided for @settingsLangHindi.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهندية'**
+  String get settingsLangHindi;
+
+  /// No description provided for @settingsLangSpanish.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإسبانية'**
+  String get settingsLangSpanish;
+
+  /// No description provided for @settingsLangIndonesian.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإندونيسية'**
+  String get settingsLangIndonesian;
+
+  /// No description provided for @settingsLangUzbek.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأوزبكية'**
+  String get settingsLangUzbek;
+
   /// No description provided for @bookmarksTitle.
   ///
   /// In ar, this message translates to:
@@ -863,6 +941,426 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تدرّب على هذه الآية'**
   String get wordDetailPracticeAyah;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حول التطبيق'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutWhoWeAre.
+  ///
+  /// In ar, this message translates to:
+  /// **'من نحن'**
+  String get aboutWhoWeAre;
+
+  /// No description provided for @aboutContact.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل معنا'**
+  String get aboutContact;
+
+  /// No description provided for @aboutWhatsapp.
+  ///
+  /// In ar, this message translates to:
+  /// **'واتساب'**
+  String get aboutWhatsapp;
+
+  /// No description provided for @aboutEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get aboutEmail;
+
+  /// No description provided for @adhkarMorning.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار الصباح'**
+  String get adhkarMorning;
+
+  /// No description provided for @adhkarEvening.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار المساء'**
+  String get adhkarEvening;
+
+  /// No description provided for @adhkarSleep.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار النوم'**
+  String get adhkarSleep;
+
+  /// No description provided for @adhkarRepeatCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد مرات الترديد'**
+  String get adhkarRepeatCount;
+
+  /// No description provided for @duasTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأدعية'**
+  String get duasTitle;
+
+  /// No description provided for @duasCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ الدعاء'**
+  String get duasCopied;
+
+  /// No description provided for @smartAdhkarTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأذكار الذكية'**
+  String get smartAdhkarTitle;
+
+  /// No description provided for @aiChatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعد الذكي'**
+  String get aiChatTitle;
+
+  /// No description provided for @aiChatHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب سؤالك هنا...'**
+  String get aiChatHint;
+
+  /// No description provided for @aiChatSend.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get aiChatSend;
+
+  /// No description provided for @audioQuranTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'القرآن الصوتي'**
+  String get audioQuranTitle;
+
+  /// No description provided for @audioQuranSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن سورة...'**
+  String get audioQuranSearchHint;
+
+  /// No description provided for @audioQuranSearchTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث'**
+  String get audioQuranSearchTooltip;
+
+  /// No description provided for @loginEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get loginEmail;
+
+  /// No description provided for @loginPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get loginPassword;
+
+  /// No description provided for @loginSignIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get loginSignIn;
+
+  /// No description provided for @loginOr.
+  ///
+  /// In ar, this message translates to:
+  /// **'أو'**
+  String get loginOr;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب'**
+  String get registerTitle;
+
+  /// No description provided for @registerFullName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم الكامل'**
+  String get registerFullName;
+
+  /// No description provided for @registerEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get registerEmail;
+
+  /// No description provided for @registerPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف'**
+  String get registerPhone;
+
+  /// No description provided for @registerPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get registerPassword;
+
+  /// No description provided for @registerReferralCode.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز الإحالة'**
+  String get registerReferralCode;
+
+  /// No description provided for @registerValidation.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى ملء جميع الحقول'**
+  String get registerValidation;
+
+  /// No description provided for @registerGoogleError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تسجيل الدخول بجوجل'**
+  String get registerGoogleError;
+
+  /// No description provided for @registerError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر إنشاء الحساب'**
+  String get registerError;
+
+  /// No description provided for @registerNotifError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تفعيل الإشعارات'**
+  String get registerNotifError;
+
+  /// No description provided for @prayerTimesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواقيت الصلاة'**
+  String get prayerTimesTitle;
+
+  /// No description provided for @prayerFajr.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفجر'**
+  String get prayerFajr;
+
+  /// No description provided for @prayerDhuhr.
+  ///
+  /// In ar, this message translates to:
+  /// **'الظهر'**
+  String get prayerDhuhr;
+
+  /// No description provided for @prayerAsr.
+  ///
+  /// In ar, this message translates to:
+  /// **'العصر'**
+  String get prayerAsr;
+
+  /// No description provided for @prayerMaghrib.
+  ///
+  /// In ar, this message translates to:
+  /// **'المغرب'**
+  String get prayerMaghrib;
+
+  /// No description provided for @prayerIsha.
+  ///
+  /// In ar, this message translates to:
+  /// **'العشاء'**
+  String get prayerIsha;
+
+  /// No description provided for @prayerSunrise.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشروق'**
+  String get prayerSunrise;
+
+  /// No description provided for @qiblaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'القبلة'**
+  String get qiblaTitle;
+
+  /// No description provided for @qiblaDirection.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتجاه القبلة'**
+  String get qiblaDirection;
+
+  /// No description provided for @qiblaLoading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تحديد الاتجاه...'**
+  String get qiblaLoading;
+
+  /// No description provided for @qiblaError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحديد اتجاه القبلة'**
+  String get qiblaError;
+
+  /// No description provided for @nearbyMosquesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساجد القريبة'**
+  String get nearbyMosquesTitle;
+
+  /// No description provided for @nearbyMosquesLoading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ البحث عن المساجد...'**
+  String get nearbyMosquesLoading;
+
+  /// No description provided for @nearbyMosquesError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل المساجد'**
+  String get nearbyMosquesError;
+
+  /// No description provided for @nearbyMosquesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مساجد قريبة'**
+  String get nearbyMosquesEmpty;
+
+  /// No description provided for @hijriCalendarTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقويم الهجري'**
+  String get hijriCalendarTitle;
+
+  /// No description provided for @tasbihTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'السبحة'**
+  String get tasbihTitle;
+
+  /// No description provided for @tasbihReset.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة الضبط'**
+  String get tasbihReset;
+
+  /// No description provided for @tasbihResetConfirm.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تريد إعادة ضبط العداد؟'**
+  String get tasbihResetConfirm;
+
+  /// No description provided for @tasbihResetYes.
+  ///
+  /// In ar, this message translates to:
+  /// **'نعم'**
+  String get tasbihResetYes;
+
+  /// No description provided for @tasbihResetCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get tasbihResetCancel;
+
+  /// No description provided for @tafsirTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفسير'**
+  String get tafsirTitle;
+
+  /// No description provided for @tafsirNoSurahs.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد سور'**
+  String get tafsirNoSurahs;
+
+  /// No description provided for @tafsirNoAyahs.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد آيات'**
+  String get tafsirNoAyahs;
+
+  /// No description provided for @tafsirRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get tafsirRetry;
+
+  /// No description provided for @zakatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاسبة الزكاة'**
+  String get zakatTitle;
+
+  /// No description provided for @zakatCurrency.
+  ///
+  /// In ar, this message translates to:
+  /// **'العملة'**
+  String get zakatCurrency;
+
+  /// No description provided for @zakatWaterMethod.
+  ///
+  /// In ar, this message translates to:
+  /// **'طريقة حساب الماء'**
+  String get zakatWaterMethod;
+
+  /// No description provided for @zakatRain.
+  ///
+  /// In ar, this message translates to:
+  /// **'مطري'**
+  String get zakatRain;
+
+  /// No description provided for @zakatCost.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكلفة'**
+  String get zakatCost;
+
+  /// No description provided for @waqfTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقف'**
+  String get waqfTitle;
+
+  /// No description provided for @waqfSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تبرع بالوقف'**
+  String get waqfSubtitle;
+
+  /// No description provided for @waqfStats.
+  ///
+  /// In ar, this message translates to:
+  /// **'إحصائيات الوقف'**
+  String get waqfStats;
+
+  /// No description provided for @sacredPlacesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأماكن المقدسة'**
+  String get sacredPlacesTitle;
+
+  /// No description provided for @sacredPlacesComingSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'قريباً...'**
+  String get sacredPlacesComingSoon;
+
+  /// No description provided for @tajweedLessonsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دروس التجويد'**
+  String get tajweedLessonsTitle;
+
+  /// No description provided for @tajweedMushafTooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح المصحف'**
+  String get tajweedMushafTooltip;
+
+  /// No description provided for @hadithadTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأحاديث النبوية'**
+  String get hadithadTitle;
 }
 
 class _AppLocalizationsDelegate
