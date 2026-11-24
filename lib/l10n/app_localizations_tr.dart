@@ -649,4 +649,51 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hadithadTitle => 'الأحاديث النبوية';
+
+  @override
+  String get loginSessionExpired => 'انتهت جلستك. يرجى تسجيل الدخول مجدداً';
+
+  @override
+  String get loginRestoreCredentialsError =>
+      'تعذر استعادة بيانات تسجيل الدخول المحفوظة';
+
+  @override
+  String get loginEnterEmailPassword =>
+      'يرجى إدخال البريد الإلكتروني وكلمة المرور';
+
+  @override
+  String loginGoogleFailed(String message) {
+    return 'تعذر تسجيل الدخول باستخدام Google: $message';
+  }
+
+  @override
+  String get loginGoogleSuccess => 'تم تسجيل الدخول باستخدام Google بنجاح';
+
+  @override
+  String loginGoogleError(String error) {
+    return 'حدث خطأ أثناء تسجيل الدخول باستخدام Google: $error';
+  }
+
+  @override
+  String get loginNotifDisabled => 'تعذر تفعيل إشعارات الجهاز';
+
+  @override
+  String loginNotifError(String error) {
+    return 'تعذر تسجيل الجهاز للإشعارات: $error';
+  }
+
+  @override
+  String get loginSubtitle => 'أتقن تلاوة القرآن الكريم';
+
+  @override
+  String get loginTitle => 'تسجيل الدخول';
+
+  @override
+  String get loginRememberMe => 'تذكرني';
+
+  @override
+  String get loginCreateAccount => 'إنشاء حساب';
+
+  @override
+  String get loginContinueAsGuest => 'المتابعة كضيف';
 }

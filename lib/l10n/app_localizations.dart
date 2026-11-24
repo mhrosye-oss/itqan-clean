@@ -1361,6 +1361,84 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الأحاديث النبوية'**
   String get hadithadTitle;
+
+  /// No description provided for @loginSessionExpired.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت جلستك. يرجى تسجيل الدخول مجدداً'**
+  String get loginSessionExpired;
+
+  /// No description provided for @loginRestoreCredentialsError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر استعادة بيانات تسجيل الدخول المحفوظة'**
+  String get loginRestoreCredentialsError;
+
+  /// No description provided for @loginEnterEmailPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى إدخال البريد الإلكتروني وكلمة المرور'**
+  String get loginEnterEmailPassword;
+
+  /// No description provided for @loginGoogleFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تسجيل الدخول باستخدام Google: {message}'**
+  String loginGoogleFailed(String message);
+
+  /// No description provided for @loginGoogleSuccess.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل الدخول باستخدام Google بنجاح'**
+  String get loginGoogleSuccess;
+
+  /// No description provided for @loginGoogleError.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ أثناء تسجيل الدخول باستخدام Google: {error}'**
+  String loginGoogleError(String error);
+
+  /// No description provided for @loginNotifDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تفعيل إشعارات الجهاز'**
+  String get loginNotifDisabled;
+
+  /// No description provided for @loginNotifError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تسجيل الجهاز للإشعارات: {error}'**
+  String loginNotifError(String error);
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أتقن تلاوة القرآن الكريم'**
+  String get loginSubtitle;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get loginTitle;
+
+  /// No description provided for @loginRememberMe.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكرني'**
+  String get loginRememberMe;
+
+  /// No description provided for @loginCreateAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب'**
+  String get loginCreateAccount;
+
+  /// No description provided for @loginContinueAsGuest.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتابعة كضيف'**
+  String get loginContinueAsGuest;
 }
 
 class _AppLocalizationsDelegate

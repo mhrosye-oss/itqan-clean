@@ -267,5 +267,21 @@
   "tajweedLessonsTitle": "دروس التجويد",
   "tajweedMushafTooltip": "فتح المصحف",
 
-  "hadithadTitle": "الأحاديث النبوية"
+  "hadithadTitle": "الأحاديث النبوية",
+  "loginSessionExpired": "انتهت جلستك. يرجى تسجيل الدخول مجدداً",
+  "loginRestoreCredentialsError": "تعذر استعادة بيانات تسجيل الدخول المحفوظة",
+  "loginEnterEmailPassword": "يرجى إدخال البريد الإلكتروني وكلمة المرور",
+  "loginGoogleFailed": "تعذر تسجيل الدخول باستخدام Google: {message}",
+  "@loginGoogleFailed": { "placeholders": { "message": { "type": "String" } } },
+  "loginGoogleSuccess": "تم تسجيل الدخول باستخدام Google بنجاح",
+  "loginGoogleError": "حدث خطأ أثناء تسجيل الدخول باستخدام Google: {error}",
+  "@loginGoogleError": { "placeholders": { "error": { "type": "String" } } },
+  "loginNotifDisabled": "تعذر تفعيل إشعارات الجهاز",
+  "loginNotifError": "تعذر تسجيل الجهاز للإشعارات: {error}",
+  "@loginNotifError": { "placeholders": { "error": { "type": "String" } } },
+  "loginSubtitle": "أتقن تلاوة القرآن الكريم",
+  "loginTitle": "تسجيل الدخول",
+  "loginRememberMe": "تذكرني",
+  "loginCreateAccount": "إنشاء حساب",
+  "loginContinueAsGuest": "المتابعة كضيف"
 }

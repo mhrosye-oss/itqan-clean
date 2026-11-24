@@ -496,16 +496,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get audioQuranSearchTooltip => 'بحث';
 
   @override
-  String get loginEmail => 'البريد الإلكتروني';
+  String get loginEmail => 'Email';
 
   @override
-  String get loginPassword => 'كلمة المرور';
+  String get loginPassword => 'Password';
 
   @override
   String get loginSignIn => 'تسجيل الدخول';
 
   @override
-  String get loginOr => 'أو';
+  String get loginOr => 'or';
 
   @override
   String get registerTitle => 'إنشاء حساب';
@@ -650,4 +650,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hadithadTitle => 'الأحاديث النبوية';
+
+  @override
+  String get loginSessionExpired =>
+      'Your session expired. Please sign in again.';
+
+  @override
+  String get loginRestoreCredentialsError =>
+      'Could not restore saved sign-in details.';
+
+  @override
+  String get loginEnterEmailPassword => 'Enter your email and password.';
+
+  @override
+  String loginGoogleFailed(String message) {
+    return 'Google sign-in failed: $message';
+  }
+
+  @override
+  String get loginGoogleSuccess => 'Signed in with Google successfully.';
+
+  @override
+  String loginGoogleError(String error) {
+    return 'An error occurred signing in with Google: $error';
+  }
+
+  @override
+  String get loginNotifDisabled => 'Could not enable device notifications.';
+
+  @override
+  String loginNotifError(String error) {
+    return 'Could not register this device for notifications: $error';
+  }
+
+  @override
+  String get loginSubtitle => 'Perfect your Quran recitation';
+
+  @override
+  String get loginTitle => 'Sign in';
+
+  @override
+  String get loginRememberMe => 'Remember me';
+
+  @override
+  String get loginCreateAccount => 'Create an account';
+
+  @override
+  String get loginContinueAsGuest => 'Continue as guest';
 }
