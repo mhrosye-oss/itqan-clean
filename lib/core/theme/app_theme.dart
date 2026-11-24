@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'colors.dart';
 import 'spacing.dart';
@@ -7,16 +6,61 @@ import 'spacing.dart';
 class AppTheme {
   AppTheme._();
 
+  static const String _uiFont = 'NotoNaskhArabic';
+
   static ThemeData get light {
-    final baseText = GoogleFonts.tajawalTextTheme(ThemeData.light().textTheme);
+    final baseText = ThemeData.light().textTheme.apply(fontFamily: _uiFont);
     final textTheme = baseText.apply(
       bodyColor: ItqanColors.ink,
       displayColor: ItqanColors.ink,
+    ).copyWith(
+      displayLarge: baseText.displayLarge?.copyWith(
+        fontSize: 36,
+        fontWeight: FontWeight.w700,
+        height: 1.15,
+      ),
+      headlineLarge: baseText.headlineLarge?.copyWith(
+        fontSize: 30,
+        fontWeight: FontWeight.w700,
+        height: 1.2,
+      ),
+      headlineMedium: baseText.headlineMedium?.copyWith(
+        fontSize: 24,
+        fontWeight: FontWeight.w700,
+        height: 1.25,
+      ),
+      titleLarge: baseText.titleLarge?.copyWith(
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+        height: 1.3,
+      ),
+      titleMedium: baseText.titleMedium?.copyWith(
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
+        height: 1.35,
+      ),
+      bodyLarge: baseText.bodyLarge?.copyWith(
+        fontSize: 16,
+        height: 1.55,
+      ),
+      bodyMedium: baseText.bodyMedium?.copyWith(
+        fontSize: 14,
+        height: 1.5,
+      ),
+      bodySmall: baseText.bodySmall?.copyWith(
+        fontSize: 12,
+        height: 1.4,
+      ),
+      labelLarge: baseText.labelLarge?.copyWith(
+        fontSize: 14,
+        fontWeight: FontWeight.w700,
+      ),
     );
 
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
+      fontFamily: _uiFont,
       scaffoldBackgroundColor: ItqanColors.cream,
       colorScheme: ColorScheme.fromSeed(
         seedColor: ItqanColors.emerald,
@@ -48,6 +92,12 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         centerTitle: false,
+        titleTextStyle: TextStyle(
+          fontFamily: _uiFont,
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: ItqanColors.ink,
+        ),
       ),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: ItqanColors.surface,
@@ -62,7 +112,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         height: 76,
         labelTextStyle: WidgetStateProperty.resolveWith((states) => TextStyle(
-              fontFamily: GoogleFonts.tajawal().fontFamily,
+              fontFamily: _uiFont,
               fontSize: 12,
               fontWeight: states.contains(WidgetState.selected)
                   ? FontWeight.w700
@@ -78,7 +128,7 @@ class AppTheme {
           foregroundColor: ItqanColors.white,
           minimumSize: const Size.fromHeight(54),
           textStyle: TextStyle(
-            fontFamily: GoogleFonts.tajawal().fontFamily,
+            fontFamily: _uiFont,
             fontWeight: FontWeight.w700,
             fontSize: 16,
           ),
@@ -90,7 +140,11 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: ItqanColors.surface,
-        hintStyle: const TextStyle(color: ItqanColors.muted),
+        hintStyle: const TextStyle(
+          fontFamily: _uiFont,
+          fontSize: 14,
+          color: ItqanColors.muted,
+        ),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         border: OutlineInputBorder(
@@ -116,7 +170,7 @@ class AppTheme {
       snackBarTheme: SnackBarThemeData(
         backgroundColor: ItqanColors.emeraldDark,
         contentTextStyle: TextStyle(
-          fontFamily: GoogleFonts.tajawal().fontFamily,
+          fontFamily: _uiFont,
           color: ItqanColors.white,
         ),
         behavior: SnackBarBehavior.floating,

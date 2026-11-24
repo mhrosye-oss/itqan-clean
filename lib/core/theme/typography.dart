@@ -5,69 +5,70 @@ import 'colors.dart';
 class ItqanTypography {
   ItqanTypography._();
 
-  static const String uiFont = 'Tajawal';
+  static const String uiFont = 'NotoNaskhArabic';
   static const String arabicFont = 'NotoNaskhArabic';
 
+  // Keep Quranic text visually distinct from the compact, highly readable UI font.
   static const TextStyle arabicLarge = TextStyle(
     fontFamily: arabicFont,
-    fontSize: 32,
-    height: 2.2,
+    fontSize: 30,
+    height: 2.0,
     color: ItqanColors.ink,
     fontWeight: FontWeight.normal,
   );
 
   static const TextStyle arabicMedium = TextStyle(
     fontFamily: arabicFont,
-    fontSize: 24,
-    height: 2.0,
+    fontSize: 22,
+    height: 1.9,
     color: ItqanColors.ink,
   );
 
   static const TextStyle arabicSmall = TextStyle(
     fontFamily: arabicFont,
-    fontSize: 18,
-    height: 1.8,
+    fontSize: 17,
+    height: 1.75,
     color: ItqanColors.inkSoft,
   );
 
   static const TextStyle heading1 = TextStyle(
     fontFamily: uiFont,
-    fontSize: 28,
+    fontSize: 30,
     fontWeight: FontWeight.w700,
     color: ItqanColors.ink,
-    letterSpacing: -0.3,
+    height: 1.2,
   );
 
   static const TextStyle heading3 = TextStyle(
     fontFamily: uiFont,
     fontSize: 18,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
     color: ItqanColors.ink,
-    letterSpacing: -0.1,
+    height: 1.3,
   );
 
   static const TextStyle bodyLarge = TextStyle(
     fontFamily: uiFont,
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: FontWeight.w400,
     color: ItqanColors.inkSoft,
-    height: 1.5,
+    height: 1.6,
   );
 
   static const TextStyle heading2 = TextStyle(
     fontFamily: uiFont,
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: FontWeight.w700,
     color: ItqanColors.ink,
-    letterSpacing: -0.2,
+    height: 1.25,
   );
 
   static const TextStyle body = TextStyle(
     fontFamily: uiFont,
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: FontWeight.w400,
     color: ItqanColors.inkSoft,
-    height: 1.5,
+    height: 1.55,
   );
 
   static const TextStyle bodyMedium = TextStyle(
@@ -75,7 +76,7 @@ class ItqanTypography {
     fontSize: 14,
     fontWeight: FontWeight.w500,
     color: ItqanColors.inkSoft,
-    height: 1.4,
+    height: 1.45,
   );
 
   static const TextStyle caption = TextStyle(
@@ -83,14 +84,15 @@ class ItqanTypography {
     fontSize: 12,
     fontWeight: FontWeight.w500,
     color: ItqanColors.muted,
+    height: 1.35,
   );
 
   static const TextStyle label = TextStyle(
     fontFamily: uiFont,
     fontSize: 14,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
     color: ItqanColors.inkSoft,
-    letterSpacing: 0.1,
+    height: 1.3,
   );
 
   static const TextStyle gold = TextStyle(
@@ -98,6 +100,6 @@ class ItqanTypography {
     fontSize: 16,
     fontWeight: FontWeight.w700,
     color: ItqanColors.emerald,
-    letterSpacing: 0.1,
+    height: 1.3,
   );
 }
