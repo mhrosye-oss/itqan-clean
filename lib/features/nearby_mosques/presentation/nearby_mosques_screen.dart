@@ -453,7 +453,9 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
                 color: Colors.transparent,
                 child: InkWell(
                   onTap: () {
-                    if (_currentPosition != null) {
+                    if (_currentPosition != null &&
+                        !_mosqueRefreshInProgress &&
+                        _selectedRadius != radius) {
                       setState(() => _selectedRadius = radius);
                       _fetchMosquesForPosition(_currentPosition!);
                     }
