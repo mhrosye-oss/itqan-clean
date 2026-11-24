@@ -4,10 +4,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:itqan/features/nearby_mosques/presentation/nearby_mosques_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    NearbyMosquesService.resetRateLimitForTesting();
+  });
+
   group('NearbyMosquesService', () {
-    test('uses the next endpoint after a server error and removes duplicate OSM IDs', () async {
+    test('fails over after 503 and removes duplicate OSM IDs', () async {
       var calls = 0;
       final client = MockClient((request) async {
         calls++;
@@ -52,7 +58,6 @@ void main() {
       final mosques = await service.fetchNearbyMosques(
         latitude: 41.9028,
         longitude: 12.4964,
-        radiusMeters: 3000,
       );
 
       expect(calls, 2);
@@ -64,41 +69,186 @@ void main() {
       expect(mosques.first.distanceMeters, lessThan(mosques.last.distanceMeters));
     });
 
-    test('treats valid HTTP 200 with no elements as an empty result', () async {
-      final client = MockClient((_) async => http.Response('{"elements":[]}', 200));
+    test('searches once at 3 km, expands once to 8 km, and caches a valid empty result', () async {
+      var calls = 0;
+      final client = MockClient((request) async {
+        calls++;
+        if (calls == 1) expect(request.body, contains('around%3A3000'));
+        if (calls == 2) expect(request.body, contains('around%3A8000'));
+        return http.Response('{"elements":[]}', 200);
+      });
       addTearDown(client.close);
-      final service = NearbyMosquesService(client: client, endpoints: const ['https://one.invalid']);
+      final service = NearbyMosquesService(
+        client: client,
+        endpoints: const ['https://one.invalid/api'],
+      );
 
       expect(
         await service.fetchNearbyMosques(latitude: 41.9, longitude: 12.5),
         isEmpty,
       );
+      expect(calls, 2);
+      expect(service.lastSearchRadiusMeters, 8000);
+      final cached = await service.readCachedNearbyMosques(
+        latitude: 41.9,
+        longitude: 12.5,
+        requiredRadiusMeters: 3000,
+      );
+      expect(cached, isNotNull);
+      expect(cached!.mosques, isEmpty);
+      expect(cached.isStale, isFalse);
     });
 
-    test('reports rate limiting after all endpoints return HTTP 429', () async {
-      final client = MockClient((_) async => http.Response('rate limited', 429));
-      addTearDown(client.close);
-      final service = NearbyMosquesService(
-        client: client,
-        endpoints: const ['https://one.invalid', 'https://two.invalid'],
+    test('stops at HTTP 429, honors Retry-After, and blocks immediate requests app-wide', () async {
+      var firstCalls = 0;
+      final firstClient = MockClient((_) async {
+        firstCalls++;
+        return http.Response('rate limited', 429, headers: {'retry-after': '90'});
+      });
+      addTearDown(firstClient.close);
+      final firstService = NearbyMosquesService(
+        client: firstClient,
+        endpoints: const ['https://one.invalid/api', 'https://two.invalid/api'],
       );
 
       await expectLater(
-        service.fetchNearbyMosques(latitude: 41.9, longitude: 12.5),
+        firstService.fetchNearbyMosques(latitude: 41.9, longitude: 12.5),
         throwsA(
-          isA<NearbyMosquesException>().having(
-            (error) => error.kind,
-            'kind',
-            NearbyMosquesFailureKind.rateLimited,
-          ),
+          isA<NearbyMosquesException>()
+              .having((error) => error.kind, 'kind', NearbyMosquesFailureKind.rateLimited)
+              .having((error) => error.retryAfterSeconds, 'retryAfterSeconds', 90),
         ),
       );
+      expect(firstCalls, 1);
+
+      var secondCalls = 0;
+      final secondClient = MockClient((_) async {
+        secondCalls++;
+        return http.Response('{"elements":[]}', 200);
+      });
+      addTearDown(secondClient.close);
+      final secondService = NearbyMosquesService(
+        client: secondClient,
+        endpoints: const ['https://three.invalid/api'],
+      );
+      await expectLater(
+        secondService.fetchNearbyMosques(latitude: 41.9, longitude: 12.5),
+        throwsA(isA<NearbyMosquesException>()),
+      );
+      expect(secondCalls, 0);
+    });
+
+    test('uses fresh local cache without another HTTP request', () async {
+      var networkCalls = 0;
+      final firstClient = MockClient((_) async {
+        networkCalls++;
+        return http.Response(
+          jsonEncode({
+            'elements': [
+              {
+                'type': 'node',
+                'id': 25,
+                'lat': 41.901,
+                'lon': 12.5,
+                'tags': {'name': 'مسجد محفوظ'},
+              },
+            ],
+          }),
+          200,
+        );
+      });
+      addTearDown(firstClient.close);
+      final firstService = NearbyMosquesService(
+        client: firstClient,
+        endpoints: const ['https://one.invalid/api'],
+      );
+      final original = await firstService.fetchNearbyMosques(
+        latitude: 41.9,
+        longitude: 12.5,
+      );
+      expect(original, hasLength(1));
+      expect(networkCalls, 1);
+
+      final secondClient = MockClient((_) async {
+        networkCalls++;
+        return http.Response('unexpected network request', 500);
+      });
+      addTearDown(secondClient.close);
+      final secondService = NearbyMosquesService(
+        client: secondClient,
+        endpoints: const ['https://one.invalid/api'],
+      );
+      final fromCache = await secondService.fetchNearbyMosques(
+        latitude: 41.9,
+        longitude: 12.5,
+      );
+      expect(fromCache, hasLength(1));
+      expect(fromCache.single.name, 'مسجد محفوظ');
+      expect(networkCalls, 1);
+    });
+
+    test('returns expired local cache as stale data for offline fallback', () async {
+      final savedAt = DateTime.now().subtract(const Duration(hours: 13));
+      SharedPreferences.setMockInitialValues({
+        'nearby_mosques_v2_41.900_12.500': jsonEncode({
+          'latitude': 41.9,
+          'longitude': 12.5,
+          'radiusMeters': 3000,
+          'savedAt': savedAt.toIso8601String(),
+          'mosques': [
+            {
+              'id': 'node/42',
+              'name': 'مسجد محفوظ قديماً',
+              'latitude': 41.901,
+              'longitude': 12.5,
+              'address': 'بالقرب من موقعك الجغرافي',
+              'facilities': ['صلوات الجماعة'],
+              'isFridayMosque': false,
+            },
+          ],
+        }),
+      });
+
+      final cached = await NearbyMosquesService().readCachedNearbyMosques(
+        latitude: 41.9,
+        longitude: 12.5,
+        requiredRadiusMeters: 3000,
+      );
+
+      expect(cached, isNotNull);
+      expect(cached!.isStale, isTrue);
+      expect(cached.mosques.single.name, 'مسجد محفوظ قديماً');
+    });
+
+    test('coalesces simultaneous requests for the same location and radius', () async {
+      var calls = 0;
+      final client = MockClient((_) async {
+        calls++;
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        return http.Response('{"elements":[]}', 200);
+      });
+      addTearDown(client.close);
+      final service = NearbyMosquesService(
+        client: client,
+        endpoints: const ['https://one.invalid/api'],
+      );
+
+      final responses = await Future.wait([
+        service.fetchNearbyMosques(latitude: 41.9, longitude: 12.5),
+        service.fetchNearbyMosques(latitude: 41.9, longitude: 12.5),
+      ]);
+
+      expect(responses, everyElement(isEmpty));
+      expect(calls, 2); // One request per radius (3 km, then 8 km), shared by both callers.
     });
 
     test('does not accept malformed JSON as an empty result', () async {
       final client = MockClient((_) async => http.Response('<html>bad gateway</html>', 200));
       addTearDown(client.close);
-      final service = NearbyMosquesService(client: client, endpoints: const ['https://one.invalid']);
+      final service = NearbyMosquesService(
+        client: client,
+        endpoints: const ['https://one.invalid/api'],
+      );
 
       await expectLater(
         service.fetchNearbyMosques(latitude: 41.9, longitude: 12.5),

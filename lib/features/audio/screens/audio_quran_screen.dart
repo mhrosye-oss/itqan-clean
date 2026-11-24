@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:itqan/l10n/app_localizations.dart';
 import 'package:just_audio/just_audio.dart';
 
 class AudioQuranScreen extends StatefulWidget {

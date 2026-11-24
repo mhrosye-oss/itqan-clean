@@ -5,6 +5,7 @@ import '../../../core/services/google_auth_service.dart';
 import '../../itqan_journey/data/journey_auth_api.dart';
 import '../../itqan_journey/referral/services/referral_service.dart';
 import '../../home/home_screen.dart';
+import '../../../core/extensions/context_extensions.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});

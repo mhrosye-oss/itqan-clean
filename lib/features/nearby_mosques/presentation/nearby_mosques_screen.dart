@@ -18,6 +18,8 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
 
   bool _isLoading = true;
   bool _fetchInProgress = false;
+  bool _mosqueRefreshInProgress = false;
+  bool _showingStaleCache = false;
   String? _errorMessage;
   Position? _currentPosition;
   List<NearbyMosque> _mosques = [];
@@ -32,7 +34,7 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
     _determinePositionAndFetch();
   }
 
-  Future<void> _determinePositionAndFetch() async {
+  Future<void> _determinePositionAndFetch({bool forceRefresh = false}) async {
     if (_fetchInProgress) return;
     _fetchInProgress = true;
     if (mounted) {
@@ -44,7 +46,7 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
 
     // مهلة شاملة للموقع والبحث عبر خوادم الخرائط الاحتياطية
     try {
-      await _doFetchWithTimeout().timeout(
+      await _doFetchWithTimeout(forceRefresh: forceRefresh).timeout(
         const Duration(seconds: 35),
         onTimeout: () {
           if (mounted) {
@@ -61,7 +63,7 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
     }
   }
 
-  Future<void> _doFetchWithTimeout() async {
+  Future<void> _doFetchWithTimeout({required bool forceRefresh}) async {
     try {
       // 1. تحقق من تفعيل GPS
       final serviceEnabled = await Geolocator.isLocationServiceEnabled()
@@ -119,7 +121,7 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
 
       if (!mounted) return;
       _currentPosition = position;
-      await _fetchMosquesForPosition(position);
+      await _fetchMosquesForPosition(position, forceRefresh: forceRefresh);
     } catch (e) {
       if (mounted) {
         setState(() {
@@ -131,48 +133,70 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
     }
   }
 
-  Future<void> _fetchMosquesForPosition(Position position) async {
+  Future<void> _fetchMosquesForPosition(
+    Position position, {
+    bool forceRefresh = false,
+  }) async {
+    if (_mosqueRefreshInProgress) return;
+    _mosqueRefreshInProgress = true;
     setState(() {
       _isLoading = true;
       _errorMessage = null;
     });
 
+    NearbyMosquesCacheEntry? cached;
     try {
-      final radii = <double>[_selectedRadius];
-      for (final radius in [3000.0, 5000.0, 8000.0]) {
-        if (radius > _selectedRadius && !radii.contains(radius)) {
-          radii.add(radius);
-        }
+      final cacheEntry = await _mosquesService.readCachedNearbyMosques(
+        latitude: position.latitude,
+        longitude: position.longitude,
+        requiredRadiusMeters: _selectedRadius < 3000 ? 3000 : _selectedRadius,
+      );
+      cached = cacheEntry;
+      if (cacheEntry != null && mounted) {
+        setState(() {
+          _mosques = cacheEntry.mosques;
+          _selectedRadius = cacheEntry.searchedRadiusMeters;
+          _showingStaleCache = cacheEntry.isStale;
+          _isLoading = false;
+        });
+        if (!cacheEntry.isStale && !forceRefresh) return;
       }
 
-      List<NearbyMosque> list = [];
-      var searchedRadius = _selectedRadius;
-      for (final radius in radii) {
-        list = await _mosquesService.fetchNearbyMosques(
-          latitude: position.latitude,
-          longitude: position.longitude,
-          radiusMeters: radius,
-        );
-        searchedRadius = radius;
-        if (list.isNotEmpty) break;
-      }
+      final list = await _mosquesService.fetchNearbyMosques(
+        latitude: position.latitude,
+        longitude: position.longitude,
+        radiusMeters: _selectedRadius,
+        forceRefresh: forceRefresh,
+      );
 
       if (mounted) {
         setState(() {
           _mosques = list;
-          _selectedRadius = searchedRadius;
+          _selectedRadius = _mosquesService.lastSearchRadiusMeters;
+          _showingStaleCache = false;
           _isLoading = false;
         });
       }
     } catch (e) {
       if (mounted) {
         setState(() {
-          _errorMessage = e is NearbyMosquesException
-              ? e.userMessage
-              : 'تعذر تحميل بيانات المساجد. تحقق من الإنترنت ثم أعد المحاولة.';
+          final fallbackCache = cached;
+          if (fallbackCache != null) {
+            _mosques = fallbackCache.mosques;
+            _selectedRadius = fallbackCache.searchedRadiusMeters;
+            _showingStaleCache = true;
+            _errorMessage = 'تعذر تحديث المساجد؛ نعرض آخر بيانات محفوظة وقد تكون قديمة. '
+                '${e is NearbyMosquesException ? e.userMessage : ''}';
+          } else {
+            _errorMessage = e is NearbyMosquesException
+                ? e.userMessage
+                : 'تعذر تحميل بيانات المساجد. تحقق من الإنترنت ثم أعد المحاولة.';
+          }
           _isLoading = false;
         });
       }
+    } finally {
+      _mosqueRefreshInProgress = false;
     }
   }
 
@@ -216,7 +240,7 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
             tooltip: 'تحديث البحث',
-            onPressed: _determinePositionAndFetch,
+            onPressed: () => _determinePositionAndFetch(forceRefresh: true),
           ),
         ],
       ),
@@ -241,13 +265,19 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
             )
           : RefreshIndicator(
               color: const Color(0xFF064E3B),
-              onRefresh: _determinePositionAndFetch,
+              onRefresh: () =>
+                  _determinePositionAndFetch(forceRefresh: true),
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.all(16),
                 children: [
                   // بطاقة حالة الموقع الجغرافي
                   _buildLocationCard(),
+
+                  if (_showingStaleCache) ...[
+                    const SizedBox(height: 10),
+                    _buildStaleCacheBanner(),
+                  ],
 
                   const SizedBox(height: 14),
 
@@ -294,6 +324,33 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
                 ],
               ),
             ),
+      ),
+    );
+  }
+
+  Widget _buildStaleCacheBanner() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: Colors.amber.shade50,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.amber.shade300),
+      ),
+      child: const Row(
+        children: [
+          Icon(Icons.history_rounded, color: Color(0xFF92400E), size: 19),
+          SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              'نعرض آخر بيانات محفوظة؛ قد تكون قديمة بسبب تعذر الاتصال.',
+              style: TextStyle(
+                fontFamily: 'Tajawal',
+                fontSize: 12,
+                color: Color(0xFF78350F),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

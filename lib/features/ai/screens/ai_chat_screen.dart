@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:itqan/core/theme/colors.dart';
+import 'package:itqan/l10n/app_localizations.dart';
 
 class AiChatScreen extends StatefulWidget {
   const AiChatScreen({super.key});

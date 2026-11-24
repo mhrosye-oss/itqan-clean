@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// نموذج بيانات المسجد القريب
 class NearbyMosque {
@@ -72,9 +73,10 @@ enum NearbyMosquesFailureKind {
 }
 
 class NearbyMosquesException implements Exception {
-  const NearbyMosquesException(this.kind);
+  const NearbyMosquesException(this.kind, {this.retryAfterSeconds});
 
   final NearbyMosquesFailureKind kind;
+  final int? retryAfterSeconds;
 
   String get userMessage => switch (kind) {
         NearbyMosquesFailureKind.network =>
@@ -86,7 +88,7 @@ class NearbyMosquesException implements Exception {
         NearbyMosquesFailureKind.timeout =>
           'استغرق الاتصال بخوادم المساجد وقتاً طويلاً. أعد المحاولة بعد قليل.',
         NearbyMosquesFailureKind.rateLimited =>
-          'خوادم المساجد مشغولة بسبب كثرة الطلبات. انتظر قليلاً ثم أعد المحاولة.',
+          'خوادم المساجد مشغولة بسبب كثرة الطلبات. انتظر ${retryAfterSeconds ?? 120} ثانية قبل إعادة المحاولة.',
         NearbyMosquesFailureKind.server =>
           'خوادم بيانات المساجد غير متاحة مؤقتاً. أعد المحاولة لاحقاً.',
         NearbyMosquesFailureKind.invalidData =>
@@ -95,7 +97,42 @@ class NearbyMosquesException implements Exception {
 }
 
 /// خدمة جلب واستعلام المساجد القريبة عبر OpenStreetMap Overpass API
+class NearbyMosquesCacheEntry {
+  const NearbyMosquesCacheEntry({
+    required this.mosques,
+    required this.searchedRadiusMeters,
+    required this.savedAt,
+  });
+
+  final List<NearbyMosque> mosques;
+  final double searchedRadiusMeters;
+  final DateTime savedAt;
+
+  bool get isStale =>
+      DateTime.now().difference(savedAt) > NearbyMosquesService.cacheTtl;
+}
+
 class NearbyMosquesService {
+  static DateTime? _blockedUntil;
+  static int? _retryAfterSeconds;
+  static final Map<String, DateTime> _endpointCooldowns = {};
+  static final Map<String, int> _endpointFailures = {};
+  static final Map<String, NearbyMosquesFailureKind> _endpointLastFailures = {};
+  static final Map<String, Future<List<NearbyMosque>>> _inFlightRequests = {};
+  static final Random _random = Random();
+
+  static const Duration cacheTtl = Duration(hours: 12);
+
+  @visibleForTesting
+  static void resetRateLimitForTesting() {
+    _blockedUntil = null;
+    _retryAfterSeconds = null;
+    _endpointCooldowns.clear();
+    _endpointFailures.clear();
+    _endpointLastFailures.clear();
+    _inFlightRequests.clear();
+  }
+
   NearbyMosquesService({http.Client? client, List<String>? endpoints})
       : _client = client ?? _sharedClient,
         _endpoints = endpoints ?? _overpassEndpoints;
@@ -110,13 +147,201 @@ class NearbyMosquesService {
 
   final http.Client _client;
   final List<String> _endpoints;
+  double _lastSearchRadiusMeters = 3000;
+
+  double get lastSearchRadiusMeters => _lastSearchRadiusMeters;
+
+  static String _cacheKey(double latitude, double longitude) =>
+      'nearby_mosques_v2_${latitude.toStringAsFixed(3)}_${longitude.toStringAsFixed(3)}';
+
+  static void _cooldownEndpoint(
+    String endpoint, {
+    String? retryAfterHeader,
+    NearbyMosquesFailureKind failureKind = NearbyMosquesFailureKind.server,
+  }) {
+    final failures = (_endpointFailures[endpoint] ?? 0) + 1;
+    _endpointFailures[endpoint] = failures;
+    final backoffSeconds = min(300, pow(2, min(failures - 1, 8)).toInt()) +
+        _random.nextInt(4);
+    final advertised = int.tryParse(retryAfterHeader ?? '');
+    final waitSeconds =
+        max(backoffSeconds, advertised ?? 0).clamp(1, 3600).toInt();
+    _endpointCooldowns[endpoint] =
+        DateTime.now().add(Duration(seconds: waitSeconds));
+    _endpointLastFailures[endpoint] = failureKind;
+  }
+
+  Future<NearbyMosquesCacheEntry?> readCachedNearbyMosques({
+    required double latitude,
+    required double longitude,
+    required double requiredRadiusMeters,
+  }) async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final raw = preferences.getString(_cacheKey(latitude, longitude));
+      if (raw == null) return null;
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map<String, dynamic>) return null;
+
+      final centerLatitude = (decoded['latitude'] as num).toDouble();
+      final centerLongitude = (decoded['longitude'] as num).toDouble();
+      final coveredRadius = (decoded['radiusMeters'] as num).toDouble();
+      final centerOffset = Geolocator.distanceBetween(
+        latitude,
+        longitude,
+        centerLatitude,
+        centerLongitude,
+      );
+      if (centerOffset > 120 || requiredRadiusMeters > coveredRadius) return null;
+
+      final savedAt = DateTime.parse(decoded['savedAt'] as String);
+      final rawMosques = decoded['mosques'];
+      if (rawMosques is! List) return null;
+      final mosques = <NearbyMosque>[];
+      for (final rawMosque in rawMosques) {
+        if (rawMosque is! Map<String, dynamic>) continue;
+        final mosqueLatitude = (rawMosque['latitude'] as num).toDouble();
+        final mosqueLongitude = (rawMosque['longitude'] as num).toDouble();
+        final distance = Geolocator.distanceBetween(
+          latitude,
+          longitude,
+          mosqueLatitude,
+          mosqueLongitude,
+        );
+        if (distance > coveredRadius) continue;
+        mosques.add(NearbyMosque(
+          id: rawMosque['id'] as String,
+          name: rawMosque['name'] as String,
+          latitude: mosqueLatitude,
+          longitude: mosqueLongitude,
+          distanceMeters: distance,
+          address: rawMosque['address'] as String,
+          facilities: List<String>.from(rawMosque['facilities'] as List),
+          isFridayMosque: rawMosque['isFridayMosque'] as bool,
+        ));
+      }
+      mosques.sort((a, b) => a.distanceMeters.compareTo(b.distanceMeters));
+      return NearbyMosquesCacheEntry(
+        mosques: mosques,
+        searchedRadiusMeters: coveredRadius,
+        savedAt: savedAt,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _writeCache({
+    required double latitude,
+    required double longitude,
+    required double radiusMeters,
+    required List<NearbyMosque> mosques,
+  }) async {
+    try {
+      final preferences = await SharedPreferences.getInstance();
+      final payload = {
+        'latitude': latitude,
+        'longitude': longitude,
+        'radiusMeters': radiusMeters,
+        'savedAt': DateTime.now().toIso8601String(),
+        'mosques': mosques
+            .map((mosque) => {
+                  'id': mosque.id,
+                  'name': mosque.name,
+                  'latitude': mosque.latitude,
+                  'longitude': mosque.longitude,
+                  'address': mosque.address,
+                  'facilities': mosque.facilities,
+                  'isFridayMosque': mosque.isFridayMosque,
+                })
+            .toList(),
+      };
+      await preferences.setString(
+        _cacheKey(latitude, longitude),
+        jsonEncode(payload),
+      );
+    } catch (e) {
+      debugPrint('NearbyMosques cache write failed (${e.runtimeType})');
+    }
+  }
 
   /// جلب المساجد القريبة من الإحداثيات المعطاة
   Future<List<NearbyMosque>> fetchNearbyMosques({
     required double latitude,
     required double longitude,
-    double radiusMeters = 5000,
+    double radiusMeters = 3000,
+    bool forceRefresh = false,
   }) async {
+    final initialRadius = max(3000, radiusMeters).toDouble();
+    final cached = await readCachedNearbyMosques(
+      latitude: latitude,
+      longitude: longitude,
+      requiredRadiusMeters: initialRadius,
+    );
+    if (!forceRefresh && cached != null && !cached.isStale) {
+      _lastSearchRadiusMeters = cached.searchedRadiusMeters;
+      return cached.mosques;
+    }
+
+    final requestKey =
+        '${_cacheKey(latitude, longitude)}_${initialRadius.round()}';
+    final activeRequest = _inFlightRequests[requestKey];
+    if (activeRequest != null) return activeRequest;
+
+    final request = _searchAndCache(
+      latitude: latitude,
+      longitude: longitude,
+      initialRadius: initialRadius,
+    );
+    _inFlightRequests[requestKey] = request;
+    try {
+      return await request;
+    } finally {
+      _inFlightRequests.remove(requestKey);
+    }
+  }
+
+  Future<List<NearbyMosque>> _searchAndCache({
+    required double latitude,
+    required double longitude,
+    required double initialRadius,
+  }) async {
+    final radii = [initialRadius];
+    if (initialRadius < 8000) radii.add(8000);
+
+    for (final radius in radii) {
+      final results = await _fetchAtRadiusFromNetwork(
+        latitude: latitude,
+        longitude: longitude,
+        radiusMeters: radius,
+      );
+      _lastSearchRadiusMeters = radius;
+      if (results.isNotEmpty || radius == radii.last) {
+        await _writeCache(
+          latitude: latitude,
+          longitude: longitude,
+          radiusMeters: radius,
+          mosques: results,
+        );
+        return results;
+      }
+    }
+    return const [];
+  }
+
+  Future<List<NearbyMosque>> _fetchAtRadiusFromNetwork({
+    required double latitude,
+    required double longitude,
+    required double radiusMeters,
+  }) async {
+    final blockedUntil = _blockedUntil;
+    if (blockedUntil != null && DateTime.now().isBefore(blockedUntil)) {
+      throw NearbyMosquesException(
+        NearbyMosquesFailureKind.rateLimited,
+        retryAfterSeconds: _retryAfterSeconds,
+      );
+    }
+
     final query = '''
 [out:json][timeout:18];
 (
@@ -131,6 +356,12 @@ out center 300;
     var lastFailure = NearbyMosquesFailureKind.network;
 
     for (final endpoint in _endpoints) {
+      final cooldown = _endpointCooldowns[endpoint];
+      if (cooldown != null && DateTime.now().isBefore(cooldown)) {
+        lastFailure =
+            _endpointLastFailures[endpoint] ?? NearbyMosquesFailureKind.server;
+        continue;
+      }
       try {
         final response = await _client
             .post(
@@ -146,6 +377,8 @@ out center 300;
         if (response.statusCode == 200) {
           final decoded = jsonDecode(utf8.decode(response.bodyBytes));
           if (decoded is Map<String, dynamic> && decoded['elements'] is List) {
+            _endpointCooldowns.remove(endpoint);
+            _endpointFailures.remove(endpoint);
             data = decoded;
             break;
           }
@@ -153,17 +386,39 @@ out center 300;
           continue;
         }
         if (response.statusCode == 429) {
-          lastFailure = NearbyMosquesFailureKind.rateLimited;
+          final advertised = int.tryParse(response.headers['retry-after'] ?? '');
+          final waitSeconds = (advertised ?? 120).clamp(60, 900).toInt();
+          _retryAfterSeconds = waitSeconds;
+          _blockedUntil = DateTime.now().add(Duration(seconds: waitSeconds));
+          throw NearbyMosquesException(
+            NearbyMosquesFailureKind.rateLimited,
+            retryAfterSeconds: waitSeconds,
+          );
         } else if (response.statusCode == 403 || response.statusCode >= 500) {
           lastFailure = NearbyMosquesFailureKind.server;
+          _cooldownEndpoint(
+            endpoint,
+            retryAfterHeader: response.headers['retry-after'],
+            failureKind: NearbyMosquesFailureKind.server,
+          );
         } else {
           lastFailure = NearbyMosquesFailureKind.invalidData;
         }
         await Future<void>.delayed(const Duration(milliseconds: 250));
+      } on NearbyMosquesException {
+        rethrow;
       } on TimeoutException {
         lastFailure = NearbyMosquesFailureKind.timeout;
+        _cooldownEndpoint(
+          endpoint,
+          failureKind: NearbyMosquesFailureKind.timeout,
+        );
       } on FormatException {
         lastFailure = NearbyMosquesFailureKind.invalidData;
+        _cooldownEndpoint(
+          endpoint,
+          failureKind: NearbyMosquesFailureKind.invalidData,
+        );
       } catch (e) {
         debugPrint('NearbyMosquesService request failed (${e.runtimeType})');
         final message = e.toString().toLowerCase();
@@ -179,6 +434,7 @@ out center 300;
         } else {
           lastFailure = NearbyMosquesFailureKind.network;
         }
+        _cooldownEndpoint(endpoint, failureKind: lastFailure);
       }
     }
 

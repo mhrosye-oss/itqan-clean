@@ -66,6 +66,8 @@
   "recitationNextAyah": "الآية التالية ←",
   "recitationRecording": "جارٍ التسجيل",
   "recitationProcessing": "جارٍ التحليل...",
+  "recitationNextAyahLabel": "الآية التالية",
+  "recitationLastAyah": "هذه آخر آية",
 
   "resultsTitle": "النتائج",
   "resultsOverallScore": "النتيجة الإجمالية",
@@ -96,7 +98,6 @@
   "progressTajweedMastery": "إتقان التجويد",
   "teacher_home_title": "شاشة المعلم",
 
-
   "settingsTitle": "الإعدادات",
   "settingsProfile": "الملف الشخصي",
   "settingsName": "الاسم",
@@ -124,6 +125,17 @@
   "settingsOpenSource": "مفتوح المصدر — رخصة MIT",
   "settingsCredits": "مصادر البيانات: quran.com • EveryAyah.com",
   "settingsBookmarks": "الإشارات المرجعية",
+  "settingsSaveLanguageError": "تعذّر حفظ اللغة",
+  "settingsLangArabic": "العربية",
+  "settingsLangEnglish": "الإنجليزية",
+  "settingsLangFrench": "الفرنسية",
+  "settingsLangTurkish": "التركية",
+  "settingsLangUrdu": "الأردية",
+  "settingsLangBengali": "البنغالية",
+  "settingsLangHindi": "الهندية",
+  "settingsLangSpanish": "الإسبانية",
+  "settingsLangIndonesian": "الإندونيسية",
+  "settingsLangUzbek": "الأوزبكية",
 
   "bookmarksTitle": "الإشارات المرجعية",
   "bookmarksEmpty": "لا توجد إشارات بعد",
@@ -166,5 +178,94 @@
   "wordDetailYouSaid": "ما قلته",
   "wordDetailCorrect": "الصحيح",
   "wordDetailTajweedRule": "قاعدة التجويد",
-  "wordDetailPracticeAyah": "تدرّب على هذه الآية"
+  "wordDetailPracticeAyah": "تدرّب على هذه الآية",
+
+  "aboutTitle": "حول التطبيق",
+  "aboutWhoWeAre": "من نحن",
+  "aboutContact": "تواصل معنا",
+  "aboutWhatsapp": "واتساب",
+  "aboutEmail": "البريد الإلكتروني",
+
+  "adhkarMorning": "أذكار الصباح",
+  "adhkarEvening": "أذكار المساء",
+  "adhkarSleep": "أذكار النوم",
+  "adhkarRepeatCount": "عدد مرات الترديد",
+
+  "duasTitle": "الأدعية",
+  "duasCopied": "تم نسخ الدعاء",
+
+  "smartAdhkarTitle": "الأذكار الذكية",
+
+  "aiChatTitle": "المساعد الذكي",
+  "aiChatHint": "اكتب سؤالك هنا...",
+  "aiChatSend": "إرسال",
+
+  "audioQuranTitle": "القرآن الصوتي",
+  "audioQuranSearchHint": "ابحث عن سورة...",
+  "audioQuranSearchTooltip": "بحث",
+
+  "loginEmail": "البريد الإلكتروني",
+  "loginPassword": "كلمة المرور",
+  "loginSignIn": "تسجيل الدخول",
+  "loginOr": "أو",
+
+  "registerTitle": "إنشاء حساب",
+  "registerFullName": "الاسم الكامل",
+  "registerEmail": "البريد الإلكتروني",
+  "registerPhone": "رقم الهاتف",
+  "registerPassword": "كلمة المرور",
+  "registerReferralCode": "رمز الإحالة",
+  "registerValidation": "يرجى ملء جميع الحقول",
+  "registerGoogleError": "تعذّر تسجيل الدخول بجوجل",
+  "registerError": "تعذّر إنشاء الحساب",
+  "registerNotifError": "تعذّر تفعيل الإشعارات",
+
+  "prayerTimesTitle": "مواقيت الصلاة",
+  "prayerFajr": "الفجر",
+  "prayerDhuhr": "الظهر",
+  "prayerAsr": "العصر",
+  "prayerMaghrib": "المغرب",
+  "prayerIsha": "العشاء",
+  "prayerSunrise": "الشروق",
+
+  "qiblaTitle": "القبلة",
+  "qiblaDirection": "اتجاه القبلة",
+  "qiblaLoading": "جارٍ تحديد الاتجاه...",
+  "qiblaError": "تعذّر تحديد اتجاه القبلة",
+
+  "nearbyMosquesTitle": "المساجد القريبة",
+  "nearbyMosquesLoading": "جارٍ البحث عن المساجد...",
+  "nearbyMosquesError": "تعذّر تحميل المساجد",
+  "nearbyMosquesEmpty": "لا توجد مساجد قريبة",
+
+  "hijriCalendarTitle": "التقويم الهجري",
+
+  "tasbihTitle": "السبحة",
+  "tasbihReset": "إعادة الضبط",
+  "tasbihResetConfirm": "هل تريد إعادة ضبط العداد؟",
+  "tasbihResetYes": "نعم",
+  "tasbihResetCancel": "إلغاء",
+
+  "tafsirTitle": "التفسير",
+  "tafsirNoSurahs": "لا توجد سور",
+  "tafsirNoAyahs": "لا توجد آيات",
+  "tafsirRetry": "إعادة المحاولة",
+
+  "zakatTitle": "حاسبة الزكاة",
+  "zakatCurrency": "العملة",
+  "zakatWaterMethod": "طريقة حساب الماء",
+  "zakatRain": "مطري",
+  "zakatCost": "تكلفة",
+
+  "waqfTitle": "الوقف",
+  "waqfSubtitle": "تبرع بالوقف",
+  "waqfStats": "إحصائيات الوقف",
+
+  "sacredPlacesTitle": "الأماكن المقدسة",
+  "sacredPlacesComingSoon": "قريباً...",
+
+  "tajweedLessonsTitle": "دروس التجويد",
+  "tajweedMushafTooltip": "فتح المصحف",
+
+  "hadithadTitle": "الأحاديث النبوية"
 }

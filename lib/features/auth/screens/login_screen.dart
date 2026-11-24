@@ -7,6 +7,7 @@ import '../../itqan_journey/data/journey_auth_api.dart';
 import 'register_screen.dart';
 import '../../home/home_screen.dart';
 import '../../../core/theme/colors.dart';
+import '../../../core/extensions/context_extensions.dart';
 
 class LoginScreen extends StatefulWidget {
   final bool sessionExpired;
@@ -30,7 +31,7 @@ class _LoginScreenState extends State<LoginScreen> {
     _restoreSavedCredentials();
     if (widget.sessionExpired) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _message('انتهت الجلسة. سجّل الدخول للمتابعة.');
+        if (mounted) _message(context.l10n.loginSessionExpired);
       });
     }
   }
@@ -42,7 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
       _email.text = saved['email'] ?? '';
       _password.text = saved['pass'] ?? '';
     } catch (_) {
-      if (mounted) _message('تعذر استعادة بيانات الدخول المحفوظة.');
+      if (mounted) _message(context.l10n.loginRestoreCredentialsError);
     }
   }
 
@@ -55,7 +56,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _login() async {
     if (_email.text.trim().isEmpty || _password.text.isEmpty) {
-      _message('أدخل البريد وكلمة المرور.');
+      _message(context.l10n.loginEnterEmailPassword);
       return;
     }
     setState(() => _busy = true);
@@ -92,13 +93,13 @@ class _LoginScreenState extends State<LoginScreen> {
       if (!mounted) return;
       if (result.isCancelled) return;
       if (!result.success || result.firebaseIdToken == null) {
-        _message(result.message ?? 'فشل تسجيل الدخول بواسطة Google');
+        if (mounted) _message(context.l10n.loginGoogleFailed(result.message ?? ''));
         return;
       }
 
       await _api.firebaseLogin(idToken: result.firebaseIdToken!);
       if (!mounted) return;
-      _message('تم تسجيل الدخول بنجاح');
+      if (mounted) _message(context.l10n.loginGoogleSuccess);
 
       await _registerPushNotifications();
 
@@ -113,7 +114,7 @@ class _LoginScreenState extends State<LoginScreen> {
         );
       }
     } catch (e) {
-      if (mounted) _message('حدث خطأ أثناء الاتصال: $e');
+      if (mounted) _message(context.l10n.loginGoogleError(e.toString()));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -123,10 +124,10 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       final registered = await FcmService.registerCurrentDevice();
       if (!registered) {
-        _message('لم تُفعّل إشعارات إتقان. تحقق من إذن الإشعارات في إعدادات الجهاز.');
+        _message(context.l10n.loginNotifDisabled);
       }
     } catch (error) {
-      _message('تم تسجيل الدخول، لكن تعذر تفعيل الإشعارات: $error');
+      _message(context.l10n.loginNotifError(error.toString()));
     }
   }
 
@@ -187,8 +188,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                       const SizedBox(height: 6),
-                      const Text(
-                        'مساحة يومية للسكينة والقرآن',
+                      Text(
+                        context.l10n.loginSubtitle,
                         style: TextStyle(
                           fontFamily: 'Tajawal',
                           fontSize: 14,
@@ -220,8 +221,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Text(
-                        'تسجيل الدخول',
+                      Text(
+                        context.l10n.loginTitle,
                         style: TextStyle(
                           fontFamily: 'Tajawal',
                           fontSize: 20,
@@ -237,7 +238,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         controller: _email,
                         keyboardType: TextInputType.emailAddress,
                         decoration: InputDecoration(
-                          labelText: 'البريد الإلكتروني',
+                          labelText: context.l10n.loginEmail,
                           prefixIcon: const Icon(Icons.email_outlined,
                               color: ItqanColors.emerald, size: 20),
                           filled: true,
@@ -264,7 +265,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         controller: _password,
                         obscureText: _obscure,
                         decoration: InputDecoration(
-                          labelText: 'كلمة المرور',
+                          labelText: context.l10n.loginPassword,
                           prefixIcon: const Icon(Icons.lock_outline_rounded,
                               color: ItqanColors.emerald, size: 20),
                           filled: true,
@@ -306,8 +307,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                   borderRadius: BorderRadius.circular(5)),
                             ),
                           ),
-                          const Text(
-                            'تذكر بيانات الدخول',
+                          Text(
+                            context.l10n.loginRememberMe,
                             style: TextStyle(
                               fontFamily: 'Tajawal',
                               fontSize: 13,
@@ -367,7 +368,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Expanded(child: Divider(color: ItqanColors.border.withValues(alpha: 0.8))),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 14),
-                    child: Text('أو',
+                    child: Text(context.l10n.loginOr,
                         style: TextStyle(
                             color: ItqanColors.muted,
                             fontSize: 13,
@@ -431,10 +432,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           context,
                           MaterialPageRoute<void>(
                               builder: (_) => const RegisterScreen())),
-                      child: const Text(
-                        'إنشاء حساب',
-                        style: TextStyle(color: ItqanColors.emerald, fontWeight: FontWeight.w600),
-                      ),
+                      child: Text(
+                          context.l10n.loginCreateAccount,
+                          style: TextStyle(color: ItqanColors.emerald, fontWeight: FontWeight.w600),
+                        ),
                     ),
                     Container(
                       width: 1,
@@ -447,10 +448,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           context,
                           MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
                           (_) => false),
-                      child: const Text(
-                        'المتابعة كضيف',
-                        style: TextStyle(color: ItqanColors.inkSoft, fontWeight: FontWeight.w500),
-                      ),
+                      child: Text(
+                          context.l10n.loginContinueAsGuest,
+                          style: TextStyle(color: ItqanColors.inkSoft, fontWeight: FontWeight.w500),
+                        ),
                     ),
                   ],
                 ),

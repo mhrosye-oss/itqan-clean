@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:itqan/l10n/app_localizations.dart';
 import 'adhkar_detail_screen.dart';
 
 class NewAdhkarScreen extends StatefulWidget {
