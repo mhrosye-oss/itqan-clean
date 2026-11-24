@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:just_audio/just_audio.dart';
 
 import '../../prayer/services/prayer_times_service.dart';
 
@@ -20,6 +21,7 @@ class NextPrayerBanner extends StatefulWidget {
 class _NextPrayerBannerState extends State<NextPrayerBanner> {
   PrayerTime? _prayer;
   Timer? _timer;
+  final AudioPlayer _adhanPlayer = AudioPlayer();
   Duration _remaining = const Duration(hours: 1, minutes: 24, seconds: 18);
   bool _isPlayingAdhan = false;
 
@@ -33,7 +35,34 @@ class _NextPrayerBannerState extends State<NextPrayerBanner> {
   @override
   void dispose() {
     _timer?.cancel();
+    _adhanPlayer.dispose();
     super.dispose();
+  }
+
+  Future<void> _toggleAdhanPlayback() async {
+    if (_isPlayingAdhan) {
+      await _adhanPlayer.stop();
+      if (mounted) setState(() => _isPlayingAdhan = false);
+      return;
+    }
+
+    try {
+      await _adhanPlayer.setAsset('assets/audio/adhan.mp3');
+      if (!mounted) return;
+      setState(() => _isPlayingAdhan = true);
+      await _adhanPlayer.play();
+      if (mounted) setState(() => _isPlayingAdhan = false);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _isPlayingAdhan = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('تعذر تشغيل الأذان: $error'),
+          backgroundColor: const Color(0xFF064E3B),
+          duration: const Duration(seconds: 3),
+        ),
+      );
+    }
   }
 
   Future<void> _fetchNextPrayer() async {
@@ -332,18 +361,7 @@ class _NextPrayerBannerState extends State<NextPrayerBanner> {
                         borderRadius: BorderRadius.circular(16),
                         child: InkWell(
                           borderRadius: BorderRadius.circular(16),
-                          onTap: () {
-                            setState(() => _isPlayingAdhan = !_isPlayingAdhan);
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(_isPlayingAdhan
-                                    ? 'تم تشغيل تجربة الأذان بصوت ندي'
-                                    : 'تم إيقاف الأذان'),
-                                backgroundColor: const Color(0xFF064E3B),
-                                duration: const Duration(seconds: 2),
-                              ),
-                            );
-                          },
+                          onTap: _toggleAdhanPlayback,
                           child: Container(
                             height: 48,
                             decoration: BoxDecoration(

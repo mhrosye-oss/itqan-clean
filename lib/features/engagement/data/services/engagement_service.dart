@@ -18,11 +18,17 @@ class EngagementService {
   // Cache of UUIDs tracked in the current session to prevent redundant POST calls.
   final Set<String> _trackedUuids = <String>{};
 
-  /// Constructs common headers with authentication token if available.
+  /// Constructs common headers with authentication token and locale if available.
   Future<Map<String, String>> _buildHeaders() async {
     final headers = <String, String>{
       'Accept': 'application/json',
     };
+    try {
+      final locale = await AuthService.getPreferredLocale();
+      headers['Accept-Language'] = locale;
+    } catch (_) {
+      headers['Accept-Language'] = 'ar';
+    }
     try {
       final token = await AuthService.getToken();
       if (token != null && token.trim().isNotEmpty) {

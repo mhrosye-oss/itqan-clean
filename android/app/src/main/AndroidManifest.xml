@@ -14,7 +14,8 @@
         android:label="إتقان"
         android:name="${applicationName}"
         android:icon="@drawable/ic_itqan_launcher"
-        android:roundIcon="@drawable/ic_itqan_launcher">
+        android:roundIcon="@drawable/ic_itqan_launcher"
+        android:enableOnBackInvokedCallback="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"

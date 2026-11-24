@@ -4,16 +4,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
+import 'package:speech_to_text/speech_to_text.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/typography.dart';
 import '../../../../core/ui/base_widgets.dart';
 import '../../../quran/models/ayah.dart';
 import '../../../quran/services/quran_service.dart';
 import '../../data/audio/audio_player_service.dart';
-import '../../data/audio/engine/asr_engine.dart';
-import '../../data/audio/engine/no_op_asr_engine.dart';
+import '../../data/audio/engine/quran_recitation_evaluator.dart';
 
-/// شاشة "سمّع لي" – تسجيل التلاوة، الاستماع إليها، والتحقق من الحفظ
+/// شاشة "سمّع لي" – تسجيل التلاوة، التعرف الصوتي المباشر، والتحقق الذكي من الحفظ
 class QuranTeacherRecitationScreen extends ConsumerStatefulWidget {
   const QuranTeacherRecitationScreen({super.key});
 
@@ -27,7 +27,7 @@ class _QuranTeacherRecitationScreenState
   final QuranService _quranService = QuranService();
   final AudioRecorder _recorder = AudioRecorder();
   final AudioPlayerService _audioPlaybackService = AudioPlayerService();
-  final AsrEngine _asrEngine = NoOpAsrEngine();
+  final SpeechToText _speech = SpeechToText();
 
   List<Surah> _surahs = [];
   Surah? _selectedSurah;
@@ -42,11 +42,16 @@ class _QuranTeacherRecitationScreenState
   bool _isPlayingRecorded = false;
   bool _isAnalyzing = false;
 
+  bool _speechReady = false;
+  String _liveTranscript = '';
+  String? _selectedArabicLocale;
+
   @override
   void initState() {
     super.initState();
     _checkDisclaimerAndLoadSurahs();
     _setupPlaybackListener();
+    _initSpeechRecognizer();
   }
 
   @override
@@ -54,6 +59,7 @@ class _QuranTeacherRecitationScreenState
     _recordingTimer?.cancel();
     _recorder.dispose();
     _audioPlaybackService.dispose();
+    if (_speech.isListening) _speech.cancel();
     super.dispose();
   }
 
@@ -67,10 +73,36 @@ class _QuranTeacherRecitationScreenState
     });
   }
 
+  Future<void> _initSpeechRecognizer() async {
+    try {
+      final available = await _speech.initialize(
+        onError: (_) {
+          if (mounted) setState(() {});
+        },
+        onStatus: (_) {
+          if (mounted) setState(() {});
+        },
+      );
+      if (available && mounted) {
+        _speechReady = true;
+        final locales = await _speech.locales();
+        final arabicLoc = locales.firstWhere(
+          (loc) {
+            final id = loc.localeId.toLowerCase().replaceAll('_', '-');
+            return id == 'ar' || id.startsWith('ar-');
+          },
+          orElse: () => locales.isNotEmpty ? locales.first : LocaleName('ar-SA', 'Arabic'),
+        );
+        _selectedArabicLocale = arabicLoc.localeId;
+      }
+    } catch (_) {}
+  }
+
   Future<void> _checkDisclaimerAndLoadSurahs() async {
     try {
       final settingsBox = await Hive.openBox('settings');
-      final seenDisclaimer = settingsBox.get('seen_recitation_disclaimer') == true;
+      final seenDisclaimer =
+          settingsBox.get('seen_recitation_disclaimer') == true;
       if (!seenDisclaimer && mounted) {
         Navigator.of(context).pushReplacementNamed('/recitation_intro');
         return;
@@ -100,16 +132,15 @@ class _QuranTeacherRecitationScreenState
   }
 
   Future<void> _startRecording() async {
-    // إيقاف أي استماع سابق
     await _audioPlaybackService.stop();
 
-    // فحص إذن الميكروفون فقط عند الضغط
     final hasPermission = await _recorder.hasPermission();
     if (!hasPermission) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('يرجى منح إذن استخدام الميكروفون لتتمكن من التسميع والتسجيل.'),
+          content: Text(
+              'يرجى منح إذن استخدام الميكروفون لتتمكن من التسميع والتسجيل.'),
           backgroundColor: ItqanColors.roseGold,
         ),
       );
@@ -134,6 +165,7 @@ class _QuranTeacherRecitationScreenState
         _isRecording = true;
         _recordingSeconds = 0;
         _recordedFilePath = null;
+        _liveTranscript = '';
       });
 
       _recordingTimer?.cancel();
@@ -142,6 +174,27 @@ class _QuranTeacherRecitationScreenState
           setState(() => _recordingSeconds++);
         }
       });
+
+      // تشغيل التعرف الصوتي المباشر باللغة العربية بالتوازي
+      if (_speechReady) {
+        try {
+          await _speech.listen(
+            onResult: (result) {
+              if (mounted) {
+                setState(() {
+                  _liveTranscript = result.recognizedWords;
+                });
+              }
+            },
+            localeId: _selectedArabicLocale,
+            listenOptions: SpeechListenOptions(
+              listenMode: ListenMode.dictation,
+              cancelOnError: false,
+              partialResults: true,
+            ),
+          );
+        } catch (_) {}
+      }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -158,6 +211,9 @@ class _QuranTeacherRecitationScreenState
     _recordingTimer?.cancel();
     try {
       final path = await _recorder.stop();
+      if (_speech.isListening) {
+        await _speech.stop();
+      }
       setState(() {
         _isRecording = false;
         _recordedFilePath = path;
@@ -188,15 +244,30 @@ class _QuranTeacherRecitationScreenState
   }
 
   Future<void> _analyzeRecitation() async {
-    if (_recordedFilePath == null) return;
+    if (_recordedFilePath == null || _selectedSurah == null) return;
 
     setState(() => _isAnalyzing = true);
 
     try {
-      // استدعاء محرك ASR الحقيقي
-      final result = await _asrEngine.recognize(_recordedFilePath!);
+      // 1. جلب آيات السورة المحددة للمقطع المستهدف
+      final allAyahs = await _quranService.getAyahs(_selectedSurah!.number);
+      final targetAyahs = allAyahs.where((a) {
+        return a.ayahNumber >= _targetStartAyah &&
+            a.ayahNumber <= _targetEndAyah;
+      }).toList();
 
-      // حفظ جلسة التسميع في Hive
+      final expectedQuranText =
+          targetAyahs.map((a) => a.textUthmani).join(' ');
+      final reciterAudioUrl =
+          targetAyahs.isNotEmpty ? targetAyahs.first.audioUrl : null;
+
+      // 2. تقييم التلاوة ومقارنة الكلمات القرآنية
+      final evaluation = QuranRecitationEvaluator.evaluate(
+        transcript: _liveTranscript,
+        expectedQuranText: expectedQuranText,
+      );
+
+      // 3. حفظ جلسة التسميع الكاملة في Hive
       final box = await Hive.openBox('quran_teacher_recitation');
       final recordData = {
         'surah': _selectedSurah?.number ?? 1,
@@ -204,18 +275,25 @@ class _QuranTeacherRecitationScreenState
         'startAyah': _targetStartAyah,
         'endAyah': _targetEndAyah,
         'audioPath': _recordedFilePath,
-        'engineUnavailable': result.engineUnavailable,
-        'transcript': result.transcript,
-        'expectedText': result.expectedText ?? 'تلاوة ${_selectedSurah?.nameArabic} الآيات ($_targetStartAyah - $_targetEndAyah)',
+        'reciterAudioUrl': reciterAudioUrl,
+        'engineUnavailable': false,
+        'hasLiveRecognition': evaluation.hasLiveRecognition,
+        'accuracy': evaluation.accuracyPercentage,
+        'matchedCount': evaluation.matchedWordsCount,
+        'totalWords': evaluation.totalExpectedWords,
+        'transcript': evaluation.transcript,
+        'expectedText': evaluation.expectedText,
+        'wordAnalysis': evaluation.wordAnalysis.map((w) => w.toMap()).toList(),
         'timestamp': DateTime.now().toIso8601String(),
       };
+
       await box.put('lastResult', recordData);
       await box.add(recordData);
 
       if (!mounted) return;
       setState(() => _isAnalyzing = false);
 
-      // الانتقال إلى شاشة النتيجة
+      // 4. الانتقال إلى شاشة النتيجة التفاعلية
       Navigator.of(context).pushNamed('/recitation_result');
     } catch (e) {
       if (mounted) {
@@ -247,7 +325,8 @@ class _QuranTeacherRecitationScreenState
           actions: [
             IconButton(
               tooltip: 'تنويه التسميع',
-              icon: const Icon(Icons.info_outline_rounded, color: ItqanColors.emerald),
+              icon: const Icon(Icons.info_outline_rounded,
+                  color: ItqanColors.emerald),
               onPressed: () {
                 Navigator.of(context).pushNamed('/recitation_intro');
               },
@@ -261,6 +340,12 @@ class _QuranTeacherRecitationScreenState
               children: [
                 // اختيار السورة والآيات المستهدفة
                 _buildTargetSelector(),
+
+                const SizedBox(height: 16),
+
+                // معاينة التعرف الصوتي المباشر أثناء التسجيل
+                if (_isRecording && _liveTranscript.isNotEmpty)
+                  _buildLiveTranscriptCard(),
 
                 const Spacer(),
 
@@ -312,13 +397,19 @@ class _QuranTeacherRecitationScreenState
                   isExpanded: true,
                   decoration: InputDecoration(
                     labelText: 'السورة',
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12)),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 8),
                   ),
-                  items: _surahs.map((s) => DropdownMenuItem(
-                    value: s,
-                    child: Text(s.nameArabic, style: const TextStyle(fontFamily: ItqanTypography.arabicFont)),
-                  )).toList(),
+                  items: _surahs
+                      .map((s) => DropdownMenuItem(
+                            value: s,
+                            child: Text(s.nameArabic,
+                                style: const TextStyle(
+                                    fontFamily: ItqanTypography.arabicFont)),
+                          ))
+                      .toList(),
                   onChanged: (s) {
                     if (s != null) {
                       setState(() {
@@ -337,18 +428,23 @@ class _QuranTeacherRecitationScreenState
                     initialValue: _targetStartAyah,
                     decoration: InputDecoration(
                       labelText: 'من آية',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12)),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 8),
                     ),
                     items: List.generate(
                       _selectedSurah!.ayahCount,
-                      (i) => DropdownMenuItem(value: i + 1, child: Text('${i + 1}')),
+                      (i) => DropdownMenuItem(
+                          value: i + 1, child: Text('${i + 1}')),
                     ),
                     onChanged: (val) {
                       if (val != null) {
                         setState(() {
                           _targetStartAyah = val;
-                          if (_targetEndAyah < _targetStartAyah) _targetEndAyah = _targetStartAyah;
+                          if (_targetEndAyah < _targetStartAyah) {
+                            _targetEndAyah = _targetStartAyah;
+                          }
                         });
                       }
                     },
@@ -360,8 +456,10 @@ class _QuranTeacherRecitationScreenState
                     initialValue: _targetEndAyah,
                     decoration: InputDecoration(
                       labelText: 'إلى آية',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12)),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 8),
                     ),
                     items: List.generate(
                       _selectedSurah!.ayahCount - _targetStartAyah + 1,
@@ -385,6 +483,51 @@ class _QuranTeacherRecitationScreenState
     );
   }
 
+  Widget _buildLiveTranscriptCard() {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: ItqanColors.emerald.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: ItqanColors.emerald.withValues(alpha: 0.25)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.record_voice_over_rounded,
+              size: 20, color: ItqanColors.emerald),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'التقاط التلاوة الصوتي المباشر:',
+                  style: TextStyle(
+                    fontFamily: ItqanTypography.uiFont,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.bold,
+                    color: ItqanColors.emeraldDark,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  _liveTranscript,
+                  style: const TextStyle(
+                    fontFamily: ItqanTypography.arabicFont,
+                    fontSize: 14,
+                    height: 1.5,
+                    color: ItqanColors.ink,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildRecordingSection() {
     return Column(
       children: [
@@ -401,10 +544,10 @@ class _QuranTeacherRecitationScreenState
         const SizedBox(height: 8),
         Text(
           _isRecording
-              ? 'جاري التسجيل... رتّل بهدوء ووضوح'
+              ? 'جاري التسجيل والتقاط التلاوة... رتّل بهدوء ووضوح'
               : _recordedFilePath != null
                   ? 'تم اكتمال التسجيل، يمكنك الاستماع له وتحليله'
-                  : 'اضغط على الميكروفون لبدء التسجيل',
+                  : 'اضغط على الميكروفون لبدء التسميع',
           style: TextStyle(
             fontFamily: ItqanTypography.uiFont,
             fontSize: 13,
@@ -425,7 +568,9 @@ class _QuranTeacherRecitationScreenState
               color: _isRecording ? ItqanColors.roseGold : ItqanColors.emerald,
               boxShadow: [
                 BoxShadow(
-                  color: (_isRecording ? ItqanColors.roseGold : ItqanColors.emerald)
+                  color: (_isRecording
+                          ? ItqanColors.roseGold
+                          : ItqanColors.emerald)
                       .withValues(alpha: 0.35),
                   blurRadius: _isRecording ? 24 : 14,
                   spreadRadius: _isRecording ? 4 : 0,
@@ -456,19 +601,24 @@ class _QuranTeacherRecitationScreenState
           Row(
             children: [
               IconButton.filledTonal(
-                tooltip: _isPlayingRecorded ? 'إيقاف الاستماع' : 'استمع لتسجيلك',
+                tooltip:
+                    _isPlayingRecorded ? 'إيقاف الاستماع' : 'استمع لتسجيلك',
                 style: IconButton.styleFrom(
-                  backgroundColor: ItqanColors.emerald.withValues(alpha: 0.15),
+                  backgroundColor:
+                      ItqanColors.emerald.withValues(alpha: 0.15),
                   foregroundColor: ItqanColors.emerald,
                 ),
-                icon: Icon(_isPlayingRecorded ? Icons.pause_rounded : Icons.play_arrow_rounded),
+                icon: Icon(_isPlayingRecorded
+                    ? Icons.pause_rounded
+                    : Icons.play_arrow_rounded),
                 onPressed: _togglePlayback,
               ),
               const SizedBox(width: 12),
               const Expanded(
                 child: Text(
                   'استمع إلى تلاوتك المسجلة للتحقق من وضوح الصوت',
-                  style: TextStyle(fontFamily: ItqanTypography.uiFont, fontSize: 13),
+                  style: TextStyle(
+                      fontFamily: ItqanTypography.uiFont, fontSize: 13),
                 ),
               ),
               TextButton(
@@ -492,17 +642,21 @@ class _QuranTeacherRecitationScreenState
               style: FilledButton.styleFrom(
                 backgroundColor: ItqanColors.emerald,
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14)),
               ),
               icon: _isAnalyzing
                   ? const SizedBox(
                       width: 18,
                       height: 18,
-                      child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                      child: CircularProgressIndicator(
+                          color: Colors.white, strokeWidth: 2),
                     )
                   : const Icon(Icons.analytics_rounded, size: 20),
               label: Text(
-                _isAnalyzing ? 'جاري التحقق من التسميع...' : 'تحليل التسميع وعرض النتيجة',
+                _isAnalyzing
+                    ? 'جاري التحقق من التسميع...'
+                    : 'تحليل التسميع وعرض النتيجة',
                 style: const TextStyle(
                   fontFamily: ItqanTypography.uiFont,
                   fontSize: 15,

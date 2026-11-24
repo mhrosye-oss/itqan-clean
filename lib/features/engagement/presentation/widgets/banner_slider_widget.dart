@@ -17,7 +17,7 @@ class BannerSliderWidget extends StatefulWidget {
 
   const BannerSliderWidget({
     super.key,
-    this.placementKey = 'home_top_desktop',
+    this.placementKey = 'home_top_mobile',
     this.onNavigateRoute,
     this.padding = const EdgeInsets.symmetric(horizontal: 16),
   });

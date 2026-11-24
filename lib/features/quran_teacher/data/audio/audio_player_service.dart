@@ -26,6 +26,18 @@ class AudioPlayerService {
     }
   }
 
+  /// تشغيل ملف صوتي من رابط مباشر عبر الإنترنت
+  Future<void> playUrl(String url) async {
+    try {
+      await _player.stop();
+      await _player.setUrl(url);
+      await _player.play();
+    } catch (e) {
+      debugPrint('AudioPlayerService url playback error: $e');
+      rethrow;
+    }
+  }
+
   /// تشغيل ملف تسجيل صوتي محلي (للاستماع للتسميع المسجل)
   Future<void> playFilePath(String filePath) async {
     try {

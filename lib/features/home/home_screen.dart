@@ -408,7 +408,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   // Banners (home_top_desktop) - Between NextPrayerBanner and JourneyBanner
                   BannerSliderWidget(
-                    placementKey: 'home_top_desktop',
+                    placementKey: 'home_top_mobile',
                     onNavigateRoute: (route) => _open(context, route),
                     padding: const EdgeInsets.only(top: 18),
                   ),
@@ -763,7 +763,7 @@ class _HomeScreenState extends State<HomeScreen> {
         borderRadius: BorderRadius.circular(18),
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: ItqanColors.border),
@@ -778,40 +778,46 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Row(
             children: [
               const Icon(Icons.chevron_left_rounded,
-                  size: 16, color: ItqanColors.muted),
-              const Spacer(),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontFamily: 'Tajawal',
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: ItqanColors.ink,
+                  size: 15, color: ItqanColors.muted),
+              const SizedBox(width: 4),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontFamily: 'Tajawal',
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: ItqanColors.ink,
+                      ),
                     ),
-                  ),
-                  Text(
-                    subtitle,
-                    style: const TextStyle(
-                      fontFamily: 'Tajawal',
-                      fontSize: 9.5,
-                      color: ItqanColors.muted,
+                    Text(
+                      subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontFamily: 'Tajawal',
+                        fontSize: 9.0,
+                        color: ItqanColors.muted,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               Container(
-                width: 34,
-                height: 34,
+                width: 32,
+                height: 32,
                 decoration: BoxDecoration(
                   color: iconBg,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(icon, size: 18, color: iconColor),
+                child: Icon(icon, size: 16, color: iconColor),
               ),
             ],
           ),

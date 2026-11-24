@@ -1,20 +1,44 @@
 /// Model representing an engagement media object.
 class EngagementMedia {
   final String? image;
+  final String? imageAlt;
   final String? video;
   final List<dynamic> gallery;
 
   const EngagementMedia({
     this.image,
+    this.imageAlt,
     this.video,
     this.gallery = const [],
   });
 
   factory EngagementMedia.fromJson(Map<String, dynamic>? json) {
     if (json == null) return const EngagementMedia();
+
+    // Handle image: can be a plain URL string or an object {"url": "...", "alt": "...", ...}
+    String? imageUrl;
+    String? imageAlt;
+    final rawImage = json['image'];
+    if (rawImage is String) {
+      imageUrl = rawImage;
+    } else if (rawImage is Map<String, dynamic>) {
+      imageUrl = rawImage['url'] as String?;
+      imageAlt = (rawImage['alt'] ?? '') as String?;
+    }
+
+    // Handle video: can be a plain URL string or an object {"url": "...", ...}
+    String? videoUrl;
+    final rawVideo = json['video'];
+    if (rawVideo is String) {
+      videoUrl = rawVideo;
+    } else if (rawVideo is Map<String, dynamic>) {
+      videoUrl = rawVideo['url'] as String?;
+    }
+
     return EngagementMedia(
-      image: json['image'] as String?,
-      video: json['video'] as String?,
+      image: imageUrl,
+      imageAlt: imageAlt,
+      video: videoUrl,
       gallery: (json['gallery'] as List<dynamic>?) ?? const [],
     );
   }
