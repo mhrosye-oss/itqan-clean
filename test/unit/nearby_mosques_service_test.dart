@@ -73,8 +73,9 @@ void main() {
       var calls = 0;
       final client = MockClient((request) async {
         calls++;
-        if (calls == 1) expect(request.body, contains('around%3A3000'));
-        if (calls == 2) expect(request.body, contains('around%3A8000'));
+        final query = Uri.splitQueryString(request.body)['data'] ?? '';
+        if (calls == 1) expect(query, contains('(around:3000,'));
+        if (calls == 2) expect(query, contains('(around:8000,'));
         return http.Response('{"elements":[]}', 200);
       });
       addTearDown(client.close);
