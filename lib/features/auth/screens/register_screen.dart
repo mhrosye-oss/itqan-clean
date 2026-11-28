@@ -42,8 +42,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     if (name.isEmpty || email.isEmpty || password.length < 8) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('يرجى إكمال البيانات، وكلمة المرور 8 أحرف على الأقل.'),
+        SnackBar(
+          content: Text(context.l10n.registerValidation),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -183,9 +183,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF9F6F0),
       appBar: AppBar(
-        title: const Text(
-          'إنشاء حساب',
-          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
+        title: Text(
+          context.l10n.registerTitle,
+          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
         ),
         centerTitle: true,
         backgroundColor: Colors.transparent,
@@ -215,9 +215,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
             const SizedBox(height: 24),
             TextField(
               controller: _name,
-              textDirection: TextDirection.rtl,
               decoration: InputDecoration(
-                labelText: 'الاسم الكامل',
+                labelText: context.l10n.registerFullName,
                 prefixIcon: const Icon(Icons.person_outline_rounded),
                 filled: true,
                 fillColor: Colors.white,
@@ -230,7 +229,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               controller: _email,
               keyboardType: TextInputType.emailAddress,
               decoration: InputDecoration(
-                labelText: 'البريد الإلكتروني',
+                labelText: context.l10n.registerEmail,
                 prefixIcon: const Icon(Icons.email_outlined),
                 filled: true,
                 fillColor: Colors.white,
@@ -243,7 +242,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               controller: _phone,
               keyboardType: TextInputType.phone,
               decoration: InputDecoration(
-                labelText: 'رقم الهاتف (اختياري)',
+                labelText: context.l10n.registerPhone,
                 prefixIcon: const Icon(Icons.phone_outlined),
                 filled: true,
                 fillColor: Colors.white,
@@ -256,7 +255,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               controller: _password,
               obscureText: true,
               decoration: InputDecoration(
-                labelText: 'كلمة المرور (8 أحرف على الأقل)',
+                labelText: context.l10n.registerPassword,
                 prefixIcon: const Icon(Icons.lock_outline_rounded),
                 filled: true,
                 fillColor: Colors.white,
@@ -270,8 +269,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
               controller: _referralCode,
               textCapitalization: TextCapitalization.characters,
               decoration: InputDecoration(
-                labelText: 'كود الإحالة / الدعوة (اختياري)',
-                hintText: 'مثال: ITQ-7X9K',
+                labelText: context.l10n.registerReferralCode,
+                hintText: 'ITQ-7X9K',
                 prefixIcon: const Icon(Icons.card_giftcard_rounded,
                     color: Color(0xFFD4AF37)),
                 filled: true,
@@ -306,17 +305,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
             const SizedBox(height: 18),
             Row(
-              children: const [
-                Expanded(child: Divider()),
+              children: [
+                const Expanded(child: Divider()),
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Text(
-                    'أو',
-                    style: TextStyle(
+                    context.l10n.loginOr,
+                    style: const TextStyle(
                         color: Colors.grey, fontWeight: FontWeight.bold),
                   ),
                 ),
-                Expanded(child: Divider()),
+                const Expanded(child: Divider()),
               ],
             ),
             const SizedBox(height: 18),

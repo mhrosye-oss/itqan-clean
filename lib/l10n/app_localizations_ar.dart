@@ -696,4 +696,470 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get loginContinueAsGuest => 'المتابعة كضيف';
+
+  @override
+  String get navPrayer => 'الصلاة';
+
+  @override
+  String get navTasbih => 'التسبيح';
+
+  @override
+  String get navMore => 'المزيد';
+
+  @override
+  String get prayerBannerLive => 'مباشر';
+
+  @override
+  String prayerBannerRemaining(String time) {
+    return 'متبقي حتى الأذان $time';
+  }
+
+  @override
+  String get unitSecond => 'ثانية';
+
+  @override
+  String get unitMinute => 'دقيقة';
+
+  @override
+  String get unitHour => 'ساعات';
+
+  @override
+  String get prayerBannerTimetable => 'المواقيت';
+
+  @override
+  String get prayerBannerListenAdhan => 'استمع للأذان';
+
+  @override
+  String get prayerBannerStopAdhan => 'إيقاف الأذان';
+
+  @override
+  String prayerBannerAdhanError(String error) {
+    return 'تعذر تشغيل الأذان: $error';
+  }
+
+  @override
+  String get homeDailySpace => 'مساحتك اليومية';
+
+  @override
+  String get homeViewAll => 'عرض الكل';
+
+  @override
+  String get homeAllServices => 'جميع الخدمات الإسلامية';
+
+  @override
+  String homeServicesCount(int count) {
+    return '$count خدمة';
+  }
+
+  @override
+  String get homeSearchServicesHint => 'ابحث عن خدمة، سورة، أو ذكر...';
+
+  @override
+  String get homeNoMatchingServices => 'لا توجد خدمات مطابقة لبحثك';
+
+  @override
+  String get homeFooterMotivation => 'خطوة صغيرة كل يوم تصنع أثرًا كبيرًا';
+
+  @override
+  String get homeDailyWirdTag => 'ورد اليوم';
+
+  @override
+  String get homeSampleSurah => 'سورة الكهف';
+
+  @override
+  String get homeSamplePageProgress => 'الصفحة 293 من 604 • الحزب 30';
+
+  @override
+  String get homeContinueReadingShort => 'أكمل القراءة';
+
+  @override
+  String get homeQuranTeacherTitle => 'معلّم القرآن';
+
+  @override
+  String get homeQuranTeacherSub => 'احفظ وسمّع وراجع';
+
+  @override
+  String get homeTasbihSubSample => 'سبحان الله 33/100';
+
+  @override
+  String get homeAdhkarEveningSub => 'تم إتمام 2 من 5';
+
+  @override
+  String get homeDuaOfDay => 'دعاء اليوم';
+
+  @override
+  String get homeDuaOfDaySub => 'دعاء تيسير الأمور والفرج';
+
+  @override
+  String get homeEveningAdhkarFortress => 'حصنك اليومي والسكينة';
+
+  @override
+  String get svcPrayerSub => 'مواقيت الأذان والصلوات';
+
+  @override
+  String get svcMushafTitle => 'المصحف الشريف';
+
+  @override
+  String get svcMushafSub => 'قراءة وتدبر الآيات';
+
+  @override
+  String get svcQiblaSub => 'تحديد القبلة بدقة';
+
+  @override
+  String get svcTasbihSub => 'عداد استغفار وتسبيح';
+
+  @override
+  String get svcAdhkarTitle => 'الأذكار والأدعية';
+
+  @override
+  String get svcAdhkarSub => 'صباح، مساء، وأدعية';
+
+  @override
+  String get svcHadithTitle => 'حديث اليوم';
+
+  @override
+  String get svcHadithSub => 'أحاديث نبوية شريفة';
+
+  @override
+  String get svcZakatSub => 'حساب زكاة المال';
+
+  @override
+  String get svcCalendarSub => 'مناسبات وأيام بيض';
+
+  @override
+  String get svcPrayerScheduleTitle => 'جدول الصلوات';
+
+  @override
+  String get svcPrayerScheduleSub => 'جدول شهري للمواقيت';
+
+  @override
+  String get svcNearbyMosquesSub => 'العثور على أقرب مسجد';
+
+  @override
+  String get svcFastingTitle => 'الصيام';
+
+  @override
+  String get svcFastingSub => 'إمساك وإفطار وتذكير';
+
+  @override
+  String get svcHajjTitle => 'الحج والعمرة';
+
+  @override
+  String get svcHajjSub => 'خطوات ومناسك';
+
+  @override
+  String get svcRuqyahTitle => 'الحصانة والرقية';
+
+  @override
+  String get svcRuqyahSub => 'أذكار وأدعية التحصين';
+
+  @override
+  String get svcAsmaTitle => 'أسماء الله';
+
+  @override
+  String get svcAsmaSub => '99 اسماً وشرحها';
+
+  @override
+  String get svcSeerahTitle => 'السيرة النبوية';
+
+  @override
+  String get svcSeerahSub => 'محطات السيرة العطرة';
+
+  @override
+  String get svcPrayerGuideTitle => 'تعليم الصلاة';
+
+  @override
+  String get svcPrayerGuideSub => 'خطوة بخطوة للجميع';
+
+  @override
+  String get svcWaqfTitle => 'الصدقة والوقف';
+
+  @override
+  String get svcWaqfSub => 'أبواب الخير والعطاء';
+
+  @override
+  String get svcAudioSub => 'تلاوات بأصوات القراء';
+
+  @override
+  String get svcDuasTitle => 'أدعية مختارة';
+
+  @override
+  String get svcDuasSub => 'أدعية مأثورة وشاملة';
+
+  @override
+  String get svcSettingsSub => 'تخصيص التطبيق';
+
+  @override
+  String get svcScreenshotTitle => 'تصوير الشاشة 📸';
+
+  @override
+  String get svcScreenshotSub => 'مشاركة البطاقات والآيات';
+
+  @override
+  String get svcAiDocTitle => 'وثيقة المساعد 📄';
+
+  @override
+  String get svcAiDocSub => 'دليل وخدمات الذكاء';
+
+  @override
+  String get settingsThemeLight => 'فاتح';
+
+  @override
+  String settingsPrayerNotifError(String error) {
+    return 'تعذر إعداد تنبيهات الصلاة: $error';
+  }
+
+  @override
+  String get settingsViewSourceGithub => 'عرض الكود المصدري على GitHub';
+
+  @override
+  String get drawerDefaultUser => 'عبد الله';
+
+  @override
+  String get drawerDefaultSubtitle => 'المستوى 7 • الساعي • 860 نقطة';
+
+  @override
+  String get drawerMainNav => 'الملاحة الرئيسية';
+
+  @override
+  String get drawerHomeSub => 'لوحة المتابعة اليومية';
+
+  @override
+  String get drawerScreenshotTitle => 'تصوير الشاشة';
+
+  @override
+  String get drawerScreenshotSub => 'لقطة كاملة للصفحة 📸';
+
+  @override
+  String get drawerCirclesTitle => 'دوائري';
+
+  @override
+  String get drawerCirclesSub => 'حلقات العائلة والأصدقاء';
+
+  @override
+  String get drawerTasksTitle => 'مهامي في الدوائر';
+
+  @override
+  String get drawerTasksSub => '4 من 9 مهام منجزة';
+
+  @override
+  String get drawerInvitationsTitle => 'دعواتي';
+
+  @override
+  String get drawerInvitationsSub => 'ادعُ أحبابك واكسب الأجر';
+
+  @override
+  String get drawerFazakkirTitle => 'فَذَكِّر';
+
+  @override
+  String get drawerFazakkirSub => 'تذكير شخصي ذكي';
+
+  @override
+  String get drawerNearbyMosquesSub => 'تحديد موقع المساجد وأوقات الصلاة';
+
+  @override
+  String get drawerPrayerNotifTitle => 'إشعارات مواقيت الصلاة';
+
+  @override
+  String get drawerPrayerNotifSub => 'الأذان وتنبيهات الصلوات الخمس';
+
+  @override
+  String get drawerSysNotifTitle => 'إشعارات النظام والرسائل';
+
+  @override
+  String get drawerSysNotifSub => 'رسائل النظام ومهام الحلقات';
+
+  @override
+  String get drawerItqanWorldTitle => 'عالم إتقان';
+
+  @override
+  String get drawerItqanWorldSub => 'المهام العشرون • اجمع النقاط';
+
+  @override
+  String get drawerProfileRefTitle => 'ملفي وكود الإحالة';
+
+  @override
+  String get drawerProfileRefSub => 'ITQ-8X4K2 • انسخ وشارك';
+
+  @override
+  String get drawerShareCardsTitle => 'بطاقات المشاركة';
+
+  @override
+  String get drawerShareCardsSub => 'صور دعوية للمشاركة';
+
+  @override
+  String get drawerTopTenTitle => 'العشرة الأوائل';
+
+  @override
+  String get drawerTopTenSub => 'لوحة المتصدرين هذا الأسبوع';
+
+  @override
+  String get drawerBadgesTitle => 'الأوسمة والإنجازات';
+
+  @override
+  String get drawerBadgesSub => '12 وساماً بانتظارك';
+
+  @override
+  String get drawerSettingsSub => 'تنبيهات وموقع وثيم';
+
+  @override
+  String get drawerLanguageSub => 'العربية • English • 10 لغات';
+
+  @override
+  String get drawerAiSub => 'اسأل عن العبادات والفقه';
+
+  @override
+  String get drawerHelpDocTitle => 'وثيقة المساعد';
+
+  @override
+  String get drawerHelpDocSub => 'دليل التغييرات 📄';
+
+  @override
+  String get drawerKidsTitle => 'وضع الأطفال';
+
+  @override
+  String get drawerKidsSub => 'قصص وأذكار مبسطة';
+
+  @override
+  String get drawerWaqfTitle => 'الصدقة الجارية';
+
+  @override
+  String get drawerWaqfSub => 'سقيا وكفالة ووقف';
+
+  @override
+  String get drawerContributorsTitle => 'شكراً لمساهمينا';
+
+  @override
+  String get drawerContributorsSub => 'صنّاع الخير معنا';
+
+  @override
+  String get drawerAboutSub => 'رؤيتنا وإصدار التطبيق';
+
+  @override
+  String get drawerAccountSection => 'الحساب';
+
+  @override
+  String drawerUserLocationSub(String name) {
+    return '$name • مكة المكرمة';
+  }
+
+  @override
+  String get drawerGuestSub => 'زائر إتقان • انقر للتسجيل';
+
+  @override
+  String get drawerLogout => 'تسجيل الخروج';
+
+  @override
+  String get drawerLoginHint => 'احفظ وردك وتابع مهامك';
+
+  @override
+  String get drawerLogoutHint => 'نراكم على خير';
+
+  @override
+  String get drawerFooterVersion => 'إتقان • رفيق الحياة الإسلامية v2.5 🕌';
+
+  @override
+  String get svcUmrahTitle => 'العمرة';
+
+  @override
+  String get svcUmrahSub => 'مناسك وعدادات وأدعية';
+
+  @override
+  String get svcInheritanceTitle => 'المواريث';
+
+  @override
+  String get svcInheritanceSub => 'حساب محلي للتركة والورثة';
+
+  @override
+  String get smartAdhkarTraveler => 'مسافر';
+
+  @override
+  String get smartAdhkarTravelerDesc => 'أدعية وأذكار السفر';
+
+  @override
+  String get smartAdhkarSick => 'مريض';
+
+  @override
+  String get smartAdhkarSickDesc => 'أدعية الشفاء والمرض';
+
+  @override
+  String get smartAdhkarRain => 'ممطر';
+
+  @override
+  String get smartAdhkarRainDesc => 'أذكار المطر والرعد';
+
+  @override
+  String get smartAdhkarMosque => 'في المسجد';
+
+  @override
+  String get smartAdhkarMosqueDesc => 'أدعية دخول وخروج المسجد';
+
+  @override
+  String get smartAdhkarHome => 'في المنزل';
+
+  @override
+  String get smartAdhkarHomeDesc => 'أذكار الدخول والخروج';
+
+  @override
+  String get smartAdhkarSadness => 'حزين أو مهموم';
+
+  @override
+  String get smartAdhkarSadnessDesc => 'أدعية تفريج الهم والحزن';
+
+  @override
+  String get smartAdhkarHeaderDesc =>
+      'اختر حالتك أو مكانك الحالي، وسنعرض لك الأذكار والأدعية المناسبة لك الآن.';
+
+  @override
+  String get zakatTabMoney => 'الأموال';
+
+  @override
+  String get zakatTabCrops => 'الزروع';
+
+  @override
+  String get zakatTabMinerals => 'المعادن';
+
+  @override
+  String get zakatTabLivestock => 'الأنعام';
+
+  @override
+  String get zakatSelectCurrency => 'اختر العملة (الافتراضي: ريال يمني)';
+
+  @override
+  String get waqfYouMakeDiff => 'أنت تصنع فرقاً';
+
+  @override
+  String get waqfEveryPage => 'كل صفحة تقرأها، وكل تسبيحة، تُحسب لك كأثر طيب.';
+
+  @override
+  String get waqfYourStats => 'إحصائياتك الحقيقية:';
+
+  @override
+  String get waqfAyahRead => 'آية مقروءة';
+
+  @override
+  String get waqfKhatmahCompleted => 'ختمات تامة';
+
+  @override
+  String get waqfTasbihUnit => 'تسبيحة';
+
+  @override
+  String get waqfReadAyahBtn => '+ قراءة آية';
+
+  @override
+  String get waqfTasbihBtn => '+ تسبيحة';
+
+  @override
+  String get waqfFetchError => 'خطأ في جلب البيانات';
+
+  @override
+  String get waqfConnectionError => 'خطأ في الاتصال';
+
+  @override
+  String nearbyMosquesDiscovered(int count) {
+    return 'المساجد المكتشفة ($count)';
+  }
+
+  @override
+  String get nearbyMosquesClosestFirst => 'الأقرب أولاً';
 }

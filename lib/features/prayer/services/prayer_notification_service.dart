@@ -22,7 +22,7 @@ class PrayerNotificationService {
     tz.setLocalLocation(tz.getLocation(localZone));
 
     const settings = InitializationSettings(
-      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      android: AndroidInitializationSettings('@drawable/ic_notification'),
       iOS: DarwinInitializationSettings(
         requestAlertPermission: false,
         requestBadgePermission: false,
@@ -86,26 +86,60 @@ class PrayerNotificationService {
     required String prayerName,
     required DateTime at,
     required bool playAzan,
+    String soundMode = 'short',
     required String payload,
   }) async {
     await initialize();
+    final channelId = !playAzan
+        ? 'prayer_reminder_v1'
+        : soundMode == 'full'
+            ? 'prayer_azan_full_v2'
+            : 'prayer_azan_short_v2';
+    final channelName = !playAzan
+        ? 'تذكير الصلاة'
+        : soundMode == 'full'
+            ? 'الأذان المحلي'
+            : 'تنبيه الصلاة القصير';
     final androidDetails = AndroidNotificationDetails(
-      playAzan ? 'prayer_azan_v1' : 'prayer_reminder_v1',
-      playAzan ? 'أذان الصلاة' : 'تذكير الصلاة',
+      channelId,
+      channelName,
       channelDescription: playAzan
-          ? 'تنبيه عند دخول وقت الصلاة بصوت أذان قصير'
+          ? soundMode == 'full'
+              ? 'ملف الأذان المحلي عبر نظام الإشعارات'
+              : 'صوت تنبيه النظام الافتراضي'
           : 'تنبيه قبل دخول وقت الصلاة بخمس عشرة دقيقة',
       importance: Importance.max,
       priority: Priority.high,
-      playSound: playAzan,
+      icon: '@drawable/ic_notification',
+      playSound: true,
+      sound: playAzan && soundMode == 'full'
+          ? const RawResourceAndroidNotificationSound('adhan')
+          : null,
       audioAttributesUsage: AudioAttributesUsage.alarm,
     );
     final iosDetails = DarwinNotificationDetails(
       presentAlert: true,
       presentBadge: false,
       presentSound: playAzan,
-      sound: playAzan ? 'adhan' : null,
+      sound: playAzan && soundMode == 'full' ? 'adhan.caf' : null,
     );
+
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    if (android != null && playAzan) {
+      await android.createNotificationChannel(AndroidNotificationChannel(
+        channelId,
+        channelName,
+        description: soundMode == 'full'
+            ? 'ملف الأذان المحلي عبر نظام الإشعارات'
+            : 'صوت تنبيه النظام الافتراضي',
+        importance: Importance.max,
+        playSound: true,
+        sound: soundMode == 'full'
+            ? const RawResourceAndroidNotificationSound('adhan')
+            : null,
+      ));
+    }
 
     await _plugin.zonedSchedule(
       id,
@@ -175,6 +209,7 @@ class PrayerNotificationService {
             'تذكيرات محلية اختيارية للقرآن والأذكار والأدعية والمهام',
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
+        icon: '@drawable/ic_notification',
       ),
       iOS: DarwinNotificationDetails(
         presentAlert: true,

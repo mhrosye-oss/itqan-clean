@@ -123,10 +123,12 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> _registerPushNotifications() async {
     try {
       final registered = await FcmService.registerCurrentDevice();
+      if (!mounted) return;
       if (!registered) {
         _message(context.l10n.loginNotifDisabled);
       }
     } catch (error) {
+      if (!mounted) return;
       _message(context.l10n.loginNotifError(error.toString()));
     }
   }
@@ -177,9 +179,9 @@ class _LoginScreenState extends State<LoginScreen> {
                             color: ItqanColors.white, size: 44),
                       ),
                       const SizedBox(height: 18),
-                      const Text(
-                        'إتقان',
-                        style: TextStyle(
+                      Text(
+                        context.l10n.appName,
+                        style: const TextStyle(
                           fontFamily: 'Tajawal',
                           fontSize: 32,
                           fontWeight: FontWeight.w800,

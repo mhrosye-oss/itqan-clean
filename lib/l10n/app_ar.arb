@@ -1,13 +1,10 @@
 {
   "@@locale": "ar",
-
   "appName": "إتقان",
-
   "navHome": "الرئيسية",
   "navQuran": "القرآن",
   "navProgress": "التقدم",
   "navSettings": "الإعدادات",
-
   "homeGreeting": "السلام عليكم",
   "homeSubtitle": "أهلاً بك في إتقان",
   "homeContinueReading": "متابعة القراءة",
@@ -19,31 +16,45 @@
   "homeReadMode": "وضع القراءة",
   "homeListenMode": "وضع الاستماع",
   "homeProgressMode": "التقدم",
-
   "quranTitle": "القرآن الكريم",
   "quranSurahsTab": "السور",
   "quranJuzTab": "الأجزاء",
   "quranSearchHint": "ابحث عن سورة...",
   "quranAyahCount": "{count} آيات",
   "@quranAyahCount": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "quranMakki": "مكية",
   "quranMadani": "مدنية",
   "quranJuzLabel": "الجزء {number}",
   "@quranJuzLabel": {
-    "placeholders": { "number": { "type": "int" } }
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
   },
   "quranReadBtn": "قراءة",
   "quranPracticeBtn": "ممارسة",
-
   "mushafPage": "صفحة {page}",
   "@mushafPage": {
-    "placeholders": { "page": { "type": "int" } }
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
   },
   "mushafJuz": "الجزء {number}",
   "@mushafJuz": {
-    "placeholders": { "number": { "type": "int" } }
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
   },
   "mushafBookmarkSaved": "تم حفظ الإشارة ✓",
   "mushafBookmarkRemoved": "تمت إزالة الإشارة",
@@ -52,7 +63,6 @@
   "mushafJumpCancel": "إلغاء",
   "mushafTranslationToggle": "الترجمة",
   "mushafTajweedToggle": "التجويد",
-
   "recitationTitle": "التلاوة",
   "recitationListenFirst": "استمع أولاً",
   "recitationRecord": "سجّل",
@@ -68,7 +78,6 @@
   "recitationProcessing": "جارٍ التحليل...",
   "recitationNextAyahLabel": "الآية التالية",
   "recitationLastAyah": "هذه آخر آية",
-
   "resultsTitle": "النتائج",
   "resultsOverallScore": "النتيجة الإجمالية",
   "resultsWordAccuracy": "دقة الكلمات",
@@ -81,7 +90,6 @@
   "resultsMistakeCards": "الأخطاء",
   "resultsHearCorrect": "استمع للصحيح",
   "resultsMyAudio": "تسجيلي",
-
   "progressTitle": "التقدم",
   "progressWeeklySummary": "ملخص الأسبوع",
   "progressSessions": "جلسات",
@@ -89,7 +97,11 @@
   "progressAvgScore": "متوسط النتيجة",
   "progressStreak": "سلسلة {days} يوم",
   "@progressStreak": {
-    "placeholders": { "days": { "type": "int" } }
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   },
   "progressActivity": "نشاطي",
   "progressSurahsMastery": "إتقان السور",
@@ -97,7 +109,6 @@
   "progressNoData": "ابدأ التلاوة لرؤية تقدمك",
   "progressTajweedMastery": "إتقان التجويد",
   "teacher_home_title": "شاشة المعلم",
-
   "settingsTitle": "الإعدادات",
   "settingsProfile": "الملف الشخصي",
   "settingsName": "الاسم",
@@ -136,34 +147,46 @@
   "settingsLangSpanish": "الإسبانية",
   "settingsLangIndonesian": "الإندونيسية",
   "settingsLangUzbek": "الأوزبكية",
-
   "bookmarksTitle": "الإشارات المرجعية",
   "bookmarksEmpty": "لا توجد إشارات بعد",
   "bookmarksEmptyHint": "اضغط ⊕ أثناء القراءة لحفظ موضعك",
   "bookmarksPageLabel": "صفحة {page}",
   "@bookmarksPageLabel": {
-    "placeholders": { "page": { "type": "int" } }
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
   },
-
   "timeJustNow": "الآن",
   "timeMinutesAgo": "منذ {minutes} دقيقة",
   "@timeMinutesAgo": {
-    "placeholders": { "minutes": { "type": "int" } }
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "timeHoursAgo": "منذ {hours} ساعة",
   "@timeHoursAgo": {
-    "placeholders": { "hours": { "type": "int" } }
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
   },
   "timeYesterday": "أمس",
   "timeDaysAgo": "منذ {days} أيام",
   "@timeDaysAgo": {
-    "placeholders": { "days": { "type": "int" } }
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   },
-
   "errorLoadFailed": "تعذّر التحميل",
   "errorRetry": "إعادة المحاولة",
   "errorNoInternet": "لا يوجد اتصال بالإنترنت",
-
   "onboardingWelcomeTitle": "أهلاً بك في إتقان",
   "onboardingWelcomeSubtitle": "أتقِن تلاوة القرآن الكريم",
   "onboardingLevelTitle": "ما مستواك؟",
@@ -173,42 +196,33 @@
   "onboardingGoalTitle": "كم دقيقة يومياً؟",
   "onboardingStartBtn": "ابدأ بالفاتحة",
   "onboardingContinue": "متابعة",
-
   "wordDetailClose": "إغلاق",
   "wordDetailYouSaid": "ما قلته",
   "wordDetailCorrect": "الصحيح",
   "wordDetailTajweedRule": "قاعدة التجويد",
   "wordDetailPracticeAyah": "تدرّب على هذه الآية",
-
   "aboutTitle": "حول التطبيق",
   "aboutWhoWeAre": "من نحن",
   "aboutContact": "تواصل معنا",
   "aboutWhatsapp": "واتساب",
   "aboutEmail": "البريد الإلكتروني",
-
   "adhkarMorning": "أذكار الصباح",
   "adhkarEvening": "أذكار المساء",
   "adhkarSleep": "أذكار النوم",
   "adhkarRepeatCount": "عدد مرات الترديد",
-
   "duasTitle": "الأدعية",
   "duasCopied": "تم نسخ الدعاء",
-
   "smartAdhkarTitle": "الأذكار الذكية",
-
   "aiChatTitle": "المساعد الذكي",
   "aiChatHint": "اكتب سؤالك هنا...",
   "aiChatSend": "إرسال",
-
   "audioQuranTitle": "القرآن الصوتي",
   "audioQuranSearchHint": "ابحث عن سورة...",
   "audioQuranSearchTooltip": "بحث",
-
   "loginEmail": "البريد الإلكتروني",
   "loginPassword": "كلمة المرور",
   "loginSignIn": "تسجيل الدخول",
   "loginOr": "أو",
-
   "registerTitle": "إنشاء حساب",
   "registerFullName": "الاسم الكامل",
   "registerEmail": "البريد الإلكتروني",
@@ -219,7 +233,6 @@
   "registerGoogleError": "تعذّر تسجيل الدخول بجوجل",
   "registerError": "تعذّر إنشاء الحساب",
   "registerNotifError": "تعذّر تفعيل الإشعارات",
-
   "prayerTimesTitle": "مواقيت الصلاة",
   "prayerFajr": "الفجر",
   "prayerDhuhr": "الظهر",
@@ -227,61 +240,262 @@
   "prayerMaghrib": "المغرب",
   "prayerIsha": "العشاء",
   "prayerSunrise": "الشروق",
-
   "qiblaTitle": "القبلة",
   "qiblaDirection": "اتجاه القبلة",
   "qiblaLoading": "جارٍ تحديد الاتجاه...",
   "qiblaError": "تعذّر تحديد اتجاه القبلة",
-
   "nearbyMosquesTitle": "المساجد القريبة",
   "nearbyMosquesLoading": "جارٍ البحث عن المساجد...",
   "nearbyMosquesError": "تعذّر تحميل المساجد",
   "nearbyMosquesEmpty": "لا توجد مساجد قريبة",
-
   "hijriCalendarTitle": "التقويم الهجري",
-
   "tasbihTitle": "السبحة",
   "tasbihReset": "إعادة الضبط",
   "tasbihResetConfirm": "هل تريد إعادة ضبط العداد؟",
   "tasbihResetYes": "نعم",
   "tasbihResetCancel": "إلغاء",
-
   "tafsirTitle": "التفسير",
   "tafsirNoSurahs": "لا توجد سور",
   "tafsirNoAyahs": "لا توجد آيات",
   "tafsirRetry": "إعادة المحاولة",
-
   "zakatTitle": "حاسبة الزكاة",
   "zakatCurrency": "العملة",
   "zakatWaterMethod": "طريقة حساب الماء",
   "zakatRain": "مطري",
   "zakatCost": "تكلفة",
-
   "waqfTitle": "الوقف",
   "waqfSubtitle": "تبرع بالوقف",
   "waqfStats": "إحصائيات الوقف",
-
   "sacredPlacesTitle": "الأماكن المقدسة",
   "sacredPlacesComingSoon": "قريباً...",
-
   "tajweedLessonsTitle": "دروس التجويد",
   "tajweedMushafTooltip": "فتح المصحف",
-
   "hadithadTitle": "الأحاديث النبوية",
   "loginSessionExpired": "انتهت جلستك. يرجى تسجيل الدخول مجدداً",
   "loginRestoreCredentialsError": "تعذر استعادة بيانات تسجيل الدخول المحفوظة",
   "loginEnterEmailPassword": "يرجى إدخال البريد الإلكتروني وكلمة المرور",
   "loginGoogleFailed": "تعذر تسجيل الدخول باستخدام Google: {message}",
-  "@loginGoogleFailed": { "placeholders": { "message": { "type": "String" } } },
+  "@loginGoogleFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
   "loginGoogleSuccess": "تم تسجيل الدخول باستخدام Google بنجاح",
   "loginGoogleError": "حدث خطأ أثناء تسجيل الدخول باستخدام Google: {error}",
-  "@loginGoogleError": { "placeholders": { "error": { "type": "String" } } },
+  "@loginGoogleError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "loginNotifDisabled": "تعذر تفعيل إشعارات الجهاز",
   "loginNotifError": "تعذر تسجيل الجهاز للإشعارات: {error}",
-  "@loginNotifError": { "placeholders": { "error": { "type": "String" } } },
+  "@loginNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "loginSubtitle": "أتقن تلاوة القرآن الكريم",
   "loginTitle": "تسجيل الدخول",
   "loginRememberMe": "تذكرني",
   "loginCreateAccount": "إنشاء حساب",
-  "loginContinueAsGuest": "المتابعة كضيف"
+  "loginContinueAsGuest": "المتابعة كضيف",
+  "navPrayer": "الصلاة",
+  "navTasbih": "التسبيح",
+  "navMore": "المزيد",
+  "prayerBannerLive": "مباشر",
+  "prayerBannerRemaining": "متبقي حتى الأذان {time}",
+  "@prayerBannerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "unitSecond": "ثانية",
+  "unitMinute": "دقيقة",
+  "unitHour": "ساعات",
+  "prayerBannerTimetable": "المواقيت",
+  "prayerBannerListenAdhan": "استمع للأذان",
+  "prayerBannerStopAdhan": "إيقاف الأذان",
+  "prayerBannerAdhanError": "تعذر تشغيل الأذان: {error}",
+  "@prayerBannerAdhanError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDailySpace": "مساحتك اليومية",
+  "homeViewAll": "عرض الكل",
+  "homeAllServices": "جميع الخدمات الإسلامية",
+  "homeServicesCount": "{count} خدمة",
+  "@homeServicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchServicesHint": "ابحث عن خدمة، سورة، أو ذكر...",
+  "homeNoMatchingServices": "لا توجد خدمات مطابقة لبحثك",
+  "homeFooterMotivation": "خطوة صغيرة كل يوم تصنع أثرًا كبيرًا",
+  "homeDailyWirdTag": "ورد اليوم",
+  "homeSampleSurah": "سورة الكهف",
+  "homeSamplePageProgress": "الصفحة 293 من 604 • الحزب 30",
+  "homeContinueReadingShort": "أكمل القراءة",
+  "homeQuranTeacherTitle": "معلّم القرآن",
+  "homeQuranTeacherSub": "احفظ وسمّع وراجع",
+  "homeTasbihSubSample": "سبحان الله 33/100",
+  "homeAdhkarEveningSub": "تم إتمام 2 من 5",
+  "homeDuaOfDay": "دعاء اليوم",
+  "homeDuaOfDaySub": "دعاء تيسير الأمور والفرج",
+  "homeEveningAdhkarFortress": "حصنك اليومي والسكينة",
+  "svcPrayerSub": "مواقيت الأذان والصلوات",
+  "svcMushafTitle": "المصحف الشريف",
+  "svcMushafSub": "قراءة وتدبر الآيات",
+  "svcQiblaSub": "تحديد القبلة بدقة",
+  "svcTasbihSub": "عداد استغفار وتسبيح",
+  "svcAdhkarTitle": "الأذكار والأدعية",
+  "svcAdhkarSub": "صباح، مساء، وأدعية",
+  "svcHadithTitle": "حديث اليوم",
+  "svcHadithSub": "أحاديث نبوية شريفة",
+  "svcZakatSub": "حساب زكاة المال",
+  "svcCalendarSub": "مناسبات وأيام بيض",
+  "svcPrayerScheduleTitle": "جدول الصلوات",
+  "svcPrayerScheduleSub": "جدول شهري للمواقيت",
+  "svcNearbyMosquesSub": "العثور على أقرب مسجد",
+  "svcFastingTitle": "الصيام",
+  "svcFastingSub": "إمساك وإفطار وتذكير",
+  "svcHajjTitle": "الحج والعمرة",
+  "svcHajjSub": "خطوات ومناسك",
+  "svcRuqyahTitle": "الحصانة والرقية",
+  "svcRuqyahSub": "أذكار وأدعية التحصين",
+  "svcAsmaTitle": "أسماء الله",
+  "svcAsmaSub": "99 اسماً وشرحها",
+  "svcSeerahTitle": "السيرة النبوية",
+  "svcSeerahSub": "محطات السيرة العطرة",
+  "svcPrayerGuideTitle": "تعليم الصلاة",
+  "svcPrayerGuideSub": "خطوة بخطوة للجميع",
+  "svcWaqfTitle": "الصدقة والوقف",
+  "svcWaqfSub": "أبواب الخير والعطاء",
+  "svcAudioSub": "تلاوات بأصوات القراء",
+  "svcDuasTitle": "أدعية مختارة",
+  "svcDuasSub": "أدعية مأثورة وشاملة",
+  "svcSettingsSub": "تخصيص التطبيق",
+  "svcScreenshotTitle": "تصوير الشاشة 📸",
+  "svcScreenshotSub": "مشاركة البطاقات والآيات",
+  "svcAiDocTitle": "وثيقة المساعد 📄",
+  "svcAiDocSub": "دليل وخدمات الذكاء",
+  "settingsThemeLight": "فاتح",
+  "settingsPrayerNotifError": "تعذر إعداد تنبيهات الصلاة: {error}",
+  "@settingsPrayerNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsViewSourceGithub": "عرض الكود المصدري على GitHub",
+  "drawerDefaultUser": "عبد الله",
+  "drawerDefaultSubtitle": "المستوى 7 • الساعي • 860 نقطة",
+  "drawerMainNav": "الملاحة الرئيسية",
+  "drawerHomeSub": "لوحة المتابعة اليومية",
+  "drawerScreenshotTitle": "تصوير الشاشة",
+  "drawerScreenshotSub": "لقطة كاملة للصفحة 📸",
+  "drawerCirclesTitle": "دوائري",
+  "drawerCirclesSub": "حلقات العائلة والأصدقاء",
+  "drawerTasksTitle": "مهامي في الدوائر",
+  "drawerTasksSub": "4 من 9 مهام منجزة",
+  "drawerInvitationsTitle": "دعواتي",
+  "drawerInvitationsSub": "ادعُ أحبابك واكسب الأجر",
+  "drawerFazakkirTitle": "فَذَكِّر",
+  "drawerFazakkirSub": "تذكير شخصي ذكي",
+  "drawerNearbyMosquesSub": "تحديد موقع المساجد وأوقات الصلاة",
+  "drawerPrayerNotifTitle": "إشعارات مواقيت الصلاة",
+  "drawerPrayerNotifSub": "الأذان وتنبيهات الصلوات الخمس",
+  "drawerSysNotifTitle": "إشعارات النظام والرسائل",
+  "drawerSysNotifSub": "رسائل النظام ومهام الحلقات",
+  "drawerItqanWorldTitle": "عالم إتقان",
+  "drawerItqanWorldSub": "المهام العشرون • اجمع النقاط",
+  "drawerProfileRefTitle": "ملفي وكود الإحالة",
+  "drawerProfileRefSub": "ITQ-8X4K2 • انسخ وشارك",
+  "drawerShareCardsTitle": "بطاقات المشاركة",
+  "drawerShareCardsSub": "صور دعوية للمشاركة",
+  "drawerTopTenTitle": "العشرة الأوائل",
+  "drawerTopTenSub": "لوحة المتصدرين هذا الأسبوع",
+  "drawerBadgesTitle": "الأوسمة والإنجازات",
+  "drawerBadgesSub": "12 وساماً بانتظارك",
+  "drawerSettingsSub": "تنبيهات وموقع وثيم",
+  "drawerLanguageSub": "العربية • English • 10 لغات",
+  "drawerAiSub": "اسأل عن العبادات والفقه",
+  "drawerHelpDocTitle": "وثيقة المساعد",
+  "drawerHelpDocSub": "دليل التغييرات 📄",
+  "drawerKidsTitle": "وضع الأطفال",
+  "drawerKidsSub": "قصص وأذكار مبسطة",
+  "drawerWaqfTitle": "الصدقة الجارية",
+  "drawerWaqfSub": "سقيا وكفالة ووقف",
+  "drawerContributorsTitle": "شكراً لمساهمينا",
+  "drawerContributorsSub": "صنّاع الخير معنا",
+  "drawerAboutSub": "رؤيتنا وإصدار التطبيق",
+  "drawerAccountSection": "الحساب",
+  "drawerUserLocationSub": "{name} • مكة المكرمة",
+  "@drawerUserLocationSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerGuestSub": "زائر إتقان • انقر للتسجيل",
+  "drawerLogout": "تسجيل الخروج",
+  "drawerLoginHint": "احفظ وردك وتابع مهامك",
+  "drawerLogoutHint": "نراكم على خير",
+  "drawerFooterVersion": "إتقان • رفيق الحياة الإسلامية v2.5 🕌",
+  "svcUmrahTitle": "العمرة",
+  "svcUmrahSub": "مناسك وعدادات وأدعية",
+  "svcInheritanceTitle": "المواريث",
+  "svcInheritanceSub": "حساب محلي للتركة والورثة",
+  "smartAdhkarTraveler": "مسافر",
+  "smartAdhkarTravelerDesc": "أدعية وأذكار السفر",
+  "smartAdhkarSick": "مريض",
+  "smartAdhkarSickDesc": "أدعية الشفاء والمرض",
+  "smartAdhkarRain": "ممطر",
+  "smartAdhkarRainDesc": "أذكار المطر والرعد",
+  "smartAdhkarMosque": "في المسجد",
+  "smartAdhkarMosqueDesc": "أدعية دخول وخروج المسجد",
+  "smartAdhkarHome": "في المنزل",
+  "smartAdhkarHomeDesc": "أذكار الدخول والخروج",
+  "smartAdhkarSadness": "حزين أو مهموم",
+  "smartAdhkarSadnessDesc": "أدعية تفريج الهم والحزن",
+  "smartAdhkarHeaderDesc": "اختر حالتك أو مكانك الحالي، وسنعرض لك الأذكار والأدعية المناسبة لك الآن.",
+  "zakatTabMoney": "الأموال",
+  "zakatTabCrops": "الزروع",
+  "zakatTabMinerals": "المعادن",
+  "zakatTabLivestock": "الأنعام",
+  "zakatSelectCurrency": "اختر العملة (الافتراضي: ريال يمني)",
+  "waqfYouMakeDiff": "أنت تصنع فرقاً",
+  "waqfEveryPage": "كل صفحة تقرأها، وكل تسبيحة، تُحسب لك كأثر طيب.",
+  "waqfYourStats": "إحصائياتك الحقيقية:",
+  "waqfAyahRead": "آية مقروءة",
+  "waqfKhatmahCompleted": "ختمات تامة",
+  "waqfTasbihUnit": "تسبيحة",
+  "waqfReadAyahBtn": "+ قراءة آية",
+  "waqfTasbihBtn": "+ تسبيحة",
+  "waqfFetchError": "خطأ في جلب البيانات",
+  "waqfConnectionError": "خطأ في الاتصال",
+  "nearbyMosquesDiscovered": "المساجد المكتشفة ({count})",
+  "@nearbyMosquesDiscovered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyMosquesClosestFirst": "الأقرب أولاً"
 }

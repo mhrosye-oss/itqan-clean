@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:itqan/l10n/app_localizations.dart';
 
 import 'package:itqan/core/theme/colors.dart';
 import 'package:itqan/features/quran/models/ayah.dart';
@@ -106,7 +107,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text(_selected == null ? 'التفاسير' : 'تفسير القرآن'),
+        title: Text(AppLocalizations.of(context)!.tafsirTitle),
         centerTitle: true,
         leading: _selected == null
             ? null
@@ -143,7 +144,7 @@ class _TafsirScreenState extends State<TafsirScreen> {
                 TextButton.icon(
                   onPressed: _reloadSurahs,
                   icon: const Icon(Icons.refresh_rounded),
-                  label: const Text('إعادة المحاولة'),
+                  label: Text(AppLocalizations.of(context)!.tafsirRetry),
                 ),
               ],
             ),
@@ -152,8 +153,8 @@ class _TafsirScreenState extends State<TafsirScreen> {
 
         final rows = snapshot.data ?? const <Surah>[];
         if (rows.isEmpty) {
-          return const Center(
-            child: Text('لا توجد سور متاحة.', textDirection: TextDirection.rtl),
+          return Center(
+            child: Text(AppLocalizations.of(context)!.tafsirNoSurahs),
           );
         }
 

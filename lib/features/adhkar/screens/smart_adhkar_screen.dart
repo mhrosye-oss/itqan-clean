@@ -8,21 +8,22 @@ class SmartAdhkarScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     // قائمة الحالات السياقية
     final List<Map<String, dynamic>> contexts = [
-      {'id': 'travel', 'title': 'مسافر', 'desc': 'أدعية وأذكار السفر', 'icon': Icons.flight_takeoff_rounded, 'color': Colors.blue},
-      {'id': 'sickness', 'title': 'مريض', 'desc': 'أدعية الشفاء والمرض', 'icon': Icons.healing_rounded, 'color': Colors.red},
-      {'id': 'rain', 'title': 'ممطر', 'desc': 'أذكار المطر والرعد', 'icon': Icons.water_drop_rounded, 'color': Colors.lightBlue},
-      {'id': 'mosque', 'title': 'في المسجد', 'desc': 'أدعية دخول وخروج المسجد', 'icon': Icons.mosque_rounded, 'color': Colors.green},
-      {'id': 'home', 'title': 'في المنزل', 'desc': 'أذكار الدخول والخروج', 'icon': Icons.home_rounded, 'color': Colors.orange},
-      {'id': 'sadness', 'title': 'حزين أو مهموم', 'desc': 'أدعية تفريج الهم والحزن', 'icon': Icons.cloud_rounded, 'color': Colors.grey},
+      {'id': 'travel', 'title': l10n.smartAdhkarTraveler, 'desc': l10n.smartAdhkarTravelerDesc, 'icon': Icons.flight_takeoff_rounded, 'color': Colors.blue},
+      {'id': 'sickness', 'title': l10n.smartAdhkarSick, 'desc': l10n.smartAdhkarSickDesc, 'icon': Icons.healing_rounded, 'color': Colors.red},
+      {'id': 'rain', 'title': l10n.smartAdhkarRain, 'desc': l10n.smartAdhkarRainDesc, 'icon': Icons.water_drop_rounded, 'color': Colors.lightBlue},
+      {'id': 'mosque', 'title': l10n.smartAdhkarMosque, 'desc': l10n.smartAdhkarMosqueDesc, 'icon': Icons.mosque_rounded, 'color': Colors.green},
+      {'id': 'home', 'title': l10n.smartAdhkarHome, 'desc': l10n.smartAdhkarHomeDesc, 'icon': Icons.home_rounded, 'color': Colors.orange},
+      {'id': 'sadness', 'title': l10n.smartAdhkarSadness, 'desc': l10n.smartAdhkarSadnessDesc, 'icon': Icons.cloud_rounded, 'color': Colors.grey},
     ];
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('أذكار تناسب حالتك', style: TextStyle(color: Colors.white)),
+        title: Text(l10n.smartAdhkarTitle, style: const TextStyle(color: Colors.white)),
         centerTitle: true,
         backgroundColor: const Color(0xFF1B5E20),
         iconTheme: const IconThemeData(color: Colors.white),
@@ -38,11 +39,10 @@ class SmartAdhkarScreen extends StatelessWidget {
               color: const Color(0xFF1B5E20).withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(16),
             ),
-            child: const Text(
-              'اختر حالتك أو مكانك الحالي، وسنعرض لك الأذكار والأدعية المناسبة لك الآن.',
+            child: Text(
+              l10n.smartAdhkarHeaderDesc,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 15, color: Color(0xFF1B5E20), fontWeight: FontWeight.bold),
-              textDirection: TextDirection.rtl,
+              style: const TextStyle(fontSize: 15, color: Color(0xFF1B5E20), fontWeight: FontWeight.bold),
             ),
           ),
           

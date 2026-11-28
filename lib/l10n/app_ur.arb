@@ -4,9 +4,498 @@
   "navHome": "ہوم",
   "navQuran": "قرآن",
   "navProgress": "پیش رفت",
-  "navSettings": "سیٹنگز",
+  "navSettings": "ترتیبات",
   "homeGreeting": "السلام علیکم",
   "homeSubtitle": "اتقان میں خوش آمدید",
+  "homeContinueReading": "پڑھنا جاری رکھیں",
+  "homeStartReading": "الفاتحہ سے شروع کریں",
+  "homeContinueBtn": "جاری رکھیں →",
+  "homeStartFromBeginning": "شروع سے ١",
+  "homeLastRead": "آخری پڑھا ہوا",
+  "homePracticeMode": "مشق",
+  "homeReadMode": "پڑھائی",
+  "homeListenMode": "سننا",
+  "homeProgressMode": "پیش رفت",
+  "quranTitle": "قرآن مجید",
+  "quranSurahsTab": "سورتیں",
+  "quranJuzTab": "پارے",
+  "quranSearchHint": "سورت تلاش کریں...",
+  "quranAyahCount": "{count} آیات",
+  "@quranAyahCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quranMakki": "مکی",
+  "quranMadani": "مدنی",
+  "quranJuzLabel": "پارہ {number}",
+  "@quranJuzLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "quranReadBtn": "پڑھیں",
+  "quranPracticeBtn": "مشق",
+  "mushafPage": "صفحہ {page}",
+  "@mushafPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafJuz": "پارہ {number}",
+  "@mushafJuz": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafBookmarkSaved": "نشانی محفوظ ہوگئی ✓",
+  "mushafBookmarkRemoved": "نشانی ہٹا دی گئی",
+  "mushafJumpToPage": "صفحے پر جائیں",
+  "mushafJumpConfirm": "جائیں",
+  "mushafJumpCancel": "منسوخ",
+  "mushafTranslationToggle": "ترجمہ",
+  "mushafTajweedToggle": "تجوید",
+  "recitationTitle": "تلاوت",
+  "recitationListenFirst": "پہلے سنیں",
+  "recitationRecord": "ریکارڈ",
+  "recitationStop": "رکیں",
+  "recitationRetry": "دوبارہ کوشش",
+  "expected_text_label": "متوقع متن",
+  "retry_button": "دوبارہ کوشش",
+  "save_progress_button": "پیش رفت محفوظ کریں",
+  "progress_saved_message": "پیش رفت محفوظ ہوگئی",
+  "transcript_label": "نقل متن",
+  "recitationNextAyah": "اگلی آیت →",
+  "recitationRecording": "ریکارڈنگ جاری",
+  "recitationProcessing": "تجزیہ ہو رہا ہے...",
+  "recitationNextAyahLabel": "اگلی آیت",
+  "recitationLastAyah": "یہ آخری آیت ہے",
+  "resultsTitle": "نتائج",
+  "resultsOverallScore": "مجموعی سکور",
+  "resultsWordAccuracy": "الفاظ کی درستگی",
+  "resultsLetterAccuracy": "حروف کی درستگی",
+  "resultsTajweed": "تجوید",
+  "resultsFluency": "روانی",
+  "resultsExcellent": "بہترین! ما شاء اللہ",
+  "resultsGood": "اچھی پیش رفت! جاری رکھیں",
+  "resultsNeedsWork": "آئیے مل کر بہتری لائیں",
+  "resultsMistakeCards": "غلطیاں",
+  "resultsHearCorrect": "صحیح سنیں",
+  "resultsMyAudio": "میری ریکارڈنگ",
+  "progressTitle": "پیش رفت",
+  "progressWeeklySummary": "اس ہفتے",
+  "progressSessions": "سیشنز",
+  "progressMinutes": "منٹ",
+  "progressAvgScore": "اوسط سکور",
+  "progressStreak": "{days} دن کا سلسلہ",
+  "@progressStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "progressActivity": "سرگرمی",
+  "progressSurahsMastery": "سورتوں میں مہارت",
+  "progressFocusAreas": "بہتری کے شعبے",
+  "progressNoData": "اپنی پیش رفت دیکھنے کے لیے تلاوت شروع کریں",
+  "progressTajweedMastery": "تجوید میں مہارت",
+  "teacher_home_title": "سمارٹ قرآن معلم",
+  "settingsTitle": "ترتیبات",
+  "settingsProfile": "پروفائل",
+  "settingsName": "نام",
+  "settingsLevel": "تلاوت کی سطح",
+  "settingsLevelBeginner": "ابتدائی",
+  "settingsLevelIntermediate": "درمیانی",
+  "settingsLevelAdvanced": "اعلیٰ",
+  "settingsDailyGoal": "روزانہ ہدف",
+  "settingsQuranDisplay": "قرآن ڈسپلے",
+  "settingsScript": "خط",
+  "settingsFontSize": "خط کا سائز",
+  "settingsTajweedColors": "تجوید کے رنگ",
+  "settingsTranslationLanguage": "ترجمے کی زبان",
+  "settingsAudio": "آڈیو",
+  "settingsQari": "قاری",
+  "settingsPlaybackSpeed": "چلانے کی رفتار",
+  "settingsScoring": "نمبردہی",
+  "settingsDifficulty": "مشکل کی سطح",
+  "settingsApp": "ایپ",
+  "settingsTheme": "تھیم",
   "settingsLanguage": "زبان",
-  "settingsTitle": "سیٹنگز"
+  "settingsNotifications": "اطلاعات",
+  "settingsAbout": "ایپ کے بارے میں",
+  "settingsVersion": "ورژن",
+  "settingsOpenSource": "اوپن سورس — MIT لائسنس",
+  "settingsCredits": "ڈیٹا: quran.com • EveryAyah.com",
+  "settingsBookmarks": "نشانیاں",
+  "settingsSaveLanguageError": "زبان محفوظ نہیں ہو سکی",
+  "settingsLangArabic": "عربی",
+  "settingsLangEnglish": "انگریزی",
+  "settingsLangFrench": "فرانسیسی",
+  "settingsLangTurkish": "ترکی",
+  "settingsLangUrdu": "اردو",
+  "settingsLangBengali": "بنگالی",
+  "settingsLangHindi": "ہندی",
+  "settingsLangSpanish": "ہسپانوی",
+  "settingsLangIndonesian": "انڈونیشین",
+  "settingsLangUzbek": "ازبک",
+  "bookmarksTitle": "نشانیاں",
+  "bookmarksEmpty": "ابھی تک کوئی نشانی نہیں",
+  "bookmarksEmptyHint": "پڑھتے وقت ⊕ دبائیں اپنی جگہ محفوظ کرنے کے لیے",
+  "bookmarksPageLabel": "صفحہ {page}",
+  "@bookmarksPageLabel": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "timeJustNow": "ابھی",
+  "timeMinutesAgo": "{minutes} منٹ پہلے",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "{hours} گھنٹے پہلے",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "timeYesterday": "کل",
+  "timeDaysAgo": "{days} دن پہلے",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "errorLoadFailed": "لوڈ نہیں ہو سکا",
+  "errorRetry": "دوبارہ کوشش",
+  "errorNoInternet": "انٹرنیٹ کنکشن نہیں ہے",
+  "onboardingWelcomeTitle": "اتقان میں خوش آمدید",
+  "onboardingWelcomeSubtitle": "اپنی تلاوت قرآن کو بہترین بنائیں",
+  "onboardingLevelTitle": "آپ کی سطح کیا ہے؟",
+  "onboardingLevelBeginner": "ابتدائی — پڑھنا سیکھ رہا ہوں",
+  "onboardingLevelIntermediate": "درمیانی — تجوید بہتر کرنا چاہتا ہوں",
+  "onboardingLevelAdvanced": "اعلیٰ — تلاوت کو مکمل بنانا چاہتا ہوں",
+  "onboardingGoalTitle": "روزانہ کتنے منٹ؟",
+  "onboardingStartBtn": "الفاتحہ سے شروع کریں",
+  "onboardingContinue": "جاری رکھیں",
+  "wordDetailClose": "بند کریں",
+  "wordDetailYouSaid": "آپ نے کہا",
+  "wordDetailCorrect": "صحیح",
+  "wordDetailTajweedRule": "تجوید کا قاعدہ",
+  "wordDetailPracticeAyah": "اس آیت کی مشق کریں",
+  "aboutTitle": "ایپ کے بارے میں",
+  "aboutWhoWeAre": "ہمارے بارے میں",
+  "aboutContact": "رابطہ",
+  "aboutWhatsapp": "واٹس ایپ",
+  "aboutEmail": "ای میل",
+  "adhkarMorning": "صبح کے اذکار",
+  "adhkarEvening": "شام کے اذکار",
+  "adhkarSleep": "سونے کے اذکار",
+  "adhkarRepeatCount": "تکرار کی تعداد",
+  "duasTitle": "دعائیں",
+  "duasCopied": "دعا کاپی ہوگئی",
+  "smartAdhkarTitle": "سمارٹ اذکار",
+  "aiChatTitle": "AI معاون",
+  "aiChatHint": "اپنا سوال لکھیں...",
+  "aiChatSend": "بھیجیں",
+  "audioQuranTitle": "صوتی قرآن",
+  "audioQuranSearchHint": "سورت تلاش کریں...",
+  "audioQuranSearchTooltip": "تلاش",
+  "loginEmail": "ای میل",
+  "loginPassword": "پاس ورڈ",
+  "loginSignIn": "لاگ ان",
+  "loginOr": "یا",
+  "registerTitle": "اکاؤنٹ بنائیں",
+  "registerFullName": "پورا نام",
+  "registerEmail": "ای میل",
+  "registerPhone": "فون نمبر",
+  "registerPassword": "پاس ورڈ",
+  "registerReferralCode": "ریفرل کوڈ",
+  "registerValidation": "تمام خانے بھریں",
+  "registerGoogleError": "گوگل سے لاگ ان نہیں ہو سکا",
+  "registerError": "اکاؤنٹ نہیں بن سکا",
+  "registerNotifError": "اطلاعات فعال نہیں ہو سکیں",
+  "prayerTimesTitle": "نماز کے اوقات",
+  "prayerFajr": "فجر",
+  "prayerDhuhr": "ظہر",
+  "prayerAsr": "عصر",
+  "prayerMaghrib": "مغرب",
+  "prayerIsha": "عشاء",
+  "prayerSunrise": "طلوع آفتاب",
+  "qiblaTitle": "قبلہ",
+  "qiblaDirection": "قبلے کی سمت",
+  "qiblaLoading": "سمت معلوم ہو رہی ہے...",
+  "qiblaError": "قبلے کی سمت معلوم نہیں ہو سکی",
+  "nearbyMosquesTitle": "قریبی مساجد",
+  "nearbyMosquesLoading": "مساجد تلاش ہو رہی ہیں...",
+  "nearbyMosquesError": "مساجد لوڈ نہیں ہو سکیں",
+  "nearbyMosquesEmpty": "قریب کوئی مسجد نہیں ملی",
+  "hijriCalendarTitle": "ہجری تقویم",
+  "tasbihTitle": "تسبیح",
+  "tasbihReset": "دوبارہ شروع",
+  "tasbihResetConfirm": "کیا آپ شمار صفر کرنا چاہتے ہیں؟",
+  "tasbihResetYes": "ہاں",
+  "tasbihResetCancel": "منسوخ",
+  "tafsirTitle": "تفسیر",
+  "tafsirNoSurahs": "کوئی سورت نہیں ملی",
+  "tafsirNoAyahs": "کوئی آیت نہیں ملی",
+  "tafsirRetry": "دوبارہ کوشش",
+  "zakatTitle": "زکوٰۃ کیلکولیٹر",
+  "zakatCurrency": "کرنسی",
+  "zakatWaterMethod": "آبپاشی کا طریقہ",
+  "zakatRain": "بارشی پانی",
+  "zakatCost": "خرچ سے",
+  "waqfTitle": "وقف",
+  "waqfSubtitle": "وقف عطیہ",
+  "waqfStats": "وقف کے اعداد و شمار",
+  "sacredPlacesTitle": "مقدس مقامات",
+  "sacredPlacesComingSoon": "جلد آرہا ہے...",
+  "tajweedLessonsTitle": "تجوید کے اسباق",
+  "tajweedMushafTooltip": "مصحف کھولیں",
+  "hadithadTitle": "احادیث نبوی",
+  "loginSessionExpired": "آپ کا سیشن ختم ہو گیا۔ دوبارہ لاگ ان کریں۔",
+  "loginRestoreCredentialsError": "محفوظ لاگ ان معلومات بحال نہیں ہو سکیں۔",
+  "loginEnterEmailPassword": "اپنا ای میل اور پاس ورڈ درج کریں۔",
+  "loginGoogleFailed": "گوگل سے لاگ ان ناکام: {message}",
+  "@loginGoogleFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "loginGoogleSuccess": "گوگل سے کامیابی سے لاگ ان ہو گیا۔",
+  "loginGoogleError": "گوگل سے لاگ ان میں خرابی: {error}",
+  "@loginGoogleError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loginNotifDisabled": "آلے کی اطلاعات فعال نہیں ہو سکیں۔",
+  "loginNotifError": "اس آلے کو اطلاعات کے لیے رجسٹر نہیں کیا جا سکا: {error}",
+  "@loginNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loginSubtitle": "اپنی تلاوت قرآن کو بہترین بنائیں",
+  "loginTitle": "لاگ ان",
+  "loginRememberMe": "مجھے یاد رکھیں",
+  "loginCreateAccount": "اکاؤنٹ بنائیں",
+  "loginContinueAsGuest": "بطور مہمان جاری رکھیں",
+  "navPrayer": "نماز",
+  "navTasbih": "تسبیح",
+  "navMore": "مزید",
+  "prayerBannerLive": "لائیو",
+  "prayerBannerRemaining": "اذان میں باقی وقت {time}",
+  "@prayerBannerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "unitSecond": "سیکنڈ",
+  "unitMinute": "منٹ",
+  "unitHour": "گھنٹے",
+  "prayerBannerTimetable": "اوقات",
+  "prayerBannerListenAdhan": "اذان سنیں",
+  "prayerBannerStopAdhan": "اذان روکیں",
+  "prayerBannerAdhanError": "اذان چلانے میں ناکامی: {error}",
+  "@prayerBannerAdhanError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDailySpace": "آپ کی روزانہ کی جگہ",
+  "homeViewAll": "سب دیکھیں",
+  "homeAllServices": "تمام اسلامی خدمات",
+  "homeServicesCount": "{count} خدمات",
+  "@homeServicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchServicesHint": "خدمت، سورہ یا ذکر تلاش کریں...",
+  "homeNoMatchingServices": "آپ کی تلاش سے کوئی خدمت میل نہیں کھاتی",
+  "homeFooterMotivation": "ہر روز کا ایک چھوٹا قدم بڑا اثر ڈالتا ہے",
+  "homeDailyWirdTag": "آج کا ورد",
+  "homeSampleSurah": "سورۃ الکہف",
+  "homeSamplePageProgress": "صفحہ 293 از 604 • حزب 30",
+  "homeContinueReadingShort": "تلاوت جاری رکھیں",
+  "homeQuranTeacherTitle": "معلمِ قرآن",
+  "homeQuranTeacherSub": "حفظ کریں، سنائیں اور دہرائیں",
+  "homeTasbihSubSample": "سبحان اللہ 33/100",
+  "homeAdhkarEveningSub": "5 میں سے 2 مکمل",
+  "homeDuaOfDay": "آج کی دعا",
+  "homeDuaOfDaySub": "آسانی اور کشادگی کی دعا",
+  "homeEveningAdhkarFortress": "آپ کا روزانہ کا حصار و سکون",
+  "svcPrayerSub": "اذان اور نماز کے اوقات",
+  "svcMushafTitle": "مصحفِ شریف",
+  "svcMushafSub": "آیات کی تلاوت اور تدبر",
+  "svcQiblaSub": "درست قبلہ رخ معلوم کریں",
+  "svcTasbihSub": "تسبیح و استغفار کاؤنٹر",
+  "svcAdhkarTitle": "اذکار و دعائیں",
+  "svcAdhkarSub": "صبح، شام اور دعائیں",
+  "svcHadithTitle": "آج کی حدیث",
+  "svcHadithSub": "احادیثِ نبوی ﷺ",
+  "svcZakatSub": "مال کی زکوٰۃ کا حساب",
+  "svcCalendarSub": "مواقع اور ایامِ بیض",
+  "svcPrayerScheduleTitle": "نماز کا شیڈول",
+  "svcPrayerScheduleSub": "ماہانہ اوقاتِ نماز",
+  "svcNearbyMosquesSub": "قریب ترین مسجد تلاش کریں",
+  "svcFastingTitle": "روزہ",
+  "svcFastingSub": "سحری، افطار اور یاددہانی",
+  "svcHajjTitle": "حج و عمرہ",
+  "svcHajjSub": "مراحل اور مناسک",
+  "svcRuqyahTitle": "حفاظت اور رقیہ",
+  "svcRuqyahSub": "حفاظت کے اذکار و دعائیں",
+  "svcAsmaTitle": "اسماء الحسنیٰ",
+  "svcAsmaSub": "99 اسماء اور ان کی شرح",
+  "svcSeerahTitle": "سیرتِ نبوی ﷺ",
+  "svcSeerahSub": "سیرت کے روشن مراحل",
+  "svcPrayerGuideTitle": "نماز سیکھیں",
+  "svcPrayerGuideSub": "سب کے لیے مرحلہ وار",
+  "svcWaqfTitle": "صدقہ و وقف",
+  "svcWaqfSub": "بھلائی اور عطا کے دروازے",
+  "svcAudioSub": "قراء کی تلاوتیں",
+  "svcDuasTitle": "منتخب دعائیں",
+  "svcDuasSub": "ماثور و جامع دعائیں",
+  "svcSettingsSub": "ایپ کی ترتیبات",
+  "svcScreenshotTitle": "اسکرین شاٹ 📸",
+  "svcScreenshotSub": "کارڈز اور آیات شیئر کریں",
+  "svcAiDocTitle": "اسسٹنٹ گائیڈ 📄",
+  "svcAiDocSub": "مصنوعی ذہانت کی خدمات",
+  "settingsThemeLight": "روشن",
+  "settingsPrayerNotifError": "نماز کی اطلاعات ترتیب نہیں دی جا سکیں: {error}",
+  "@settingsPrayerNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsViewSourceGithub": "GitHub پر سورس کوڈ دیکھیں",
+  "drawerDefaultUser": "عبداللہ",
+  "drawerDefaultSubtitle": "لیول 7 • ساعی • 860 پوائنٹس",
+  "drawerMainNav": "بنیادی نیویگیشن",
+  "drawerHomeSub": "روزانہ کا ڈیش بورڈ",
+  "drawerScreenshotTitle": "اسکرین شاٹ",
+  "drawerScreenshotSub": "مکمل صفحہ کی تصویر 📸",
+  "drawerCirclesTitle": "میرے حلقے",
+  "drawerCirclesSub": "خاندان اور دوستوں کے حلقے",
+  "drawerTasksTitle": "حلقوں میں میرے کام",
+  "drawerTasksSub": "9 میں سے 4 کام مکمل",
+  "drawerInvitationsTitle": "میری دعوتیں",
+  "drawerInvitationsSub": "اپنوں کو دعوت دیں اور اجر پائیں",
+  "drawerFazakkirTitle": "فذکّر",
+  "drawerFazakkirSub": "ذاتی ذہین یاددہانی",
+  "drawerNearbyMosquesSub": "مساجد اور نماز کے اوقات دیکھیں",
+  "drawerPrayerNotifTitle": "اوقاتِ نماز کی اطلاعات",
+  "drawerPrayerNotifSub": "اذان اور پانچ نمازوں کے الرٹس",
+  "drawerSysNotifTitle": "سسٹم اور پیغامات کی اطلاعات",
+  "drawerSysNotifSub": "سسٹم پیغامات اور حلقوں کے کام",
+  "drawerItqanWorldTitle": "عالمِ اتقان",
+  "drawerItqanWorldSub": "20 مشن • پوائنٹس جمع کریں",
+  "drawerProfileRefTitle": "میرا پروفائل اور ریفرل کوڈ",
+  "drawerProfileRefSub": "ITQ-8X4K2 • کاپی اور شیئر کریں",
+  "drawerShareCardsTitle": "شیئر کارڈز",
+  "drawerShareCardsSub": "دعوتی تصاویر شیئر کریں",
+  "drawerTopTenTitle": "ٹاپ 10 لیڈربورڈ",
+  "drawerTopTenSub": "اس ہفتے کا لیڈربورڈ",
+  "drawerBadgesTitle": "تمغے اور کامیابیاں",
+  "drawerBadgesSub": "12 تمغے آپ کے منتظر ہیں",
+  "drawerSettingsSub": "اطلاعات، مقام اور تھیم",
+  "drawerLanguageSub": "10 زبانیں دستیاب ہیں",
+  "drawerAiSub": "عبادات اور فقہ کے بارے میں پوچھیں",
+  "drawerHelpDocTitle": "اسسٹنٹ دستاویز",
+  "drawerHelpDocSub": "رہنمائی دستاویز 📄",
+  "drawerKidsTitle": "بچوں کا موڈ",
+  "drawerKidsSub": "آسان کہانیاں اور اذکار",
+  "drawerWaqfTitle": "صدقہ جاریہ",
+  "drawerWaqfSub": "پانی، کفالت اور وقف",
+  "drawerContributorsTitle": "ہمارے معاونین کا شکریہ",
+  "drawerContributorsSub": "ہمارے ساتھ خیر کے ساتھی",
+  "drawerAboutSub": "ہمارا وژن اور ایپ ورژن",
+  "drawerAccountSection": "اکاؤنٹ",
+  "drawerUserLocationSub": "{name} • مکہ مکرمہ",
+  "@drawerUserLocationSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerGuestSub": "اتقان مہمان • سائن ان کے لیے دبائیں",
+  "drawerLogout": "سائن آؤٹ",
+  "drawerLoginHint": "اپنا ورد محفوظ کریں اور کام دیکھیں",
+  "drawerLogoutHint": "جلد ملتے ہیں",
+  "drawerFooterVersion": "اتقان • اسلامی زندگی کا ساتھی v2.5 🕌",
+  "svcUmrahTitle": "عمرہ",
+  "svcUmrahSub": "مناسک، کاؤنٹرز اور دعائیں",
+  "svcInheritanceTitle": "میراث",
+  "svcInheritanceSub": "ترکہ اور ورثاء کا حساب",
+  "smartAdhkarTraveler": "مسافر",
+  "smartAdhkarTravelerDesc": "سفر کے اذکار و دعائیں",
+  "smartAdhkarSick": "بیمار",
+  "smartAdhkarSickDesc": "شفاء اور بیماری کی دعائیں",
+  "smartAdhkarRain": "بارش",
+  "smartAdhkarRainDesc": "بارش اور گرج کے اذکار",
+  "smartAdhkarMosque": "مسجد میں",
+  "smartAdhkarMosqueDesc": "مسجد میں داخلے اور نکلنے کی دعائیں",
+  "smartAdhkarHome": "گھر میں",
+  "smartAdhkarHomeDesc": "گھر میں داخلے اور نکلنے کے اذکار",
+  "smartAdhkarSadness": "غمگین یا پریشان",
+  "smartAdhkarSadnessDesc": "غم اور پریشانی دور کرنے کی دعائیں",
+  "smartAdhkarHeaderDesc": "اپنی موجودہ حالت یا جگہ منتخب کریں، ہم آپ کے لیے مناسب اذکار و دعائیں پیش کریں گے۔",
+  "zakatTabMoney": "اموال",
+  "zakatTabCrops": "فصلیں",
+  "zakatTabMinerals": "معدنیات",
+  "zakatTabLivestock": "مویشی",
+  "zakatSelectCurrency": "کرنسی منتخب کریں (پہلے سے طے شدہ: یمنی ریال)",
+  "waqfYouMakeDiff": "آپ فرق ڈال رہے ہیں",
+  "waqfEveryPage": "ہر صفحہ جو آپ پڑھتے ہیں اور ہر تسبیح، آپ کے لیے جاری نیکی ہے۔",
+  "waqfYourStats": "آپ کے حقیقی اعدادوشمار:",
+  "waqfAyahRead": "تلاوت شدہ آیات",
+  "waqfKhatmahCompleted": "مکمل ختمات",
+  "waqfTasbihUnit": "تسبیحات",
+  "waqfReadAyahBtn": "+ آیت پڑھیں",
+  "waqfTasbihBtn": "+ تسبیح",
+  "waqfFetchError": "ڈیٹا حاصل کرنے میں خرابی",
+  "waqfConnectionError": "کنکشن کی خرابی",
+  "nearbyMosquesDiscovered": "دریافت شدہ مساجد ({count})",
+  "@nearbyMosquesDiscovered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyMosquesClosestFirst": "قریب ترین پہلے"
 }

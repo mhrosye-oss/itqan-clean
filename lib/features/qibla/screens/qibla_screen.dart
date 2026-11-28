@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:itqan/l10n/app_localizations.dart';
 
 class QiblaScreen extends StatefulWidget {
   const QiblaScreen({super.key});
@@ -97,14 +98,13 @@ class _QiblaScreenState extends State<QiblaScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
-        title: const Text(
-          'القبلة',
-          style: TextStyle(
+        title: Text(
+          AppLocalizations.of(context)!.qiblaTitle,
+          style: const TextStyle(
             color: Color(0xFF1A1A1A),
             fontWeight: FontWeight.w700,
             fontSize: 22,
           ),
-          textDirection: TextDirection.rtl,
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -141,14 +141,13 @@ class _QiblaScreenState extends State<QiblaScreen> {
                   ),
                   child: Column(
                     children: [
-                      const Text(
-                        'اتجاه القبلة',
-                        style: TextStyle(
+                      Text(
+                        AppLocalizations.of(context)!.qiblaDirection,
+                        style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
                           color: Color(0xFF1A1A1A),
                         ),
-                        textDirection: TextDirection.rtl,
                       ),
                       const SizedBox(height: 18),
                       SizedBox(

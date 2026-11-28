@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:itqan/core/extensions/context_extensions.dart';
 import 'package:just_audio/just_audio.dart';
 
 import '../../prayer/services/prayer_times_service.dart';
@@ -57,7 +58,7 @@ class _NextPrayerBannerState extends State<NextPrayerBanner> {
       setState(() => _isPlayingAdhan = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('تعذر تشغيل الأذان: $error'),
+          content: Text(context.l10n.prayerBannerAdhanError('$error')),
           backgroundColor: const Color(0xFF064E3B),
           duration: const Duration(seconds: 3),
         ),
@@ -91,13 +92,31 @@ class _NextPrayerBannerState extends State<NextPrayerBanner> {
 
   String _twoDigits(int n) => n.toString().padLeft(2, '0');
 
+  String _localizedPrayerName(BuildContext context, PrayerTime? prayer) {
+    final l10n = context.l10n;
+    if (prayer == null) return l10n.prayerMaghrib;
+    switch (prayer.name) {
+      case PrayerName.fajr:
+        return l10n.prayerFajr;
+      case PrayerName.dhuhr:
+        return l10n.prayerDhuhr;
+      case PrayerName.asr:
+        return l10n.prayerAsr;
+      case PrayerName.maghrib:
+        return l10n.prayerMaghrib;
+      case PrayerName.isha:
+        return l10n.prayerIsha;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final hours = _twoDigits(_remaining.inHours);
     final minutes = _twoDigits(_remaining.inMinutes.remainder(60));
     final seconds = _twoDigits(_remaining.inSeconds.remainder(60));
 
-    final prayerName = _prayer?.labelAr ?? 'صلاة المغرب';
+    final prayerName = _localizedPrayerName(context, _prayer);
     final countdownStr = '$hours:$minutes:$seconds';
 
     return Container(
@@ -234,9 +253,9 @@ class _NextPrayerBannerState extends State<NextPrayerBanner> {
                                 ),
                               ),
                               const SizedBox(width: 6),
-                              const Text(
-                                'مباشر',
-                                style: TextStyle(
+                              Text(
+                                l10n.prayerBannerLive,
+                                style: const TextStyle(
                                   fontFamily: 'Tajawal',
                                   color: Color(0xFF34D399),
                                   fontSize: 11,
@@ -259,7 +278,7 @@ class _NextPrayerBannerState extends State<NextPrayerBanner> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          'متبقي حتى الأذان $countdownStr',
+                          l10n.prayerBannerRemaining(countdownStr),
                           style: TextStyle(
                             fontFamily: 'Tajawal',
                             color: Colors.white.withValues(alpha: 0.78),
@@ -274,11 +293,11 @@ class _NextPrayerBannerState extends State<NextPrayerBanner> {
 
                 const SizedBox(height: 20),
 
-                // Countdown Blocks: 18 ثانية : 24 دقيقة : 01 ساعات
+                // Countdown Blocks
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    _buildCountdownBox(value: seconds, label: 'ثانية'),
+                    _buildCountdownBox(value: seconds, label: l10n.unitSecond),
                     const Padding(
                       padding: EdgeInsets.symmetric(horizontal: 8),
                       child: Text(
@@ -290,7 +309,7 @@ class _NextPrayerBannerState extends State<NextPrayerBanner> {
                         ),
                       ),
                     ),
-                    _buildCountdownBox(value: minutes, label: 'دقيقة'),
+                    _buildCountdownBox(value: minutes, label: l10n.unitMinute),
                     const Padding(
                       padding: EdgeInsets.symmetric(horizontal: 8),
                       child: Text(
@@ -302,16 +321,16 @@ class _NextPrayerBannerState extends State<NextPrayerBanner> {
                         ),
                       ),
                     ),
-                    _buildCountdownBox(value: hours, label: 'ساعات'),
+                    _buildCountdownBox(value: hours, label: l10n.unitHour),
                   ],
                 ),
 
                 const SizedBox(height: 22),
 
-                // Bottom Action Buttons: [المواقيت] [استمع للأذان]
+                // Bottom Action Buttons
                 Row(
                   children: [
-                    // Left: المواقيت (Timetable)
+                    // Timetable
                     Expanded(
                       flex: 4,
                       child: Material(
@@ -329,15 +348,15 @@ class _NextPrayerBannerState extends State<NextPrayerBanner> {
                                 color: Colors.white.withValues(alpha: 0.20),
                               ),
                             ),
-                            child: const Row(
+                            child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.calendar_month_outlined,
+                                const Icon(Icons.calendar_month_outlined,
                                     color: Colors.white, size: 18),
-                                SizedBox(width: 8),
+                                const SizedBox(width: 8),
                                 Text(
-                                  'المواقيت',
-                                  style: TextStyle(
+                                  l10n.prayerBannerTimetable,
+                                  style: const TextStyle(
                                     fontFamily: 'Tajawal',
                                     color: Colors.white,
                                     fontSize: 14,
@@ -353,7 +372,7 @@ class _NextPrayerBannerState extends State<NextPrayerBanner> {
 
                     const SizedBox(width: 12),
 
-                    // Right: استمع للأذان (Golden/Amber Button)
+                    // Listen to Adhan
                     Expanded(
                       flex: 6,
                       child: Material(
@@ -392,7 +411,9 @@ class _NextPrayerBannerState extends State<NextPrayerBanner> {
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  _isPlayingAdhan ? 'إيقاف الأذان' : 'استمع للأذان',
+                                  _isPlayingAdhan
+                                      ? l10n.prayerBannerStopAdhan
+                                      : l10n.prayerBannerListenAdhan,
                                   style: const TextStyle(
                                     fontFamily: 'Tajawal',
                                     color: Colors.white,

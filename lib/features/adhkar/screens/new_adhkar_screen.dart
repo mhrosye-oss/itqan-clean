@@ -57,7 +57,7 @@ class _NewAdhkarScreenState extends State<NewAdhkarScreen> {
     final theme = Theme.of(context);
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
-      appBar: AppBar(title: const Text('الأذكار'), centerTitle: true),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.svcAdhkarTitle), centerTitle: true),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator(color: Color(0xFF1B5E20)))
           : GridView.builder(

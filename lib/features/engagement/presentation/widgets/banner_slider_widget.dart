@@ -12,12 +12,14 @@ import '../../data/services/engagement_service.dart';
 /// If count == 0, collapses completely with SizedBox.shrink().
 class BannerSliderWidget extends StatefulWidget {
   final String placementKey;
+  final bool responsiveHomeTop;
   final void Function(String route)? onNavigateRoute;
   final EdgeInsetsGeometry padding;
 
   const BannerSliderWidget({
     super.key,
     this.placementKey = 'home_top_mobile',
+    this.responsiveHomeTop = false,
     this.onNavigateRoute,
     this.padding = const EdgeInsets.symmetric(horizontal: 16),
   });
@@ -32,11 +34,39 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
   bool _isLoading = true;
   int _currentIndex = 0;
   Timer? _autoPlayTimer;
+  String? _activePlacementKey;
+  String? _activeLocale;
 
   @override
-  void initState() {
-    super.initState();
-    _loadBanners();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final width = MediaQuery.sizeOf(context).width;
+    final resolvedPlacement = widget.responsiveHomeTop
+        ? (width >= 768 ? 'home_top_desktop' : 'home_top_mobile')
+        : widget.placementKey;
+    final locale = Localizations.maybeLocaleOf(context)?.languageCode ?? 'ar';
+
+    if (_activePlacementKey != resolvedPlacement || _activeLocale != locale) {
+      _activePlacementKey = resolvedPlacement;
+      _activeLocale = locale;
+      _loadBanners(resolvedPlacement, locale);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant BannerSliderWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.placementKey != widget.placementKey ||
+        oldWidget.responsiveHomeTop != widget.responsiveHomeTop) {
+      final width = MediaQuery.sizeOf(context).width;
+      final resolvedPlacement = widget.responsiveHomeTop
+          ? (width >= 768 ? 'home_top_desktop' : 'home_top_mobile')
+          : widget.placementKey;
+      final locale = Localizations.maybeLocaleOf(context)?.languageCode ?? 'ar';
+      _activePlacementKey = resolvedPlacement;
+      _activeLocale = locale;
+      _loadBanners(resolvedPlacement, locale);
+    }
   }
 
   @override
@@ -46,11 +76,22 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
     super.dispose();
   }
 
-  Future<void> _loadBanners() async {
-    final items =
-        await EngagementService.instance.fetchEngagementItems(widget.placementKey);
+  Future<void> _loadBanners(String placementKey, String locale) async {
+    _autoPlayTimer?.cancel();
+    // Do not call setState synchronously because this may be invoked from didChangeDependencies.
+    _isLoading = true;
+    _currentIndex = 0;
 
-    if (!mounted) return;
+    final items = await EngagementService.instance.fetchEngagementItems(
+      placementKey,
+      localeOverride: locale,
+    );
+
+    if (!mounted ||
+        _activePlacementKey != placementKey ||
+        _activeLocale != locale) {
+      return;
+    }
 
     setState(() {
       _banners = items;
@@ -58,10 +99,7 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
     });
 
     if (_banners.isNotEmpty) {
-      // Track view for the initially visible banner
       EngagementService.instance.trackView(_banners.first.uuid);
-
-      // Start auto-play timer if more than one banner exists
       if (_banners.length > 1) {
         _startAutoPlay();
       }
@@ -71,7 +109,9 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
   void _startAutoPlay() {
     _autoPlayTimer?.cancel();
     _autoPlayTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
-      if (!mounted || _banners.length <= 1 || !_pageController.hasClients) return;
+      if (!mounted || _banners.length <= 1 || !_pageController.hasClients) {
+        return;
+      }
       final nextPage = (_currentIndex + 1) % _banners.length;
       _pageController.animateToPage(
         nextPage,
@@ -100,9 +140,11 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
       return const SizedBox.shrink();
     }
 
-    final screenWidth = MediaQuery.of(context).size.width;
-    // Calculate a balanced, responsive banner height
-    final bannerHeight = (screenWidth > 600) ? 170.0 : 138.0;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final bannerHeight = (screenWidth >= 768) ? 184.0 : 154.0;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final isArabic =
+        (Localizations.maybeLocaleOf(context)?.languageCode ?? 'ar') == 'ar';
 
     return Padding(
       padding: widget.padding,
@@ -117,8 +159,11 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
               onPageChanged: _onPageChanged,
               physics: const BouncingScrollPhysics(),
               itemBuilder: (context, index) {
-                final item = _banners[index];
-                return _buildBannerCard(item);
+                return _buildBannerCard(
+                  _banners[index],
+                  isRtl: isRtl,
+                  isArabic: isArabic,
+                );
               },
             ),
           ),
@@ -131,10 +176,9 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
     );
   }
 
-  /// Shimmer loading placeholder matching the card design.
   Widget _buildShimmerPlaceholder() {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final bannerHeight = (screenWidth > 600) ? 170.0 : 138.0;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final bannerHeight = (screenWidth >= 768) ? 184.0 : 154.0;
 
     return Padding(
       padding: widget.padding,
@@ -152,18 +196,28 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
     );
   }
 
-  /// Builds a single responsive banner card with Islamic emerald styling.
-  Widget _buildBannerCard(EngagementItem item) {
-    final hasImage = item.media.image != null && item.media.image!.trim().isNotEmpty;
+  Widget _buildBannerCard(
+    EngagementItem item, {
+    required bool isRtl,
+    required bool isArabic,
+  }) {
+    final imageUrl = item.media.primaryImageUrl;
+    final hasImage = imageUrl != null && imageUrl.isNotEmpty;
+    final hasText = item.text.title.isNotEmpty ||
+        item.text.subtitle.isNotEmpty ||
+        item.text.badge.isNotEmpty;
+    final hasAction = item.action?.hasTarget ?? false;
 
     return GestureDetector(
-      onTap: () {
-        EngagementService.instance.executeAction(
-          context,
-          item.action,
-          onNavigateRoute: widget.onNavigateRoute,
-        );
-      },
+      onTap: hasAction
+          ? () {
+              EngagementService.instance.executeAction(
+                context,
+                item.action,
+                onNavigateRoute: widget.onNavigateRoute,
+              );
+            }
+          : null,
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 2),
         decoration: BoxDecoration(
@@ -184,42 +238,48 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
               // 1. Background (Image or Luxury Emerald Gradient)
               if (hasImage)
                 CachedNetworkImage(
-                  imageUrl: item.media.image!.trim(),
+                  imageUrl: imageUrl,
                   fit: BoxFit.cover,
                   placeholder: (context, url) => Container(
                     color: ItqanColors.emeraldDark,
                     child: const Center(
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(ItqanColors.goldBright),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                            ItqanColors.goldBright),
                       ),
                     ),
                   ),
-                  errorWidget: (context, url, error) => _buildFallbackGradientBackground(),
+                  errorWidget: (context, url, error) =>
+                      _buildFallbackGradientBackground(),
                 )
               else
                 _buildFallbackGradientBackground(),
 
-              // 2. Translucent dark overlay to guarantee contrast for Arabic text
-              Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.centerRight,
-                    end: Alignment.centerLeft,
-                    colors: [
-                      ItqanColors.emeraldDark.withValues(alpha: hasImage ? 0.88 : 0.2),
-                      ItqanColors.emeraldDark.withValues(alpha: hasImage ? 0.65 : 0.0),
-                      Colors.transparent,
-                    ],
+              // 2. Contrast overlay only when text/action is rendered over an image
+              if (hasText || hasAction)
+                Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin:
+                          isRtl ? Alignment.centerRight : Alignment.centerLeft,
+                      end: isRtl ? Alignment.centerLeft : Alignment.centerRight,
+                      colors: [
+                        ItqanColors.emeraldDark
+                            .withValues(alpha: hasImage ? 0.85 : 0.2),
+                        ItqanColors.emeraldDark
+                            .withValues(alpha: hasImage ? 0.55 : 0.0),
+                        Colors.transparent,
+                      ],
+                    ),
                   ),
                 ),
-              ),
 
-              // 3. Text and Action Content (RTL)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-                child: Directionality(
-                  textDirection: TextDirection.rtl,
+              // 3. Text and Action Content
+              if (hasText || hasAction)
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   child: Row(
                     children: [
                       Expanded(
@@ -227,6 +287,32 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
+                            if (item.text.badge.isNotEmpty) ...[
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: ItqanColors.goldBright
+                                      .withValues(alpha: 0.22),
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(
+                                    color: ItqanColors.goldBright
+                                        .withValues(alpha: 0.6),
+                                  ),
+                                ),
+                                child: Text(
+                                  item.text.badge,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: ItqanColors.goldBright,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                            ],
                             if (item.text.title.isNotEmpty)
                               Text(
                                 item.text.title,
@@ -234,47 +320,59 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 16,
+                                  fontSize: 15.5,
                                   fontWeight: FontWeight.bold,
-                                  height: 1.3,
+                                  height: 1.25,
                                 ),
                               ),
                             if (item.text.subtitle.isNotEmpty) ...[
-                              const SizedBox(height: 4),
+                              const SizedBox(height: 3),
                               Text(
                                 item.text.subtitle,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.92),
-                                  fontSize: 12.5,
-                                  height: 1.35,
+                                  fontSize: 12,
+                                  height: 1.3,
                                 ),
                               ),
                             ],
-                            if (item.action != null &&
-                                ((item.action!.url != null && item.action!.url!.isNotEmpty) ||
-                                 (item.action!.screen != null && item.action!.screen!.isNotEmpty))) ...[
-                              const SizedBox(height: 8),
-                              _buildActionPill(item.action!),
+                            if (hasAction) ...[
+                              const SizedBox(height: 7),
+                              _buildActionPill(
+                                item.resolvedCtaText(isArabic: isArabic),
+                                isRtl: isRtl,
+                              ),
                             ],
                           ],
                         ),
                       ),
-                      // Decorative Icon on left side if banner has no image
                       if (!hasImage)
                         Padding(
-                          padding: const EdgeInsets.only(left: 8),
-                          child: Icon(
-                            Icons.auto_awesome_rounded,
-                            size: 40,
-                            color: ItqanColors.goldBright.withValues(alpha: 0.85),
-                          ),
+                          padding: const EdgeInsetsDirectional.only(start: 8),
+                          child: item.media.icon != null
+                              ? CachedNetworkImage(
+                                  imageUrl: item.media.icon!,
+                                  width: 40,
+                                  height: 40,
+                                  errorWidget: (_, __, ___) => Icon(
+                                    Icons.auto_awesome_rounded,
+                                    size: 40,
+                                    color: ItqanColors.goldBright
+                                        .withValues(alpha: 0.85),
+                                  ),
+                                )
+                              : Icon(
+                                  Icons.auto_awesome_rounded,
+                                  size: 40,
+                                  color: ItqanColors.goldBright
+                                      .withValues(alpha: 0.85),
+                                ),
                         ),
                     ],
                   ),
                 ),
-              ),
             ],
           ),
         ),
@@ -282,7 +380,6 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
     );
   }
 
-  /// Fallback gradient when no image is provided or loading fails.
   Widget _buildFallbackGradientBackground() {
     return Container(
       decoration: const BoxDecoration(
@@ -298,12 +395,7 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
     );
   }
 
-  /// Small golden pill button for the action
-  Widget _buildActionPill(EngagementAction action) {
-    final label = action.buttonText?.trim().isNotEmpty == true
-        ? action.buttonText!
-        : (action.type == 'url' ? 'عرض الرابط' : 'فتح الآن');
-
+  Widget _buildActionPill(String label, {required bool isRtl}) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
@@ -329,8 +421,10 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
             ),
           ),
           const SizedBox(width: 4),
-          const Icon(
-            Icons.arrow_back_ios_new_rounded,
+          Icon(
+            isRtl
+                ? Icons.arrow_back_ios_new_rounded
+                : Icons.arrow_forward_ios_rounded,
             size: 9,
             color: Colors.white,
           ),
@@ -339,7 +433,6 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
     );
   }
 
-  /// Carousel Dots Indicator
   Widget _buildIndicatorDots() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -351,7 +444,9 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
           height: 6,
           width: isActive ? 18 : 6,
           decoration: BoxDecoration(
-            color: isActive ? ItqanColors.goldWarm : ItqanColors.muted.withValues(alpha: 0.35),
+            color: isActive
+                ? ItqanColors.goldWarm
+                : ItqanColors.muted.withValues(alpha: 0.35),
             borderRadius: BorderRadius.circular(3),
           ),
         );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:itqan/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -16,10 +17,12 @@ class AboutScreen extends StatelessWidget {
     const Color green = Color(0xFF1B5E20);
     final theme = Theme.of(context);
 
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('من نحن', style: TextStyle(color: Colors.white)),
+        title: Text(l10n.aboutWhoWeAre, style: const TextStyle(color: Colors.white)),
         centerTitle: true,
         backgroundColor: green,
         iconTheme: const IconThemeData(color: Colors.white),
@@ -89,9 +92,9 @@ class AboutScreen extends StatelessWidget {
             const SizedBox(height: 24),
             
             // قسم التواصل
-            const Text(
-              'للتواصل مع المطور:',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: green),
+            Text(
+              l10n.aboutContact,
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: green),
             ),
             const SizedBox(height: 16),
             
@@ -101,19 +104,19 @@ class AboutScreen extends StatelessWidget {
               children: [
                 _buildContactButton(
                   icon: Icons.phone,
-                  label: 'اتصال',
+                  label: l10n.aboutContact,
                   color: Colors.blue,
                   onTap: () => _launchURL('tel:777255617'),
                 ),
                 _buildContactButton(
                   icon: Icons.chat,
-                  label: 'واتساب',
+                  label: l10n.aboutWhatsapp,
                   color: const Color(0xFF25D366),
                   onTap: () => _launchURL('https://wa.me/777255617'),
                 ),
                 _buildContactButton(
                   icon: Icons.email,
-                  label: 'بريد',
+                  label: l10n.aboutEmail,
                   color: Colors.red,
                   onTap: () => _launchURL('mailto:m.lutf.m@gmail.com'),
                 ),

@@ -27,3 +27,5 @@ ios/.symlinks/
 *.g.dart
 
 android/replay_pid*.log
+hs_err_pid*.log
+.manus/

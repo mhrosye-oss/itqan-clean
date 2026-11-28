@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:itqan/l10n/app_localizations.dart';
 import 'dart:convert';
 
 class WaqfScreen extends StatefulWidget {
@@ -43,7 +44,7 @@ class _WaqfScreenState extends State<WaqfScreen> {
       }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('خطأ في جلب البيانات')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.waqfFetchError)));
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -59,17 +60,18 @@ class _WaqfScreenState extends State<WaqfScreen> {
       if (mounted) _fetchStats();
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('خطأ في الاتصال')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.waqfConnectionError)));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('أثرك معنا (الصدقة الجارية)', style: TextStyle(color: Colors.white, fontSize: 18)),
+        title: Text(l10n.waqfTitle, style: const TextStyle(color: Colors.white, fontSize: 18)),
         centerTitle: true,
         backgroundColor: const Color(0xFF1B5E20),
         iconTheme: const IconThemeData(color: Colors.white),
@@ -87,25 +89,25 @@ class _WaqfScreenState extends State<WaqfScreen> {
                       color: const Color(0xFF1B5E20),
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: const Column(
+                    child: Column(
                       children: [
-                        Icon(Icons.volunteer_activism, color: Colors.white, size: 60),
-                        SizedBox(height: 16),
-                        Text('أنت تصنع فرقاً', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white)),
-                        SizedBox(height: 8),
-                        Text('كل صفحة تقرأها، وكل تسبيحة، تُحسب لك كأثر طيب.', textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: Colors.white70)),
+                        const Icon(Icons.volunteer_activism, color: Colors.white, size: 60),
+                        const SizedBox(height: 16),
+                        Text(l10n.waqfYouMakeDiff, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white)),
+                        const SizedBox(height: 8),
+                        Text(l10n.waqfEveryPage, textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, color: Colors.white70)),
                       ],
                     ),
                   ),
                   const SizedBox(height: 30),
-                  Text('إحصائياتك الحقيقية:', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: theme.textTheme.bodyLarge?.color)),
+                  Text(l10n.waqfYourStats, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: theme.textTheme.bodyLarge?.color)),
                   const SizedBox(height: 16),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      _buildStatCard('$_ayahsRead', 'آية مقروءة', Icons.menu_book, theme),
-                      _buildStatCard('$_khatmahsCompleted', 'ختمات تامة', Icons.auto_stories, theme),
-                      _buildStatCard('$_tasbihCount', 'تسبيحة', Icons.fingerprint, theme),
+                      _buildStatCard('$_ayahsRead', l10n.waqfAyahRead, Icons.menu_book, theme),
+                      _buildStatCard('$_khatmahsCompleted', l10n.waqfKhatmahCompleted, Icons.auto_stories, theme),
+                      _buildStatCard('$_tasbihCount', l10n.waqfTasbihUnit, Icons.fingerprint, theme),
                     ],
                   ),
                   const SizedBox(height: 30),
@@ -116,8 +118,8 @@ class _WaqfScreenState extends State<WaqfScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      ElevatedButton(onPressed: () => _addActivity('ayah'), child: const Text('+ قراءة آية')),
-                      ElevatedButton(onPressed: () => _addActivity('tasbih'), child: const Text('+ تسبيحة')),
+                      ElevatedButton(onPressed: () => _addActivity('ayah'), child: Text(l10n.waqfReadAyahBtn)),
+                      ElevatedButton(onPressed: () => _addActivity('tasbih'), child: Text(l10n.waqfTasbihBtn)),
                     ],
                   )
                 ],

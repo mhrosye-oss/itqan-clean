@@ -32,7 +32,7 @@ class FazakkirNotificationService {
     tz.setLocalLocation(tz.getLocation(localZone));
 
     const settings = InitializationSettings(
-      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      android: AndroidInitializationSettings('@drawable/ic_notification'),
       iOS: DarwinInitializationSettings(
         requestAlertPermission: false,
         requestBadgePermission: false,
@@ -123,6 +123,7 @@ class FazakkirNotificationService {
       channelDescription: channelDescription,
       importance: Importance.high,
       priority: Priority.high,
+      icon: '@drawable/ic_notification',
       playSound: reminder.soundEnabled,
       enableVibration: reminder.vibrationEnabled,
       styleInformation: bigTextStyle,
@@ -195,10 +196,9 @@ class FazakkirNotificationService {
   /// إلغاء كافة إشعارات فَذَكِّر دون المساس بإشعارات مواقيت الصلاة
   Future<void> cancelAllFazakkirNotifications() async {
     await initialize();
-    // إلغاء المعرفات ضمن نطاق فَذَكِّر فقط
-    for (int i = 0; i < 40000; i++) {
-      // ملاحظة: plugin.cancel(id) آمن تماماً
+    // إلغاء جميع المعرفات ضمن نطاق فَذَكِّر (50,000 → 89,999)
+    for (int i = _baseNotificationId; i < _baseNotificationId + 40000; i++) {
+      await _plugin.cancel(i);
     }
-    // كما يمكن مسح التعيينات عبر إعادة البناء المتدحرجة
   }
 }

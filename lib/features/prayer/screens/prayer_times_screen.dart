@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:itqan/l10n/app_localizations.dart';
 
 import '../../../core/theme/colors.dart';
 import '../../../core/theme/spacing.dart';
@@ -64,7 +65,7 @@ class _PrayerTimesScreenState extends ConsumerState<PrayerTimesScreen> {
     return Scaffold(
       backgroundColor: ItqanColors.void_,
       appBar: AppBar(
-        title: const Text('مواقيت الصلاة', style: ItqanTypography.heading2),
+        title: Text(AppLocalizations.of(context)!.prayerTimesTitle, style: ItqanTypography.heading2),
         actions: [
           IconButton(
             tooltip: 'تحديث الموقع والمواقيت',

@@ -1439,6 +1439,912 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المتابعة كضيف'**
   String get loginContinueAsGuest;
+
+  /// No description provided for @navPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصلاة'**
+  String get navPrayer;
+
+  /// No description provided for @navTasbih.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسبيح'**
+  String get navTasbih;
+
+  /// No description provided for @navMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزيد'**
+  String get navMore;
+
+  /// No description provided for @prayerBannerLive.
+  ///
+  /// In ar, this message translates to:
+  /// **'مباشر'**
+  String get prayerBannerLive;
+
+  /// No description provided for @prayerBannerRemaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'متبقي حتى الأذان {time}'**
+  String prayerBannerRemaining(String time);
+
+  /// No description provided for @unitSecond.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثانية'**
+  String get unitSecond;
+
+  /// No description provided for @unitMinute.
+  ///
+  /// In ar, this message translates to:
+  /// **'دقيقة'**
+  String get unitMinute;
+
+  /// No description provided for @unitHour.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات'**
+  String get unitHour;
+
+  /// No description provided for @prayerBannerTimetable.
+  ///
+  /// In ar, this message translates to:
+  /// **'المواقيت'**
+  String get prayerBannerTimetable;
+
+  /// No description provided for @prayerBannerListenAdhan.
+  ///
+  /// In ar, this message translates to:
+  /// **'استمع للأذان'**
+  String get prayerBannerListenAdhan;
+
+  /// No description provided for @prayerBannerStopAdhan.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف الأذان'**
+  String get prayerBannerStopAdhan;
+
+  /// No description provided for @prayerBannerAdhanError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تشغيل الأذان: {error}'**
+  String prayerBannerAdhanError(String error);
+
+  /// No description provided for @homeDailySpace.
+  ///
+  /// In ar, this message translates to:
+  /// **'مساحتك اليومية'**
+  String get homeDailySpace;
+
+  /// No description provided for @homeViewAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الكل'**
+  String get homeViewAll;
+
+  /// No description provided for @homeAllServices.
+  ///
+  /// In ar, this message translates to:
+  /// **'جميع الخدمات الإسلامية'**
+  String get homeAllServices;
+
+  /// No description provided for @homeServicesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} خدمة'**
+  String homeServicesCount(int count);
+
+  /// No description provided for @homeSearchServicesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن خدمة، سورة، أو ذكر...'**
+  String get homeSearchServicesHint;
+
+  /// No description provided for @homeNoMatchingServices.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد خدمات مطابقة لبحثك'**
+  String get homeNoMatchingServices;
+
+  /// No description provided for @homeFooterMotivation.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوة صغيرة كل يوم تصنع أثرًا كبيرًا'**
+  String get homeFooterMotivation;
+
+  /// No description provided for @homeDailyWirdTag.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورد اليوم'**
+  String get homeDailyWirdTag;
+
+  /// No description provided for @homeSampleSurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'سورة الكهف'**
+  String get homeSampleSurah;
+
+  /// No description provided for @homeSamplePageProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة 293 من 604 • الحزب 30'**
+  String get homeSamplePageProgress;
+
+  /// No description provided for @homeContinueReadingShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل القراءة'**
+  String get homeContinueReadingShort;
+
+  /// No description provided for @homeQuranTeacherTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلّم القرآن'**
+  String get homeQuranTeacherTitle;
+
+  /// No description provided for @homeQuranTeacherSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ وسمّع وراجع'**
+  String get homeQuranTeacherSub;
+
+  /// No description provided for @homeTasbihSubSample.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبحان الله 33/100'**
+  String get homeTasbihSubSample;
+
+  /// No description provided for @homeAdhkarEveningSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إتمام 2 من 5'**
+  String get homeAdhkarEveningSub;
+
+  /// No description provided for @homeDuaOfDay.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعاء اليوم'**
+  String get homeDuaOfDay;
+
+  /// No description provided for @homeDuaOfDaySub.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعاء تيسير الأمور والفرج'**
+  String get homeDuaOfDaySub;
+
+  /// No description provided for @homeEveningAdhkarFortress.
+  ///
+  /// In ar, this message translates to:
+  /// **'حصنك اليومي والسكينة'**
+  String get homeEveningAdhkarFortress;
+
+  /// No description provided for @svcPrayerSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواقيت الأذان والصلوات'**
+  String get svcPrayerSub;
+
+  /// No description provided for @svcMushafTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصحف الشريف'**
+  String get svcMushafTitle;
+
+  /// No description provided for @svcMushafSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة وتدبر الآيات'**
+  String get svcMushafSub;
+
+  /// No description provided for @svcQiblaSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد القبلة بدقة'**
+  String get svcQiblaSub;
+
+  /// No description provided for @svcTasbihSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'عداد استغفار وتسبيح'**
+  String get svcTasbihSub;
+
+  /// No description provided for @svcAdhkarTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأذكار والأدعية'**
+  String get svcAdhkarTitle;
+
+  /// No description provided for @svcAdhkarSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'صباح، مساء، وأدعية'**
+  String get svcAdhkarSub;
+
+  /// No description provided for @svcHadithTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حديث اليوم'**
+  String get svcHadithTitle;
+
+  /// No description provided for @svcHadithSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحاديث نبوية شريفة'**
+  String get svcHadithSub;
+
+  /// No description provided for @svcZakatSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب زكاة المال'**
+  String get svcZakatSub;
+
+  /// No description provided for @svcCalendarSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناسبات وأيام بيض'**
+  String get svcCalendarSub;
+
+  /// No description provided for @svcPrayerScheduleTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدول الصلوات'**
+  String get svcPrayerScheduleTitle;
+
+  /// No description provided for @svcPrayerScheduleSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدول شهري للمواقيت'**
+  String get svcPrayerScheduleSub;
+
+  /// No description provided for @svcNearbyMosquesSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'العثور على أقرب مسجد'**
+  String get svcNearbyMosquesSub;
+
+  /// No description provided for @svcFastingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصيام'**
+  String get svcFastingTitle;
+
+  /// No description provided for @svcFastingSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'إمساك وإفطار وتذكير'**
+  String get svcFastingSub;
+
+  /// No description provided for @svcHajjTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحج والعمرة'**
+  String get svcHajjTitle;
+
+  /// No description provided for @svcHajjSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوات ومناسك'**
+  String get svcHajjSub;
+
+  /// No description provided for @svcRuqyahTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحصانة والرقية'**
+  String get svcRuqyahTitle;
+
+  /// No description provided for @svcRuqyahSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار وأدعية التحصين'**
+  String get svcRuqyahSub;
+
+  /// No description provided for @svcAsmaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسماء الله'**
+  String get svcAsmaTitle;
+
+  /// No description provided for @svcAsmaSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'99 اسماً وشرحها'**
+  String get svcAsmaSub;
+
+  /// No description provided for @svcSeerahTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'السيرة النبوية'**
+  String get svcSeerahTitle;
+
+  /// No description provided for @svcSeerahSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'محطات السيرة العطرة'**
+  String get svcSeerahSub;
+
+  /// No description provided for @svcPrayerGuideTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعليم الصلاة'**
+  String get svcPrayerGuideTitle;
+
+  /// No description provided for @svcPrayerGuideSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوة بخطوة للجميع'**
+  String get svcPrayerGuideSub;
+
+  /// No description provided for @svcWaqfTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصدقة والوقف'**
+  String get svcWaqfTitle;
+
+  /// No description provided for @svcWaqfSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'أبواب الخير والعطاء'**
+  String get svcWaqfSub;
+
+  /// No description provided for @svcAudioSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلاوات بأصوات القراء'**
+  String get svcAudioSub;
+
+  /// No description provided for @svcDuasTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدعية مختارة'**
+  String get svcDuasTitle;
+
+  /// No description provided for @svcDuasSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدعية مأثورة وشاملة'**
+  String get svcDuasSub;
+
+  /// No description provided for @svcSettingsSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخصيص التطبيق'**
+  String get svcSettingsSub;
+
+  /// No description provided for @svcScreenshotTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصوير الشاشة 📸'**
+  String get svcScreenshotTitle;
+
+  /// No description provided for @svcScreenshotSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة البطاقات والآيات'**
+  String get svcScreenshotSub;
+
+  /// No description provided for @svcAiDocTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وثيقة المساعد 📄'**
+  String get svcAiDocTitle;
+
+  /// No description provided for @svcAiDocSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'دليل وخدمات الذكاء'**
+  String get svcAiDocSub;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتح'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsPrayerNotifError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر إعداد تنبيهات الصلاة: {error}'**
+  String settingsPrayerNotifError(String error);
+
+  /// No description provided for @settingsViewSourceGithub.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الكود المصدري على GitHub'**
+  String get settingsViewSourceGithub;
+
+  /// No description provided for @drawerDefaultUser.
+  ///
+  /// In ar, this message translates to:
+  /// **'عبد الله'**
+  String get drawerDefaultUser;
+
+  /// No description provided for @drawerDefaultSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستوى 7 • الساعي • 860 نقطة'**
+  String get drawerDefaultSubtitle;
+
+  /// No description provided for @drawerMainNav.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملاحة الرئيسية'**
+  String get drawerMainNav;
+
+  /// No description provided for @drawerHomeSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة المتابعة اليومية'**
+  String get drawerHomeSub;
+
+  /// No description provided for @drawerScreenshotTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصوير الشاشة'**
+  String get drawerScreenshotTitle;
+
+  /// No description provided for @drawerScreenshotSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'لقطة كاملة للصفحة 📸'**
+  String get drawerScreenshotSub;
+
+  /// No description provided for @drawerCirclesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دوائري'**
+  String get drawerCirclesTitle;
+
+  /// No description provided for @drawerCirclesSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'حلقات العائلة والأصدقاء'**
+  String get drawerCirclesSub;
+
+  /// No description provided for @drawerTasksTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مهامي في الدوائر'**
+  String get drawerTasksTitle;
+
+  /// No description provided for @drawerTasksSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'4 من 9 مهام منجزة'**
+  String get drawerTasksSub;
+
+  /// No description provided for @drawerInvitationsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعواتي'**
+  String get drawerInvitationsTitle;
+
+  /// No description provided for @drawerInvitationsSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادعُ أحبابك واكسب الأجر'**
+  String get drawerInvitationsSub;
+
+  /// No description provided for @drawerFazakkirTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فَذَكِّر'**
+  String get drawerFazakkirTitle;
+
+  /// No description provided for @drawerFazakkirSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير شخصي ذكي'**
+  String get drawerFazakkirSub;
+
+  /// No description provided for @drawerNearbyMosquesSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد موقع المساجد وأوقات الصلاة'**
+  String get drawerNearbyMosquesSub;
+
+  /// No description provided for @drawerPrayerNotifTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعارات مواقيت الصلاة'**
+  String get drawerPrayerNotifTitle;
+
+  /// No description provided for @drawerPrayerNotifSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأذان وتنبيهات الصلوات الخمس'**
+  String get drawerPrayerNotifSub;
+
+  /// No description provided for @drawerSysNotifTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعارات النظام والرسائل'**
+  String get drawerSysNotifTitle;
+
+  /// No description provided for @drawerSysNotifSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسائل النظام ومهام الحلقات'**
+  String get drawerSysNotifSub;
+
+  /// No description provided for @drawerItqanWorldTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عالم إتقان'**
+  String get drawerItqanWorldTitle;
+
+  /// No description provided for @drawerItqanWorldSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهام العشرون • اجمع النقاط'**
+  String get drawerItqanWorldSub;
+
+  /// No description provided for @drawerProfileRefTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملفي وكود الإحالة'**
+  String get drawerProfileRefTitle;
+
+  /// No description provided for @drawerProfileRefSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'ITQ-8X4K2 • انسخ وشارك'**
+  String get drawerProfileRefSub;
+
+  /// No description provided for @drawerShareCardsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بطاقات المشاركة'**
+  String get drawerShareCardsTitle;
+
+  /// No description provided for @drawerShareCardsSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'صور دعوية للمشاركة'**
+  String get drawerShareCardsSub;
+
+  /// No description provided for @drawerTopTenTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'العشرة الأوائل'**
+  String get drawerTopTenTitle;
+
+  /// No description provided for @drawerTopTenSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة المتصدرين هذا الأسبوع'**
+  String get drawerTopTenSub;
+
+  /// No description provided for @drawerBadgesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأوسمة والإنجازات'**
+  String get drawerBadgesTitle;
+
+  /// No description provided for @drawerBadgesSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'12 وساماً بانتظارك'**
+  String get drawerBadgesSub;
+
+  /// No description provided for @drawerSettingsSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيهات وموقع وثيم'**
+  String get drawerSettingsSub;
+
+  /// No description provided for @drawerLanguageSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'العربية • English • 10 لغات'**
+  String get drawerLanguageSub;
+
+  /// No description provided for @drawerAiSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل عن العبادات والفقه'**
+  String get drawerAiSub;
+
+  /// No description provided for @drawerHelpDocTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وثيقة المساعد'**
+  String get drawerHelpDocTitle;
+
+  /// No description provided for @drawerHelpDocSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'دليل التغييرات 📄'**
+  String get drawerHelpDocSub;
+
+  /// No description provided for @drawerKidsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع الأطفال'**
+  String get drawerKidsTitle;
+
+  /// No description provided for @drawerKidsSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'قصص وأذكار مبسطة'**
+  String get drawerKidsSub;
+
+  /// No description provided for @drawerWaqfTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصدقة الجارية'**
+  String get drawerWaqfTitle;
+
+  /// No description provided for @drawerWaqfSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'سقيا وكفالة ووقف'**
+  String get drawerWaqfSub;
+
+  /// No description provided for @drawerContributorsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكراً لمساهمينا'**
+  String get drawerContributorsTitle;
+
+  /// No description provided for @drawerContributorsSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'صنّاع الخير معنا'**
+  String get drawerContributorsSub;
+
+  /// No description provided for @drawerAboutSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'رؤيتنا وإصدار التطبيق'**
+  String get drawerAboutSub;
+
+  /// No description provided for @drawerAccountSection.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب'**
+  String get drawerAccountSection;
+
+  /// No description provided for @drawerUserLocationSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name} • مكة المكرمة'**
+  String drawerUserLocationSub(String name);
+
+  /// No description provided for @drawerGuestSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'زائر إتقان • انقر للتسجيل'**
+  String get drawerGuestSub;
+
+  /// No description provided for @drawerLogout.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get drawerLogout;
+
+  /// No description provided for @drawerLoginHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'احفظ وردك وتابع مهامك'**
+  String get drawerLoginHint;
+
+  /// No description provided for @drawerLogoutHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'نراكم على خير'**
+  String get drawerLogoutHint;
+
+  /// No description provided for @drawerFooterVersion.
+  ///
+  /// In ar, this message translates to:
+  /// **'إتقان • رفيق الحياة الإسلامية v2.5 🕌'**
+  String get drawerFooterVersion;
+
+  /// No description provided for @svcUmrahTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'العمرة'**
+  String get svcUmrahTitle;
+
+  /// No description provided for @svcUmrahSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناسك وعدادات وأدعية'**
+  String get svcUmrahSub;
+
+  /// No description provided for @svcInheritanceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المواريث'**
+  String get svcInheritanceTitle;
+
+  /// No description provided for @svcInheritanceSub.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب محلي للتركة والورثة'**
+  String get svcInheritanceSub;
+
+  /// No description provided for @smartAdhkarTraveler.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسافر'**
+  String get smartAdhkarTraveler;
+
+  /// No description provided for @smartAdhkarTravelerDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدعية وأذكار السفر'**
+  String get smartAdhkarTravelerDesc;
+
+  /// No description provided for @smartAdhkarSick.
+  ///
+  /// In ar, this message translates to:
+  /// **'مريض'**
+  String get smartAdhkarSick;
+
+  /// No description provided for @smartAdhkarSickDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدعية الشفاء والمرض'**
+  String get smartAdhkarSickDesc;
+
+  /// No description provided for @smartAdhkarRain.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممطر'**
+  String get smartAdhkarRain;
+
+  /// No description provided for @smartAdhkarRainDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار المطر والرعد'**
+  String get smartAdhkarRainDesc;
+
+  /// No description provided for @smartAdhkarMosque.
+  ///
+  /// In ar, this message translates to:
+  /// **'في المسجد'**
+  String get smartAdhkarMosque;
+
+  /// No description provided for @smartAdhkarMosqueDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدعية دخول وخروج المسجد'**
+  String get smartAdhkarMosqueDesc;
+
+  /// No description provided for @smartAdhkarHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'في المنزل'**
+  String get smartAdhkarHome;
+
+  /// No description provided for @smartAdhkarHomeDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار الدخول والخروج'**
+  String get smartAdhkarHomeDesc;
+
+  /// No description provided for @smartAdhkarSadness.
+  ///
+  /// In ar, this message translates to:
+  /// **'حزين أو مهموم'**
+  String get smartAdhkarSadness;
+
+  /// No description provided for @smartAdhkarSadnessDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدعية تفريج الهم والحزن'**
+  String get smartAdhkarSadnessDesc;
+
+  /// No description provided for @smartAdhkarHeaderDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر حالتك أو مكانك الحالي، وسنعرض لك الأذكار والأدعية المناسبة لك الآن.'**
+  String get smartAdhkarHeaderDesc;
+
+  /// No description provided for @zakatTabMoney.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأموال'**
+  String get zakatTabMoney;
+
+  /// No description provided for @zakatTabCrops.
+  ///
+  /// In ar, this message translates to:
+  /// **'الزروع'**
+  String get zakatTabCrops;
+
+  /// No description provided for @zakatTabMinerals.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعادن'**
+  String get zakatTabMinerals;
+
+  /// No description provided for @zakatTabLivestock.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأنعام'**
+  String get zakatTabLivestock;
+
+  /// No description provided for @zakatSelectCurrency.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر العملة (الافتراضي: ريال يمني)'**
+  String get zakatSelectCurrency;
+
+  /// No description provided for @waqfYouMakeDiff.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت تصنع فرقاً'**
+  String get waqfYouMakeDiff;
+
+  /// No description provided for @waqfEveryPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل صفحة تقرأها، وكل تسبيحة، تُحسب لك كأثر طيب.'**
+  String get waqfEveryPage;
+
+  /// No description provided for @waqfYourStats.
+  ///
+  /// In ar, this message translates to:
+  /// **'إحصائياتك الحقيقية:'**
+  String get waqfYourStats;
+
+  /// No description provided for @waqfAyahRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'آية مقروءة'**
+  String get waqfAyahRead;
+
+  /// No description provided for @waqfKhatmahCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمات تامة'**
+  String get waqfKhatmahCompleted;
+
+  /// No description provided for @waqfTasbihUnit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسبيحة'**
+  String get waqfTasbihUnit;
+
+  /// No description provided for @waqfReadAyahBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'+ قراءة آية'**
+  String get waqfReadAyahBtn;
+
+  /// No description provided for @waqfTasbihBtn.
+  ///
+  /// In ar, this message translates to:
+  /// **'+ تسبيحة'**
+  String get waqfTasbihBtn;
+
+  /// No description provided for @waqfFetchError.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطأ في جلب البيانات'**
+  String get waqfFetchError;
+
+  /// No description provided for @waqfConnectionError.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطأ في الاتصال'**
+  String get waqfConnectionError;
+
+  /// No description provided for @nearbyMosquesDiscovered.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساجد المكتشفة ({count})'**
+  String nearbyMosquesDiscovered(int count);
+
+  /// No description provided for @nearbyMosquesClosestFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقرب أولاً'**
+  String get nearbyMosquesClosestFirst;
 }
 
 class _AppLocalizationsDelegate

@@ -84,7 +84,7 @@ class _RecitationScreenState extends ConsumerState<RecitationScreen> {
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: const Color(0xFF1B5E20),
         icon: const Icon(Icons.arrow_forward_rounded, color: Colors.white),
-        label: const Text('الآية التالية', style: TextStyle(color: Colors.white)),
+        label: Text(AppLocalizations.of(context)!.recitationNextAyahLabel, style: const TextStyle(color: Colors.white)),
         onPressed: () async {
           // جلب الآية التالية
           final nextAyahNum = widget.ayah.ayahNumber + 1;
@@ -106,7 +106,7 @@ class _RecitationScreenState extends ConsumerState<RecitationScreen> {
           } catch (e) {
             if (!context.mounted) return;
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('هذه هي آخر آية في السورة أو حدث خطأ في التحميل')),
+              SnackBar(content: Text(AppLocalizations.of(context)!.recitationLastAyah)),
             );
           }
         },

@@ -36,7 +36,7 @@ class _DuasScreenState extends State<DuasScreen> {
     final theme = Theme.of(context);
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
-      appBar: AppBar(title: const Text('مكتبة الأدعية'), centerTitle: true),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.duasTitle), centerTitle: true),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator(color: Color(0xFF1B5E20)))
           : ListView.builder(
@@ -62,7 +62,7 @@ class _DuasScreenState extends State<DuasScreen> {
                               icon: const Icon(Icons.copy, size: 20, color: Colors.grey),
                               onPressed: () {
                                 Clipboard.setData(ClipboardData(text: dua['text'] ?? ''));
-                                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('تم النسخ')));
+                                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.duasCopied)));
                               },
                             )
                           ],

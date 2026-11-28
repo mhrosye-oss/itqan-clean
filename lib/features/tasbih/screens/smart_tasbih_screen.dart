@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:itqan/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../shared/widgets/itqan_points_icon.dart';
 
@@ -84,22 +85,21 @@ class _SmartTasbihScreenState extends State<SmartTasbihScreen> {
   }
 
   void _confirmReset() {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text(
-          'تصفير العداد',
-          textDirection: TextDirection.rtl,
-          style: TextStyle(fontWeight: FontWeight.w700),
+        title: Text(
+          l10n.tasbihReset,
+          style: const TextStyle(fontWeight: FontWeight.w700),
         ),
-        content: const Text(
-          'هل تريد إعادة ضبط عداد الذكر الحالي إلى الصفر؟',
-          textDirection: TextDirection.rtl,
+        content: Text(
+          l10n.tasbihResetConfirm,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('إلغاء'),
+            child: Text(l10n.tasbihResetCancel),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -111,7 +111,7 @@ class _SmartTasbihScreenState extends State<SmartTasbihScreen> {
               setState(() => _count = 0);
               _saveTasbihData();
             },
-            child: const Text('نعم، تصفير'),
+            child: Text(l10n.tasbihResetYes),
           ),
         ],
       ),
@@ -148,9 +148,9 @@ class _SmartTasbihScreenState extends State<SmartTasbihScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF9F6F0),
       appBar: AppBar(
-        title: const Text(
-          'مسبحة إتقان الإلكترونية',
-          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
+        title: Text(
+          AppLocalizations.of(context)!.tasbihTitle,
+          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
         ),
         centerTitle: true,
         backgroundColor: Colors.transparent,

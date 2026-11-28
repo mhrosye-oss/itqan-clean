@@ -7,6 +7,495 @@
   "navSettings": "Configuración",
   "homeGreeting": "Assalamu Alaikum",
   "homeSubtitle": "Bienvenido a Itqan",
+  "homeContinueReading": "Continuar leyendo",
+  "homeStartReading": "Comenzar con Al-Fatiha",
+  "homeContinueBtn": "Continuar →",
+  "homeStartFromBeginning": "Desde el inicio ١",
+  "homeLastRead": "Última lectura",
+  "homePracticeMode": "Práctica",
+  "homeReadMode": "Lectura",
+  "homeListenMode": "Escuchar",
+  "homeProgressMode": "Progreso",
+  "quranTitle": "El Sagrado Corán",
+  "quranSurahsTab": "Suras",
+  "quranJuzTab": "Yuz",
+  "quranSearchHint": "Buscar sura...",
+  "quranAyahCount": "{count} aleyas",
+  "@quranAyahCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quranMakki": "Mequí",
+  "quranMadani": "Medinés",
+  "quranJuzLabel": "Yuz {number}",
+  "@quranJuzLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "quranReadBtn": "Leer",
+  "quranPracticeBtn": "Practicar",
+  "mushafPage": "Página {page}",
+  "@mushafPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafJuz": "Yuz {number}",
+  "@mushafJuz": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafBookmarkSaved": "Marcador guardado ✓",
+  "mushafBookmarkRemoved": "Marcador eliminado",
+  "mushafJumpToPage": "Ir a la página",
+  "mushafJumpConfirm": "Ir",
+  "mushafJumpCancel": "Cancelar",
+  "mushafTranslationToggle": "Traducción",
+  "mushafTajweedToggle": "Tajweed",
+  "recitationTitle": "Recitación",
+  "recitationListenFirst": "Escucha primero",
+  "recitationRecord": "Grabar",
+  "recitationStop": "Detener",
+  "recitationRetry": "Reintentar",
+  "expected_text_label": "Texto esperado",
+  "retry_button": "Reintentar",
+  "save_progress_button": "Guardar progreso",
+  "progress_saved_message": "Progreso guardado",
+  "transcript_label": "Transcripción",
+  "recitationNextAyah": "Siguiente aleya →",
+  "recitationRecording": "Grabando",
+  "recitationProcessing": "Analizando...",
+  "recitationNextAyahLabel": "Siguiente aleya",
+  "recitationLastAyah": "Esta es la última aleya",
+  "resultsTitle": "Resultados",
+  "resultsOverallScore": "Puntuación general",
+  "resultsWordAccuracy": "Precisión de palabras",
+  "resultsLetterAccuracy": "Precisión de letras",
+  "resultsTajweed": "Tajweed",
+  "resultsFluency": "Fluidez",
+  "resultsExcellent": "¡Excelente! Ma sha Allah",
+  "resultsGood": "¡Buen progreso! Sigue así",
+  "resultsNeedsWork": "Trabajemos juntos en esto",
+  "resultsMistakeCards": "Errores",
+  "resultsHearCorrect": "Escuchar lo correcto",
+  "resultsMyAudio": "Mi audio",
+  "progressTitle": "Progreso",
+  "progressWeeklySummary": "Esta semana",
+  "progressSessions": "sesiones",
+  "progressMinutes": "minutos",
+  "progressAvgScore": "Punt. promedio",
+  "progressStreak": "Racha de {days} días",
+  "@progressStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "progressActivity": "Actividad",
+  "progressSurahsMastery": "Dominio de suras",
+  "progressFocusAreas": "Áreas de mejora",
+  "progressNoData": "Comienza a recitar para ver tu progreso",
+  "progressTajweedMastery": "Dominio del tajweed",
+  "teacher_home_title": "Maestro de Corán Inteligente",
+  "settingsTitle": "Configuración",
+  "settingsProfile": "Perfil",
+  "settingsName": "Nombre",
+  "settingsLevel": "Nivel de recitación",
+  "settingsLevelBeginner": "Principiante",
+  "settingsLevelIntermediate": "Intermedio",
+  "settingsLevelAdvanced": "Avanzado",
+  "settingsDailyGoal": "Meta diaria",
+  "settingsQuranDisplay": "Visualización del Corán",
+  "settingsScript": "Escritura",
+  "settingsFontSize": "Tamaño de fuente",
+  "settingsTajweedColors": "Colores de tajweed",
+  "settingsTranslationLanguage": "Idioma de traducción",
+  "settingsAudio": "Audio",
+  "settingsQari": "Recitador",
+  "settingsPlaybackSpeed": "Velocidad de reproducción",
+  "settingsScoring": "Puntuación",
+  "settingsDifficulty": "Dificultad",
+  "settingsApp": "Aplicación",
+  "settingsTheme": "Tema",
   "settingsLanguage": "Idioma",
-  "settingsTitle": "Configuración"
+  "settingsNotifications": "Notificaciones",
+  "settingsAbout": "Acerca de",
+  "settingsVersion": "Versión",
+  "settingsOpenSource": "Código abierto — Licencia MIT",
+  "settingsCredits": "Datos: quran.com • EveryAyah.com",
+  "settingsBookmarks": "Marcadores",
+  "settingsSaveLanguageError": "No se pudo guardar el idioma",
+  "settingsLangArabic": "Árabe",
+  "settingsLangEnglish": "Inglés",
+  "settingsLangFrench": "Francés",
+  "settingsLangTurkish": "Turco",
+  "settingsLangUrdu": "Urdu",
+  "settingsLangBengali": "Bengalí",
+  "settingsLangHindi": "Hindi",
+  "settingsLangSpanish": "Español",
+  "settingsLangIndonesian": "Indonesio",
+  "settingsLangUzbek": "Uzbeko",
+  "bookmarksTitle": "Marcadores",
+  "bookmarksEmpty": "Aún no hay marcadores",
+  "bookmarksEmptyHint": "Toca ⊕ mientras lees para guardar tu lugar",
+  "bookmarksPageLabel": "Página {page}",
+  "@bookmarksPageLabel": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "timeJustNow": "ahora mismo",
+  "timeMinutesAgo": "hace {minutes} minutos",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "hace {hours} horas",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "timeYesterday": "ayer",
+  "timeDaysAgo": "hace {days} días",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "errorLoadFailed": "Error al cargar",
+  "errorRetry": "Reintentar",
+  "errorNoInternet": "Sin conexión a internet",
+  "onboardingWelcomeTitle": "Bienvenido a Itqan",
+  "onboardingWelcomeSubtitle": "Perfecciona tu recitación del Corán",
+  "onboardingLevelTitle": "¿Cuál es tu nivel?",
+  "onboardingLevelBeginner": "Principiante — Aprendiendo a leer",
+  "onboardingLevelIntermediate": "Intermedio — Quiero mejorar el tajweed",
+  "onboardingLevelAdvanced": "Avanzado — Quiero perfeccionar la recitación",
+  "onboardingGoalTitle": "¿Cuántos minutos al día?",
+  "onboardingStartBtn": "Comenzar con Al-Fatiha",
+  "onboardingContinue": "Continuar",
+  "wordDetailClose": "Cerrar",
+  "wordDetailYouSaid": "Lo que dijiste",
+  "wordDetailCorrect": "Correcto",
+  "wordDetailTajweedRule": "Regla de tajweed",
+  "wordDetailPracticeAyah": "Practica esta aleya",
+  "aboutTitle": "Acerca de",
+  "aboutWhoWeAre": "Quiénes somos",
+  "aboutContact": "Contacto",
+  "aboutWhatsapp": "WhatsApp",
+  "aboutEmail": "Correo electrónico",
+  "adhkarMorning": "Recuerdos matutinos",
+  "adhkarEvening": "Recuerdos vespertinos",
+  "adhkarSleep": "Recuerdos antes de dormir",
+  "adhkarRepeatCount": "Número de repeticiones",
+  "duasTitle": "Súplicas",
+  "duasCopied": "Súplica copiada",
+  "smartAdhkarTitle": "Recuerdos inteligentes",
+  "aiChatTitle": "Asistente de IA",
+  "aiChatHint": "Escribe tu pregunta...",
+  "aiChatSend": "Enviar",
+  "audioQuranTitle": "Corán en audio",
+  "audioQuranSearchHint": "Buscar sura...",
+  "audioQuranSearchTooltip": "Buscar",
+  "loginEmail": "Correo electrónico",
+  "loginPassword": "Contraseña",
+  "loginSignIn": "Iniciar sesión",
+  "loginOr": "o",
+  "registerTitle": "Crear cuenta",
+  "registerFullName": "Nombre completo",
+  "registerEmail": "Correo electrónico",
+  "registerPhone": "Número de teléfono",
+  "registerPassword": "Contraseña",
+  "registerReferralCode": "Código de referido",
+  "registerValidation": "Por favor completa todos los campos",
+  "registerGoogleError": "No se pudo iniciar sesión con Google",
+  "registerError": "No se pudo crear la cuenta",
+  "registerNotifError": "No se pudieron activar las notificaciones",
+  "prayerTimesTitle": "Horarios de oración",
+  "prayerFajr": "Fayer",
+  "prayerDhuhr": "Dhuhr",
+  "prayerAsr": "Asr",
+  "prayerMaghrib": "Maghrib",
+  "prayerIsha": "Isha",
+  "prayerSunrise": "Amanecer",
+  "qiblaTitle": "Qibla",
+  "qiblaDirection": "Dirección de la Qibla",
+  "qiblaLoading": "Determinando dirección...",
+  "qiblaError": "No se pudo determinar la dirección de la Qibla",
+  "nearbyMosquesTitle": "Mezquitas cercanas",
+  "nearbyMosquesLoading": "Buscando mezquitas...",
+  "nearbyMosquesError": "No se pudieron cargar las mezquitas",
+  "nearbyMosquesEmpty": "No se encontraron mezquitas cercanas",
+  "hijriCalendarTitle": "Calendario Hijri",
+  "tasbihTitle": "Tasbih",
+  "tasbihReset": "Reiniciar",
+  "tasbihResetConfirm": "¿Deseas reiniciar el contador?",
+  "tasbihResetYes": "Sí",
+  "tasbihResetCancel": "Cancelar",
+  "tafsirTitle": "Tafsir",
+  "tafsirNoSurahs": "No hay suras disponibles",
+  "tafsirNoAyahs": "No hay aleyas disponibles",
+  "tafsirRetry": "Reintentar",
+  "zakatTitle": "Calculadora de Zakat",
+  "zakatCurrency": "Moneda",
+  "zakatWaterMethod": "Método de riego",
+  "zakatRain": "Agua de lluvia",
+  "zakatCost": "Costoso",
+  "waqfTitle": "Waqf",
+  "waqfSubtitle": "Donación Waqf",
+  "waqfStats": "Estadísticas del Waqf",
+  "sacredPlacesTitle": "Lugares sagrados",
+  "sacredPlacesComingSoon": "Próximamente...",
+  "tajweedLessonsTitle": "Lecciones de tajweed",
+  "tajweedMushafTooltip": "Abrir el Mushaf",
+  "hadithadTitle": "Hadices del Profeta",
+  "loginSessionExpired": "Tu sesión ha expirado. Por favor inicia sesión nuevamente.",
+  "loginRestoreCredentialsError": "No se pudieron restaurar los datos de inicio de sesión.",
+  "loginEnterEmailPassword": "Ingresa tu correo y contraseña.",
+  "loginGoogleFailed": "Inicio de sesión con Google fallido: {message}",
+  "@loginGoogleFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "loginGoogleSuccess": "Inicio de sesión con Google exitoso.",
+  "loginGoogleError": "Ocurrió un error al iniciar sesión con Google: {error}",
+  "@loginGoogleError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loginNotifDisabled": "No se pudieron activar las notificaciones del dispositivo.",
+  "loginNotifError": "No se pudo registrar este dispositivo para notificaciones: {error}",
+  "@loginNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loginSubtitle": "Perfecciona tu recitación del Corán",
+  "loginTitle": "Iniciar sesión",
+  "loginRememberMe": "Recuérdame",
+  "loginCreateAccount": "Crear una cuenta",
+  "loginContinueAsGuest": "Continuar como invitado",
+  "navPrayer": "Oración",
+  "navTasbih": "Tasbih",
+  "navMore": "Más",
+  "prayerBannerLive": "En vivo",
+  "prayerBannerRemaining": "Falta para el Adhan {time}",
+  "@prayerBannerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "unitSecond": "Seg",
+  "unitMinute": "Min",
+  "unitHour": "Hrs",
+  "prayerBannerTimetable": "Horarios",
+  "prayerBannerListenAdhan": "Escuchar Adhan",
+  "prayerBannerStopAdhan": "Detener Adhan",
+  "prayerBannerAdhanError": "No se pudo reproducir el Adhan: {error}",
+  "@prayerBannerAdhanError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDailySpace": "Tu espacio diario",
+  "homeViewAll": "Ver todo",
+  "homeAllServices": "Todos los servicios islámicos",
+  "homeServicesCount": "{count} servicios",
+  "@homeServicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchServicesHint": "Buscar servicio, sura o dhikr...",
+  "homeNoMatchingServices": "No hay servicios que coincidan con tu búsqueda",
+  "homeFooterMotivation": "Un pequeño paso cada día genera un gran impacto",
+  "homeDailyWirdTag": "Wird diario",
+  "homeSampleSurah": "Sura Al-Kahf",
+  "homeSamplePageProgress": "Página 293 de 604 • Hizb 30",
+  "homeContinueReadingShort": "Seguir leyendo",
+  "homeQuranTeacherTitle": "Profesor de Corán",
+  "homeQuranTeacherSub": "Memoriza, recita y repasa",
+  "homeTasbihSubSample": "SubhanAllah 33/100",
+  "homeAdhkarEveningSub": "2 de 5 completados",
+  "homeDuaOfDay": "Súplica del día",
+  "homeDuaOfDaySub": "Súplica para la facilidad",
+  "homeEveningAdhkarFortress": "Tu fortaleza diaria y paz",
+  "svcPrayerSub": "Horarios de Adhan y oración",
+  "svcMushafTitle": "Noble Mushaf",
+  "svcMushafSub": "Lee y reflexiona",
+  "svcQiblaSub": "Dirección exacta de la Qibla",
+  "svcTasbihSub": "Contador de tasbih",
+  "svcAdhkarTitle": "Adhkar y Súplicas",
+  "svcAdhkarSub": "Mañana, tarde y súplicas",
+  "svcHadithTitle": "Hadiz del día",
+  "svcHadithSub": "Dichos proféticos",
+  "svcZakatSub": "Calcula tu zakat",
+  "svcCalendarSub": "Eventos y días blancos",
+  "svcPrayerScheduleTitle": "Tabla de oraciones",
+  "svcPrayerScheduleSub": "Horario mensual",
+  "svcNearbyMosquesSub": "Encuentra la mezquita más cercana",
+  "svcFastingTitle": "Ayuno",
+  "svcFastingSub": "Imsak, Iftar y recordatorios",
+  "svcHajjTitle": "Hajj y Umrah",
+  "svcHajjSub": "Pasos y rituales",
+  "svcRuqyahTitle": "Protección y Ruqyah",
+  "svcRuqyahSub": "Súplicas de protección",
+  "svcAsmaTitle": "Nombres de Allah",
+  "svcAsmaSub": "99 nombres y significados",
+  "svcSeerahTitle": "Biografía Profética",
+  "svcSeerahSub": "Hitos de la Sira",
+  "svcPrayerGuideTitle": "Aprender a orar",
+  "svcPrayerGuideSub": "Paso a paso para todos",
+  "svcWaqfTitle": "Caridad y Waqf",
+  "svcWaqfSub": "Puertas del bien y dar",
+  "svcAudioSub": "Recitaciones de recitadores",
+  "svcDuasTitle": "Súplicas selectas",
+  "svcDuasSub": "Súplicas auténticas",
+  "svcSettingsSub": "Personalizar la app",
+  "svcScreenshotTitle": "Tarjetas 📸",
+  "svcScreenshotSub": "Comparte tarjetas y versos",
+  "svcAiDocTitle": "Guía del asistente 📄",
+  "svcAiDocSub": "Guía y servicios de IA",
+  "settingsThemeLight": "Claro",
+  "settingsPrayerNotifError": "No se pudieron configurar las notificaciones: {error}",
+  "@settingsPrayerNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsViewSourceGithub": "Ver código fuente en GitHub",
+  "drawerDefaultUser": "Abdullah",
+  "drawerDefaultSubtitle": "Nivel 7 • Buscador • 860 pts",
+  "drawerMainNav": "Navegación principal",
+  "drawerHomeSub": "Panel diario",
+  "drawerScreenshotTitle": "Captura de pantalla",
+  "drawerScreenshotSub": "Captura completa 📸",
+  "drawerCirclesTitle": "Mis círculos",
+  "drawerCirclesSub": "Círculos de familia y amigos",
+  "drawerTasksTitle": "Mis tareas en círculos",
+  "drawerTasksSub": "4 de 9 tareas completadas",
+  "drawerInvitationsTitle": "Mis invitaciones",
+  "drawerInvitationsSub": "Invita a tus seres queridos",
+  "drawerFazakkirTitle": "Fazakkir",
+  "drawerFazakkirSub": "Recordatorio inteligente",
+  "drawerNearbyMosquesSub": "Ubicar mezquitas y horarios",
+  "drawerPrayerNotifTitle": "Notificaciones de oración",
+  "drawerPrayerNotifSub": "Adhan y alertas de 5 oraciones",
+  "drawerSysNotifTitle": "Notificaciones del sistema",
+  "drawerSysNotifSub": "Mensajes del sistema y tareas",
+  "drawerItqanWorldTitle": "Mundo Itqan",
+  "drawerItqanWorldSub": "20 misiones • Junta puntos",
+  "drawerProfileRefTitle": "Mi perfil y código",
+  "drawerProfileRefSub": "ITQ-8X4K2 • Copiar y compartir",
+  "drawerShareCardsTitle": "Tarjetas para compartir",
+  "drawerShareCardsSub": "Imágenes islámicas para compartir",
+  "drawerTopTenTitle": "Top 10 Clasificación",
+  "drawerTopTenSub": "Clasificación de esta semana",
+  "drawerBadgesTitle": "Insignias y logros",
+  "drawerBadgesSub": "12 insignias te esperan",
+  "drawerSettingsSub": "Alertas, ubicación y tema",
+  "drawerLanguageSub": "10 idiomas disponibles",
+  "drawerAiSub": "Pregunta sobre culto y fiqh",
+  "drawerHelpDocTitle": "Guía del asistente",
+  "drawerHelpDocSub": "Guía de cambios 📄",
+  "drawerKidsTitle": "Modo Niños",
+  "drawerKidsSub": "Historias y adhkar simples",
+  "drawerWaqfTitle": "Caridad continua (Waqf)",
+  "drawerWaqfSub": "Agua, patrocinio y waqf",
+  "drawerContributorsTitle": "Gracias a los colaboradores",
+  "drawerContributorsSub": "Creadores del bien",
+  "drawerAboutSub": "Nuestra visión y versión",
+  "drawerAccountSection": "Cuenta",
+  "drawerUserLocationSub": "{name} • La Meca",
+  "@drawerUserLocationSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerGuestSub": "Invitado Itqan • Toca para iniciar",
+  "drawerLogout": "Cerrar sesión",
+  "drawerLoginHint": "Guarda tu wird y tareas",
+  "drawerLogoutHint": "Hasta pronto",
+  "drawerFooterVersion": "Itqan • Compañero de vida islámica v2.5 🕌",
+  "svcUmrahTitle": "Umrah",
+  "svcUmrahSub": "Ritos, contadores y súplicas",
+  "svcInheritanceTitle": "Herencia",
+  "svcInheritanceSub": "Cálculo de herencia y herederos",
+  "smartAdhkarTraveler": "Viajero",
+  "smartAdhkarTravelerDesc": "Súplicas de viaje",
+  "smartAdhkarSick": "Enfermo",
+  "smartAdhkarSickDesc": "Súplicas de curación",
+  "smartAdhkarRain": "Lluvia",
+  "smartAdhkarRainDesc": "Adhkar para lluvia y truenos",
+  "smartAdhkarMosque": "En la mezquita",
+  "smartAdhkarMosqueDesc": "Entrada y salida de la mezquita",
+  "smartAdhkarHome": "En casa",
+  "smartAdhkarHomeDesc": "Entrada y salida del hogar",
+  "smartAdhkarSadness": "Triste o preocupado",
+  "smartAdhkarSadnessDesc": "Súplicas contra la ansiedad y tristeza",
+  "smartAdhkarHeaderDesc": "Elige tu situación o lugar actual y te mostraremos las súplicas adecuadas.",
+  "zakatTabMoney": "Dinero",
+  "zakatTabCrops": "Cosechas",
+  "zakatTabMinerals": "Minerales",
+  "zakatTabLivestock": "Ganado",
+  "zakatSelectCurrency": "Seleccionar moneda (Predeterminado: YER)",
+  "waqfYouMakeDiff": "Estás marcando la diferencia",
+  "waqfEveryPage": "Cada página leída y cada tasbih cuenta como una buena obra duradera.",
+  "waqfYourStats": "Tus estadísticas reales:",
+  "waqfAyahRead": "Aleyas leídas",
+  "waqfKhatmahCompleted": "Khatmahs completados",
+  "waqfTasbihUnit": "Tasbihs",
+  "waqfReadAyahBtn": "+ Leer aleya",
+  "waqfTasbihBtn": "+ Tasbih",
+  "waqfFetchError": "Error al obtener datos",
+  "waqfConnectionError": "Error de conexión",
+  "nearbyMosquesDiscovered": "Mezquitas encontradas ({count})",
+  "@nearbyMosquesDiscovered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyMosquesClosestFirst": "El más cercano primero"
 }

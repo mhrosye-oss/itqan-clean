@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:itqan/l10n/app_localizations.dart';
 import '../../../core/theme/colors.dart';
 import 'nearby_mosques_service.dart';
 
@@ -34,6 +35,27 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
     _determinePositionAndFetch();
   }
 
+  Future<void> _clearCacheAndRefresh() async {
+    await NearbyMosquesService.clearAllCachedMosques();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'تم مسح بيانات المساجد المحفوظة. جارٍ إعادة البحث...',
+          style: TextStyle(fontFamily: 'Tajawal'),
+        ),
+        backgroundColor: Color(0xFF064E3B),
+        duration: Duration(seconds: 2),
+      ),
+    );
+    setState(() {
+      _mosques = [];
+      _showingStaleCache = false;
+      _errorMessage = null;
+    });
+    await _determinePositionAndFetch(forceRefresh: true);
+  }
+
   Future<void> _determinePositionAndFetch({bool forceRefresh = false}) async {
     if (_fetchInProgress) return;
     _fetchInProgress = true;
@@ -47,7 +69,7 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
     // مهلة شاملة للموقع والبحث عبر خوادم الخرائط الاحتياطية
     try {
       await _doFetchWithTimeout(forceRefresh: forceRefresh).timeout(
-        const Duration(seconds: 35),
+        const Duration(seconds: 120),
         onTimeout: () {
           if (mounted) {
             setState(() {
@@ -238,6 +260,11 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
         ),
         actions: [
           IconButton(
+            icon: const Icon(Icons.delete_sweep_rounded),
+            tooltip: 'مسح بيانات المساجد المحفوظة',
+            onPressed: _clearCacheAndRefresh,
+          ),
+          IconButton(
             icon: const Icon(Icons.refresh_rounded),
             tooltip: 'تحديث البحث',
             onPressed: () => _determinePositionAndFetch(forceRefresh: true),
@@ -246,15 +273,15 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
       ),
       body: ExcludeSemantics(
         child: _isLoading
-          ? const Center(
+          ? Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  CircularProgressIndicator(color: Color(0xFF064E3B)),
-                  SizedBox(height: 16),
+                  const CircularProgressIndicator(color: Color(0xFF064E3B)),
+                  const SizedBox(height: 16),
                   Text(
-                    'جارٍ البحث عن أقرب المساجد لموقعك الفعلي...',
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.nearbyMosquesLoading,
+                    style: const TextStyle(
                       fontFamily: 'Tajawal',
                       color: ItqanColors.ink,
                       fontSize: 15,
@@ -299,7 +326,7 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'المساجد المكتشفة (${_filteredMosques.length})',
+                          AppLocalizations.of(context)!.nearbyMosquesDiscovered(_filteredMosques.length),
                           style: const TextStyle(
                             fontFamily: 'Tajawal',
                             fontSize: 16,
@@ -307,9 +334,9 @@ class _NearbyMosquesScreenState extends State<NearbyMosquesScreen> {
                             color: ItqanColors.ink,
                           ),
                         ),
-                        const Text(
-                          'الأقرب أولاً',
-                          style: TextStyle(
+                        Text(
+                          AppLocalizations.of(context)!.nearbyMosquesClosestFirst,
+                          style: const TextStyle(
                             fontFamily: 'Tajawal',
                             fontSize: 12,
                             color: Color(0xFF064E3B),

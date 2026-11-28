@@ -5,8 +5,497 @@
   "navQuran": "क़ुरआन",
   "navProgress": "प्रगति",
   "navSettings": "सेटिंग्स",
-  "homeGreeting": "अस्सलामु अलैकुं",
+  "homeGreeting": "अस्सलामु अलैकुम",
   "homeSubtitle": "इतक़ान में आपका स्वागत है",
+  "homeContinueReading": "पढ़ना जारी रखें",
+  "homeStartReading": "अल-फ़ातिहा से शुरू करें",
+  "homeContinueBtn": "जारी रखें →",
+  "homeStartFromBeginning": "शुरू से ١",
+  "homeLastRead": "आख़िरी पढ़ा",
+  "homePracticeMode": "अभ्यास",
+  "homeReadMode": "पढ़ना",
+  "homeListenMode": "सुनना",
+  "homeProgressMode": "प्रगति",
+  "quranTitle": "पवित्र क़ुरआन",
+  "quranSurahsTab": "सूरतें",
+  "quranJuzTab": "पारे",
+  "quranSearchHint": "सूरत खोजें...",
+  "quranAyahCount": "{count} आयतें",
+  "@quranAyahCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quranMakki": "मक्की",
+  "quranMadani": "मदनी",
+  "quranJuzLabel": "पारा {number}",
+  "@quranJuzLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "quranReadBtn": "पढ़ें",
+  "quranPracticeBtn": "अभ्यास",
+  "mushafPage": "पृष्ठ {page}",
+  "@mushafPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafJuz": "पारा {number}",
+  "@mushafJuz": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafBookmarkSaved": "बुकमार्क सहेजा गया ✓",
+  "mushafBookmarkRemoved": "बुकमार्क हटाया गया",
+  "mushafJumpToPage": "पृष्ठ पर जाएं",
+  "mushafJumpConfirm": "जाएं",
+  "mushafJumpCancel": "रद्द करें",
+  "mushafTranslationToggle": "अनुवाद",
+  "mushafTajweedToggle": "तजवीद",
+  "recitationTitle": "तिलावत",
+  "recitationListenFirst": "पहले सुनें",
+  "recitationRecord": "रिकॉर्ड",
+  "recitationStop": "रुकें",
+  "recitationRetry": "पुनः प्रयास",
+  "expected_text_label": "अपेक्षित पाठ",
+  "retry_button": "पुनः प्रयास",
+  "save_progress_button": "प्रगति सहेजें",
+  "progress_saved_message": "प्रगति सहेजी गई",
+  "transcript_label": "प्रतिलेखन",
+  "recitationNextAyah": "अगली आयत →",
+  "recitationRecording": "रिकॉर्डिंग जारी",
+  "recitationProcessing": "विश्लेषण हो रहा है...",
+  "recitationNextAyahLabel": "अगली आयत",
+  "recitationLastAyah": "यह आख़िरी आयत है",
+  "resultsTitle": "परिणाम",
+  "resultsOverallScore": "कुल स्कोर",
+  "resultsWordAccuracy": "शब्दों की सटीकता",
+  "resultsLetterAccuracy": "अक्षरों की सटीकता",
+  "resultsTajweed": "तजवीद",
+  "resultsFluency": "प्रवाह",
+  "resultsExcellent": "उत्कृष्ट! माशाअल्लाह",
+  "resultsGood": "अच्छी प्रगति! जारी रखें",
+  "resultsNeedsWork": "आइए साथ मिलकर सुधार करें",
+  "resultsMistakeCards": "गलतियाँ",
+  "resultsHearCorrect": "सही सुनें",
+  "resultsMyAudio": "मेरी रिकॉर्डिंग",
+  "progressTitle": "प्रगति",
+  "progressWeeklySummary": "इस सप्ताह",
+  "progressSessions": "सत्र",
+  "progressMinutes": "मिनट",
+  "progressAvgScore": "औसत स्कोर",
+  "progressStreak": "{days} दिन की श्रृंखला",
+  "@progressStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "progressActivity": "गतिविधि",
+  "progressSurahsMastery": "सूरतों में दक्षता",
+  "progressFocusAreas": "सुधार के क्षेत्र",
+  "progressNoData": "अपनी प्रगति देखने के लिए तिलावत शुरू करें",
+  "progressTajweedMastery": "तजवीद में दक्षता",
+  "teacher_home_title": "स्मार्ट क़ुरआन शिक्षक",
+  "settingsTitle": "सेटिंग्स",
+  "settingsProfile": "प्रोफ़ाइल",
+  "settingsName": "नाम",
+  "settingsLevel": "तिलावत स्तर",
+  "settingsLevelBeginner": "शुरुआती",
+  "settingsLevelIntermediate": "मध्यवर्ती",
+  "settingsLevelAdvanced": "उन्नत",
+  "settingsDailyGoal": "दैनिक लक्ष्य",
+  "settingsQuranDisplay": "क़ुरआन प्रदर्शन",
+  "settingsScript": "लिपि",
+  "settingsFontSize": "फ़ॉन्ट आकार",
+  "settingsTajweedColors": "तजवीद रंग",
+  "settingsTranslationLanguage": "अनुवाद भाषा",
+  "settingsAudio": "ऑडियो",
+  "settingsQari": "क़ारी",
+  "settingsPlaybackSpeed": "चलाने की गति",
+  "settingsScoring": "अंकन",
+  "settingsDifficulty": "कठिनाई",
+  "settingsApp": "ऐप",
+  "settingsTheme": "थीम",
   "settingsLanguage": "भाषा",
-  "settingsTitle": "सेटिंग्स"
+  "settingsNotifications": "सूचनाएं",
+  "settingsAbout": "ऐप के बारे में",
+  "settingsVersion": "संस्करण",
+  "settingsOpenSource": "ओपन सोर्स — MIT लाइसेंस",
+  "settingsCredits": "डेटा: quran.com • EveryAyah.com",
+  "settingsBookmarks": "बुकमार्क",
+  "settingsSaveLanguageError": "भाषा सहेजी नहीं जा सकी",
+  "settingsLangArabic": "अरबी",
+  "settingsLangEnglish": "अंग्रेज़ी",
+  "settingsLangFrench": "फ़्रेंच",
+  "settingsLangTurkish": "तुर्की",
+  "settingsLangUrdu": "उर्दू",
+  "settingsLangBengali": "बंगाली",
+  "settingsLangHindi": "हिंदी",
+  "settingsLangSpanish": "स्पैनिश",
+  "settingsLangIndonesian": "इंडोनेशियाई",
+  "settingsLangUzbek": "उज़्बेक",
+  "bookmarksTitle": "बुकमार्क",
+  "bookmarksEmpty": "अभी तक कोई बुकमार्क नहीं",
+  "bookmarksEmptyHint": "पढ़ते समय ⊕ दबाकर अपनी जगह सहेजें",
+  "bookmarksPageLabel": "पृष्ठ {page}",
+  "@bookmarksPageLabel": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "timeJustNow": "अभी",
+  "timeMinutesAgo": "{minutes} मिनट पहले",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "{hours} घंटे पहले",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "timeYesterday": "कल",
+  "timeDaysAgo": "{days} दिन पहले",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "errorLoadFailed": "लोड नहीं हो सका",
+  "errorRetry": "पुनः प्रयास",
+  "errorNoInternet": "इंटरनेट कनेक्शन नहीं है",
+  "onboardingWelcomeTitle": "इतक़ान में आपका स्वागत है",
+  "onboardingWelcomeSubtitle": "अपनी क़ुरआन तिलावत को परिपूर्ण करें",
+  "onboardingLevelTitle": "आपका स्तर क्या है?",
+  "onboardingLevelBeginner": "शुरुआती — पढ़ना सीख रहा हूं",
+  "onboardingLevelIntermediate": "मध्यवर्ती — तजवीद सुधारना चाहता हूं",
+  "onboardingLevelAdvanced": "उन्नत — तिलावत को परिपूर्ण करना चाहता हूं",
+  "onboardingGoalTitle": "प्रतिदिन कितने मिनट?",
+  "onboardingStartBtn": "अल-फ़ातिहा से शुरू करें",
+  "onboardingContinue": "जारी रखें",
+  "wordDetailClose": "बंद करें",
+  "wordDetailYouSaid": "आपने कहा",
+  "wordDetailCorrect": "सही",
+  "wordDetailTajweedRule": "तजवीद का नियम",
+  "wordDetailPracticeAyah": "इस आयत का अभ्यास करें",
+  "aboutTitle": "ऐप के बारे में",
+  "aboutWhoWeAre": "हमारे बारे में",
+  "aboutContact": "संपर्क",
+  "aboutWhatsapp": "व्हाट्सएप",
+  "aboutEmail": "ईमेल",
+  "adhkarMorning": "सुबह के अज़्कार",
+  "adhkarEvening": "शाम के अज़्कार",
+  "adhkarSleep": "सोने के अज़्कार",
+  "adhkarRepeatCount": "दोहराने की संख्या",
+  "duasTitle": "दुआएं",
+  "duasCopied": "दुआ कॉपी हो गई",
+  "smartAdhkarTitle": "स्मार्ट अज़्कार",
+  "aiChatTitle": "AI सहायक",
+  "aiChatHint": "अपना सवाल लिखें...",
+  "aiChatSend": "भेजें",
+  "audioQuranTitle": "ऑडियो क़ुरआन",
+  "audioQuranSearchHint": "सूरत खोजें...",
+  "audioQuranSearchTooltip": "खोजें",
+  "loginEmail": "ईमेल",
+  "loginPassword": "पासवर्ड",
+  "loginSignIn": "लॉग इन",
+  "loginOr": "या",
+  "registerTitle": "खाता बनाएं",
+  "registerFullName": "पूरा नाम",
+  "registerEmail": "ईमेल",
+  "registerPhone": "फ़ोन नंबर",
+  "registerPassword": "पासवर्ड",
+  "registerReferralCode": "रेफरल कोड",
+  "registerValidation": "कृपया सभी फ़ील्ड भरें",
+  "registerGoogleError": "Google से लॉग इन नहीं हो सका",
+  "registerError": "खाता नहीं बन सका",
+  "registerNotifError": "सूचनाएं सक्रिय नहीं हो सकीं",
+  "prayerTimesTitle": "नमाज़ के समय",
+  "prayerFajr": "फ़ज्र",
+  "prayerDhuhr": "ज़ुहर",
+  "prayerAsr": "अस्र",
+  "prayerMaghrib": "मग़रिब",
+  "prayerIsha": "इशा",
+  "prayerSunrise": "सूर्योदय",
+  "qiblaTitle": "क़िबला",
+  "qiblaDirection": "क़िबला की दिशा",
+  "qiblaLoading": "दिशा निर्धारित हो रही है...",
+  "qiblaError": "क़िबला की दिशा निर्धारित नहीं हो सकी",
+  "nearbyMosquesTitle": "नज़दीकी मस्जिदें",
+  "nearbyMosquesLoading": "मस्जिदें खोजी जा रही हैं...",
+  "nearbyMosquesError": "मस्जिदें लोड नहीं हो सकीं",
+  "nearbyMosquesEmpty": "नज़दीक कोई मस्जिद नहीं मिली",
+  "hijriCalendarTitle": "हिजरी कैलेंडर",
+  "tasbihTitle": "तस्बीह",
+  "tasbihReset": "रीसेट",
+  "tasbihResetConfirm": "क्या आप काउंटर रीसेट करना चाहते हैं?",
+  "tasbihResetYes": "हाँ",
+  "tasbihResetCancel": "रद्द करें",
+  "tafsirTitle": "तफ़सीर",
+  "tafsirNoSurahs": "कोई सूरत उपलब्ध नहीं",
+  "tafsirNoAyahs": "कोई आयत उपलब्ध नहीं",
+  "tafsirRetry": "पुनः प्रयास",
+  "zakatTitle": "ज़कात कैलकुलेटर",
+  "zakatCurrency": "मुद्रा",
+  "zakatWaterMethod": "सिंचाई का तरीक़ा",
+  "zakatRain": "बारिश का पानी",
+  "zakatCost": "ख़र्चीला",
+  "waqfTitle": "वक्फ़",
+  "waqfSubtitle": "वक्फ़ दान",
+  "waqfStats": "वक्फ़ आंकड़े",
+  "sacredPlacesTitle": "पवित्र स्थान",
+  "sacredPlacesComingSoon": "जल्द आ रहा है...",
+  "tajweedLessonsTitle": "तजवीद के पाठ",
+  "tajweedMushafTooltip": "मुसहफ़ खोलें",
+  "hadithadTitle": "हदीस",
+  "loginSessionExpired": "आपका सत्र समाप्त हो गया। कृपया पुनः लॉग इन करें।",
+  "loginRestoreCredentialsError": "सहेजी गई लॉग इन जानकारी पुनर्स्थापित नहीं हो सकी।",
+  "loginEnterEmailPassword": "अपना ईमेल और पासवर्ड दर्ज करें।",
+  "loginGoogleFailed": "Google से लॉग इन विफल: {message}",
+  "@loginGoogleFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "loginGoogleSuccess": "Google से सफलतापूर्वक लॉग इन हुआ।",
+  "loginGoogleError": "Google से लॉग इन में त्रुटि: {error}",
+  "@loginGoogleError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loginNotifDisabled": "डिवाइस सूचनाएं सक्रिय नहीं हो सकीं।",
+  "loginNotifError": "इस डिवाइस को सूचनाओं के लिए पंजीकृत नहीं किया जा सका: {error}",
+  "@loginNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loginSubtitle": "अपनी क़ुरआन तिलावत को परिपूर्ण करें",
+  "loginTitle": "लॉग इन",
+  "loginRememberMe": "मुझे याद रखें",
+  "loginCreateAccount": "खाता बनाएं",
+  "loginContinueAsGuest": "अतिथि के रूप में जारी रखें",
+  "navPrayer": "नमाज़",
+  "navTasbih": "तस्बीह",
+  "navMore": "अधिक",
+  "prayerBannerLive": "लाइव",
+  "prayerBannerRemaining": "अज़ान में शेष समय {time}",
+  "@prayerBannerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "unitSecond": "सेकंड",
+  "unitMinute": "मिनट",
+  "unitHour": "घंटे",
+  "prayerBannerTimetable": "समय",
+  "prayerBannerListenAdhan": "अज़ान सुनें",
+  "prayerBannerStopAdhan": "अज़ान रोकें",
+  "prayerBannerAdhanError": "अज़ान नहीं चल सकी: {error}",
+  "@prayerBannerAdhanError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDailySpace": "आपका दैनिक स्थान",
+  "homeViewAll": "सभी देखें",
+  "homeAllServices": "सभी इस्लामी सेवाएं",
+  "homeServicesCount": "{count} सेवाएं",
+  "@homeServicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchServicesHint": "सेवा, सूरा या ज़िक्र खोजें...",
+  "homeNoMatchingServices": "आपकी खोज से मेल खाने वाली कोई सेवा नहीं है",
+  "homeFooterMotivation": "हर दिन एक छोटा कदम बड़ा असर डालता है",
+  "homeDailyWirdTag": "आज का विर्द",
+  "homeSampleSurah": "सूरा अल-कहफ़",
+  "homeSamplePageProgress": "पृष्ठ 293 / 604 • हिज़्ब 30",
+  "homeContinueReadingShort": "पढ़ना जारी रखें",
+  "homeQuranTeacherTitle": "क़ुरआन शिक्षक",
+  "homeQuranTeacherSub": "याद करें, सुनाएं और दोहराएं",
+  "homeTasbihSubSample": "सुबहानल्लाह 33/100",
+  "homeAdhkarEveningSub": "5 में से 2 पूर्ण",
+  "homeDuaOfDay": "आज की दुआ",
+  "homeDuaOfDaySub": "आसानी और राहत की दुआ",
+  "homeEveningAdhkarFortress": "आपका दैनिक कवच और शांति",
+  "svcPrayerSub": "अज़ान और नमाज़ के समय",
+  "svcMushafTitle": "मुसहफ़ शरीफ़",
+  "svcMushafSub": "आयतें पढ़ें और चिंतन करें",
+  "svcQiblaSub": "सटीक क़िबला दिशा",
+  "svcTasbihSub": "तस्बीह और इस्तिग़फ़ार काउंटर",
+  "svcAdhkarTitle": "अज़्कार और दुआएं",
+  "svcAdhkarSub": "सुबह, शाम और दुआएं",
+  "svcHadithTitle": "आज की हदीस",
+  "svcHadithSub": "नबवी हदीसें",
+  "svcZakatSub": "धन की ज़कात की गणना",
+  "svcCalendarSub": "अवसर और अय्याम-ए-बीज़",
+  "svcPrayerScheduleTitle": "नमाज़ सारणी",
+  "svcPrayerScheduleSub": "मासिक नमाज़ समय",
+  "svcNearbyMosquesSub": "निकटतम मस्जिद खोजें",
+  "svcFastingTitle": "रोज़ा",
+  "svcFastingSub": "सहरी, इफ़्तार और रिमाइंडर",
+  "svcHajjTitle": "हज और उमरा",
+  "svcHajjSub": "चरण और मनासिक",
+  "svcRuqyahTitle": "सुरक्षा और रुक़या",
+  "svcRuqyahSub": "हिफ़ाज़त के अज़्कार और दुआएं",
+  "svcAsmaTitle": "अल्लाह के नाम",
+  "svcAsmaSub": "99 नाम और अर्थ",
+  "svcSeerahTitle": "सीरत-ए-नबवी",
+  "svcSeerahSub": "सीरत के प्रमुख पड़ाव",
+  "svcPrayerGuideTitle": "नमाज़ सीखें",
+  "svcPrayerGuideSub": "सभी के लिए चरण-दर-चरण",
+  "svcWaqfTitle": "सदक़ा और वक़्फ़",
+  "svcWaqfSub": "नेकी और दान के द्वार",
+  "svcAudioSub": "प्रसिद्ध क़ारियों की तिलावत",
+  "svcDuasTitle": "चुनिंदा दुआएं",
+  "svcDuasSub": "प्रामाणिक और व्यापक दुआएं",
+  "svcSettingsSub": "ऐप कस्टमाइज़ करें",
+  "svcScreenshotTitle": "कार्ड साझा करें 📸",
+  "svcScreenshotSub": "कार्ड और आयतें साझा करें",
+  "svcAiDocTitle": "सहायक गाइड 📄",
+  "svcAiDocSub": "एआई गाइड और सेवाएं",
+  "settingsThemeLight": "लाइट",
+  "settingsPrayerNotifError": "नमाज़ की सूचनाएं सेट नहीं हो सकीं: {error}",
+  "@settingsPrayerNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsViewSourceGithub": "GitHub पर स्रोत कोड देखें",
+  "drawerDefaultUser": "अब्दुल्लाह",
+  "drawerDefaultSubtitle": "स्तर 7 • साधक • 860 अंक",
+  "drawerMainNav": "मुख्य नेविगेशन",
+  "drawerHomeSub": "दैनिक डैशबोर्ड",
+  "drawerScreenshotTitle": "स्क्रीनशॉट",
+  "drawerScreenshotSub": "पूरे पेज का स्नैपशॉट 📸",
+  "drawerCirclesTitle": "मेरे सर्कल",
+  "drawerCirclesSub": "परिवार और दोस्तों के सर्कल",
+  "drawerTasksTitle": "सर्कल में मेरे कार्य",
+  "drawerTasksSub": "9 में से 4 कार्य पूर्ण",
+  "drawerInvitationsTitle": "मेरे निमंत्रण",
+  "drawerInvitationsSub": "अपनों को आमंत्रित करें",
+  "drawerFazakkirTitle": "फ़ज़क्किर",
+  "drawerFazakkirSub": "स्मार्ट व्यक्तिगत रिमाइंडर",
+  "drawerNearbyMosquesSub": "मस्जिदें और नमाज़ का समय खोजें",
+  "drawerPrayerNotifTitle": "नमाज़ समय सूचनाएं",
+  "drawerPrayerNotifSub": "अज़ान और 5 नमाज़ अलर्ट",
+  "drawerSysNotifTitle": "सिस्टम और संदेश सूचनाएं",
+  "drawerSysNotifSub": "सिस्टम संदेश और सर्कल कार्य",
+  "drawerItqanWorldTitle": "इतक़ान दुनिया",
+  "drawerItqanWorldSub": "20 मिशन • अंक एकत्र करें",
+  "drawerProfileRefTitle": "मेरी प्रोफ़ाइल और रेफ़रल कोड",
+  "drawerProfileRefSub": "ITQ-8X4K2 • कॉपी और शेयर करें",
+  "drawerShareCardsTitle": "शेयर कार्ड",
+  "drawerShareCardsSub": "साझा करने के लिए इस्लामी चित्र",
+  "drawerTopTenTitle": "शीर्ष 10 लीडरबोर्ड",
+  "drawerTopTenSub": "इस सप्ताह का लीडरबोर्ड",
+  "drawerBadgesTitle": "बैज और उपलब्धियां",
+  "drawerBadgesSub": "12 बैज आपकी प्रतीक्षा में",
+  "drawerSettingsSub": "अलर्ट, स्थान और थीम",
+  "drawerLanguageSub": "10 भाषाएं समर्थित",
+  "drawerAiSub": "इबादत और फ़िक़्ह के बारे में पूछें",
+  "drawerHelpDocTitle": "सहायक दस्तावेज़",
+  "drawerHelpDocSub": "गाइड और विवरण 📄",
+  "drawerKidsTitle": "किड्स मोड",
+  "drawerKidsSub": "सरल कहानियाँ और अज़्कार",
+  "drawerWaqfTitle": "सदक़ा-ए-जारिया",
+  "drawerWaqfSub": "जल, संरक्षण और वक़्फ़",
+  "drawerContributorsTitle": "योगदानकर्ताओं का धन्यवाद",
+  "drawerContributorsSub": "हमारे साथ नेकी करने वाले",
+  "drawerAboutSub": "हमारी दृष्टि और संस्करण",
+  "drawerAccountSection": "खाता",
+  "drawerUserLocationSub": "{name} • मक्का",
+  "@drawerUserLocationSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerGuestSub": "इतक़ान अतिथि • साइन इन करने के लिए टैप करें",
+  "drawerLogout": "साइन आउट",
+  "drawerLoginHint": "अपना विर्द सहेजें और कार्य ट्रैक करें",
+  "drawerLogoutHint": "फिर मिलेंगे",
+  "drawerFooterVersion": "इतक़ान • इस्लामी जीवन साथी v2.5 🕌",
+  "svcUmrahTitle": "उमरा",
+  "svcUmrahSub": "मनासिक, काउंटर और दुआएं",
+  "svcInheritanceTitle": "विरासत",
+  "svcInheritanceSub": "संपत्ति और उत्तराधिकारी गणना",
+  "smartAdhkarTraveler": "मुसाफ़िर",
+  "smartAdhkarTravelerDesc": "सफ़र की दुआएं और अज़्कार",
+  "smartAdhkarSick": "बीमार",
+  "smartAdhkarSickDesc": "शिफ़ा और बीमारी की दुआएं",
+  "smartAdhkarRain": "बारिश",
+  "smartAdhkarRainDesc": "बारिश और गरज के अज़्कार",
+  "smartAdhkarMosque": "मस्जिद में",
+  "smartAdhkarMosqueDesc": "मस्जिद में प्रवेश और निकलने की दुआएं",
+  "smartAdhkarHome": "घर पर",
+  "smartAdhkarHomeDesc": "घर में प्रवेश और निकलने के अज़्कार",
+  "smartAdhkarSadness": "उदास या चिंतित",
+  "smartAdhkarSadnessDesc": "चिंता और दुःख निवारण की दुआएं",
+  "smartAdhkarHeaderDesc": "अपनी वर्तमान स्थिति या स्थान चुनें, हम आपके लिए उपयुक्त अज़्कार और दुआएं दिखाएंगे।",
+  "zakatTabMoney": "धन",
+  "zakatTabCrops": "फसलें",
+  "zakatTabMinerals": "खनिज",
+  "zakatTabLivestock": "पशुधन",
+  "zakatSelectCurrency": "मुद्रा चुनें (डिफ़ॉल्ट: यमनी रियाल)",
+  "waqfYouMakeDiff": "आप बदलाव ला रहे हैं",
+  "waqfEveryPage": "आपका पढ़ा हर पन्ना और हर तस्बीह नेकी के रूप में गिना जाता है।",
+  "waqfYourStats": "आपके वास्तविक आंकड़े:",
+  "waqfAyahRead": "पढ़ी गई आयतें",
+  "waqfKhatmahCompleted": "पूर्ण ख़त्म",
+  "waqfTasbihUnit": "तस्बीह",
+  "waqfReadAyahBtn": "+ आयत पढ़ें",
+  "waqfTasbihBtn": "+ तस्बीह",
+  "waqfFetchError": "डेटा लाने में त्रुटि",
+  "waqfConnectionError": "कनेक्शन त्रुटि",
+  "nearbyMosquesDiscovered": "खोजे गए मस्जिदें ({count})",
+  "@nearbyMosquesDiscovered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyMosquesClosestFirst": "निकटतम पहले"
 }

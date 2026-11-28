@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:itqan/core/extensions/context_extensions.dart';
 
 /// شريط الفوتر العائم المخصص لتطبيق إتقان
 /// مطابق للتصميم المرفق بالصورة بدقة:
@@ -23,6 +24,7 @@ class ItqanBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SafeArea(
       top: false,
       child: Padding(
@@ -43,34 +45,33 @@ class ItqanBottomNavBar extends StatelessWidget {
             ],
           ),
           child: Row(
-            textDirection: TextDirection.rtl, // الترتيب من اليمين لليسار حسب الصورة
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // 1. زر "الرئيسية" (كبسولة خضراء بارزة)
+              // 1. Home
               _buildHomeTab(context),
 
-              // 2. زر "الصلاة" (أيقونة الهلال)
+              // 2. Prayer
               _buildNavTab(
-                label: 'الصلاة',
+                label: l10n.navPrayer,
                 icon: Icons.mode_night_outlined,
                 isSelected: selectedIndex == 1,
                 onTap: onOpenPrayer,
               ),
 
-              // 3. زر "المصحف" الأوسط (مربع ذهبي/برتقالي عائم)
+              // 3. Mushaf
               _buildCenterMushafButton(context),
 
-              // 4. زر "التسبيح" (أيقونة البصمة)
+              // 4. Tasbih
               _buildNavTab(
-                label: 'التسبيح',
+                label: l10n.navTasbih,
                 icon: Icons.fingerprint_rounded,
                 isSelected: selectedIndex == 3,
                 onTap: onOpenTasbih,
               ),
 
-              // 5. زر "المزيد" (أيقونة الشبكة، يفتح اللوحة الجانبية)
+              // 5. More
               _buildNavTab(
-                label: 'المزيد',
+                label: l10n.navMore,
                 icon: Icons.grid_view_rounded,
                 isSelected: false,
                 onTap: onOpenDrawer,
@@ -109,7 +110,7 @@ class ItqanBottomNavBar extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                'الرئيسية',
+                context.l10n.navHome,
                 style: TextStyle(
                   fontFamily: 'Tajawal',
                   fontSize: 12,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/extensions/context_extensions.dart';
 import '../../core/localization/app_localizations.dart';
 import '../../core/settings/app_settings_provider.dart';
 import '../home/home_screen.dart';
@@ -43,8 +44,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content:
-              Text('تم حفظ اللغة محليًا، لكن تعذر تحديثها على الخادم: $error'),
+          content: Text('${context.l10n.settingsSaveLanguageError}: $error'),
         ),
       );
     }

@@ -2,20 +2,500 @@
   "@@locale": "bn",
   "appName": "ইতকান",
   "navHome": "হোম",
-  "navQuran": "কোরআন",
-  "navProgress": "প্রগতি",
+  "navQuran": "কুরআন",
+  "navProgress": "অগ্রগতি",
   "navSettings": "সেটিংস",
   "homeGreeting": "আসসালামু আলাইকুম",
   "homeSubtitle": "ইতকানে স্বাগতম",
   "homeContinueReading": "পড়া চালিয়ে যান",
   "homeStartReading": "আল-ফাতিহা দিয়ে শুরু করুন",
   "homeContinueBtn": "চালিয়ে যান →",
-  "homeStartFromBeginning": "শুরু থেকে ১",
-  "homeLastRead": "শেষে পড়া",
+  "homeStartFromBeginning": "শুরু থেকে ١",
+  "homeLastRead": "শেষ পড়া",
   "homePracticeMode": "অনুশীলন",
   "homeReadMode": "পড়া",
-  "homeListenMode": "শুনুন",
-  "homeProgressMode": "প্রগতি",
+  "homeListenMode": "শোনা",
+  "homeProgressMode": "অগ্রগতি",
+  "quranTitle": "পবিত্র কুরআন",
+  "quranSurahsTab": "সূরাসমূহ",
+  "quranJuzTab": "পারাসমূহ",
+  "quranSearchHint": "সূরা খুঁজুন...",
+  "quranAyahCount": "{count} আয়াত",
+  "@quranAyahCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quranMakki": "মক্কী",
+  "quranMadani": "মাদানী",
+  "quranJuzLabel": "পারা {number}",
+  "@quranJuzLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "quranReadBtn": "পড়ুন",
+  "quranPracticeBtn": "অনুশীলন",
+  "mushafPage": "পৃষ্ঠা {page}",
+  "@mushafPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafJuz": "পারা {number}",
+  "@mushafJuz": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafBookmarkSaved": "বুকমার্ক সংরক্ষিত ✓",
+  "mushafBookmarkRemoved": "বুকমার্ক মুছে ফেলা হয়েছে",
+  "mushafJumpToPage": "পৃষ্ঠায় যান",
+  "mushafJumpConfirm": "যান",
+  "mushafJumpCancel": "বাতিল",
+  "mushafTranslationToggle": "অনুবাদ",
+  "mushafTajweedToggle": "তাজবীদ",
+  "recitationTitle": "তিলাওয়াত",
+  "recitationListenFirst": "আগে শুনুন",
+  "recitationRecord": "রেকর্ড",
+  "recitationStop": "থামুন",
+  "recitationRetry": "পুনরায় চেষ্টা",
+  "expected_text_label": "প্রত্যাশিত পাঠ",
+  "retry_button": "পুনরায় চেষ্টা",
+  "save_progress_button": "অগ্রগতি সংরক্ষণ",
+  "progress_saved_message": "অগ্রগতি সংরক্ষিত",
+  "transcript_label": "প্রতিলিপি",
+  "recitationNextAyah": "পরবর্তী আয়াত →",
+  "recitationRecording": "রেকর্ডিং চলছে",
+  "recitationProcessing": "বিশ্লেষণ হচ্ছে...",
+  "recitationNextAyahLabel": "পরবর্তী আয়াত",
+  "recitationLastAyah": "এটি শেষ আয়াত",
+  "resultsTitle": "ফলাফল",
+  "resultsOverallScore": "সামগ্রিক স্কোর",
+  "resultsWordAccuracy": "শব্দের যথার্থতা",
+  "resultsLetterAccuracy": "অক্ষরের যথার্থতা",
+  "resultsTajweed": "তাজবীদ",
+  "resultsFluency": "সাবলীলতা",
+  "resultsExcellent": "চমৎকার! মাশাআল্লাহ",
+  "resultsGood": "ভালো অগ্রগতি! চালিয়ে যান",
+  "resultsNeedsWork": "আসুন একসাথে উন্নতি করি",
+  "resultsMistakeCards": "ভুলসমূহ",
+  "resultsHearCorrect": "সঠিক শুনুন",
+  "resultsMyAudio": "আমার রেকর্ডিং",
+  "progressTitle": "অগ্রগতি",
+  "progressWeeklySummary": "এই সপ্তাহ",
+  "progressSessions": "সেশন",
+  "progressMinutes": "মিনিট",
+  "progressAvgScore": "গড় স্কোর",
+  "progressStreak": "{days} দিনের ধারা",
+  "@progressStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "progressActivity": "কার্যকলাপ",
+  "progressSurahsMastery": "সূরায় দক্ষতা",
+  "progressFocusAreas": "উন্নতির ক্ষেত্র",
+  "progressNoData": "আপনার অগ্রগতি দেখতে তিলাওয়াত শুরু করুন",
+  "progressTajweedMastery": "তাজবীদে দক্ষতা",
+  "teacher_home_title": "স্মার্ট কুরআন শিক্ষক",
+  "settingsTitle": "সেটিংস",
+  "settingsProfile": "প্রোফাইল",
+  "settingsName": "নাম",
+  "settingsLevel": "তিলাওয়াত স্তর",
+  "settingsLevelBeginner": "শিক্ষানবিশ",
+  "settingsLevelIntermediate": "মাঝারি",
+  "settingsLevelAdvanced": "উন্নত",
+  "settingsDailyGoal": "দৈনিক লক্ষ্য",
+  "settingsQuranDisplay": "কুরআন প্রদর্শন",
+  "settingsScript": "লিপি",
+  "settingsFontSize": "ফন্ট আকার",
+  "settingsTajweedColors": "তাজবীদ রং",
+  "settingsTranslationLanguage": "অনুবাদ ভাষা",
+  "settingsAudio": "অডিও",
+  "settingsQari": "ক্বারী",
+  "settingsPlaybackSpeed": "চালানোর গতি",
+  "settingsScoring": "স্কোরিং",
+  "settingsDifficulty": "কঠিনতা",
+  "settingsApp": "অ্যাপ",
+  "settingsTheme": "থিম",
   "settingsLanguage": "ভাষা",
-  "settingsTitle": "সেটিংস"
+  "settingsNotifications": "বিজ্ঞপ্তি",
+  "settingsAbout": "অ্যাপ সম্পর্কে",
+  "settingsVersion": "সংস্করণ",
+  "settingsOpenSource": "ওপেন সোর্স — MIT লাইসেন্স",
+  "settingsCredits": "ডেটা: quran.com • EveryAyah.com",
+  "settingsBookmarks": "বুকমার্ক",
+  "settingsSaveLanguageError": "ভাষা সংরক্ষণ করা যায়নি",
+  "settingsLangArabic": "আরবি",
+  "settingsLangEnglish": "ইংরেজি",
+  "settingsLangFrench": "ফরাসি",
+  "settingsLangTurkish": "তুর্কি",
+  "settingsLangUrdu": "উর্দু",
+  "settingsLangBengali": "বাংলা",
+  "settingsLangHindi": "হিন্দি",
+  "settingsLangSpanish": "স্প্যানিশ",
+  "settingsLangIndonesian": "ইন্দোনেশীয়",
+  "settingsLangUzbek": "উজবেক",
+  "bookmarksTitle": "বুকমার্ক",
+  "bookmarksEmpty": "এখনও কোনো বুকমার্ক নেই",
+  "bookmarksEmptyHint": "পড়ার সময় ⊕ ট্যাপ করে আপনার জায়গা সংরক্ষণ করুন",
+  "bookmarksPageLabel": "পৃষ্ঠা {page}",
+  "@bookmarksPageLabel": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "timeJustNow": "এইমাত্র",
+  "timeMinutesAgo": "{minutes} মিনিট আগে",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "{hours} ঘণ্টা আগে",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "timeYesterday": "গতকাল",
+  "timeDaysAgo": "{days} দিন আগে",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "errorLoadFailed": "লোড করা যায়নি",
+  "errorRetry": "পুনরায় চেষ্টা",
+  "errorNoInternet": "ইন্টারনেট সংযোগ নেই",
+  "onboardingWelcomeTitle": "ইতকানে স্বাগতম",
+  "onboardingWelcomeSubtitle": "আপনার কুরআন তিলাওয়াত নিখুঁত করুন",
+  "onboardingLevelTitle": "আপনার স্তর কী?",
+  "onboardingLevelBeginner": "শিক্ষানবিশ — পড়া শিখছি",
+  "onboardingLevelIntermediate": "মাঝারি — তাজবীদ উন্নত করতে চাই",
+  "onboardingLevelAdvanced": "উন্নত — তিলাওয়াত নিখুঁত করতে চাই",
+  "onboardingGoalTitle": "প্রতিদিন কত মিনিট?",
+  "onboardingStartBtn": "আল-ফাতিহা দিয়ে শুরু করুন",
+  "onboardingContinue": "চালিয়ে যান",
+  "wordDetailClose": "বন্ধ করুন",
+  "wordDetailYouSaid": "আপনি যা বলেছেন",
+  "wordDetailCorrect": "সঠিক",
+  "wordDetailTajweedRule": "তাজবীদ নিয়ম",
+  "wordDetailPracticeAyah": "এই আয়াত অনুশীলন করুন",
+  "aboutTitle": "অ্যাপ সম্পর্কে",
+  "aboutWhoWeAre": "আমাদের সম্পর্কে",
+  "aboutContact": "যোগাযোগ",
+  "aboutWhatsapp": "হোয়াটসঅ্যাপ",
+  "aboutEmail": "ইমেইল",
+  "adhkarMorning": "সকালের আযকার",
+  "adhkarEvening": "সন্ধ্যার আযকার",
+  "adhkarSleep": "ঘুমানোর আযকার",
+  "adhkarRepeatCount": "পুনরাবৃত্তি সংখ্যা",
+  "duasTitle": "দোয়াসমূহ",
+  "duasCopied": "দোয়া কপি হয়েছে",
+  "smartAdhkarTitle": "স্মার্ট আযকার",
+  "aiChatTitle": "AI সহায়ক",
+  "aiChatHint": "আপনার প্রশ্ন লিখুন...",
+  "aiChatSend": "পাঠান",
+  "audioQuranTitle": "অডিও কুরআন",
+  "audioQuranSearchHint": "সূরা খুঁজুন...",
+  "audioQuranSearchTooltip": "খুঁজুন",
+  "loginEmail": "ইমেইল",
+  "loginPassword": "পাসওয়ার্ড",
+  "loginSignIn": "লগ ইন",
+  "loginOr": "অথবা",
+  "registerTitle": "অ্যাকাউন্ট তৈরি করুন",
+  "registerFullName": "পুরো নাম",
+  "registerEmail": "ইমেইল",
+  "registerPhone": "ফোন নম্বর",
+  "registerPassword": "পাসওয়ার্ড",
+  "registerReferralCode": "রেফারেল কোড",
+  "registerValidation": "দয়া করে সব ক্ষেত্র পূরণ করুন",
+  "registerGoogleError": "Google দিয়ে লগ ইন করা যায়নি",
+  "registerError": "অ্যাকাউন্ট তৈরি করা যায়নি",
+  "registerNotifError": "বিজ্ঞপ্তি সক্রিয় করা যায়নি",
+  "prayerTimesTitle": "নামাজের সময়",
+  "prayerFajr": "ফজর",
+  "prayerDhuhr": "যোহর",
+  "prayerAsr": "আসর",
+  "prayerMaghrib": "মাগরিব",
+  "prayerIsha": "ইশা",
+  "prayerSunrise": "সূর্যোদয়",
+  "qiblaTitle": "কিবলা",
+  "qiblaDirection": "কিবলার দিক",
+  "qiblaLoading": "দিক নির্ধারণ হচ্ছে...",
+  "qiblaError": "কিবলার দিক নির্ধারণ করা যায়নি",
+  "nearbyMosquesTitle": "কাছের মসজিদ",
+  "nearbyMosquesLoading": "মসজিদ খোঁজা হচ্ছে...",
+  "nearbyMosquesError": "মসজিদ লোড করা যায়নি",
+  "nearbyMosquesEmpty": "কাছে কোনো মসজিদ পাওয়া যায়নি",
+  "hijriCalendarTitle": "হিজরি ক্যালেন্ডার",
+  "tasbihTitle": "তাসবিহ",
+  "tasbihReset": "রিসেট",
+  "tasbihResetConfirm": "আপনি কি কাউন্টার রিসেট করতে চান?",
+  "tasbihResetYes": "হ্যাঁ",
+  "tasbihResetCancel": "বাতিল",
+  "tafsirTitle": "তাফসীর",
+  "tafsirNoSurahs": "কোনো সূরা পাওয়া যায়নি",
+  "tafsirNoAyahs": "কোনো আয়াত পাওয়া যায়নি",
+  "tafsirRetry": "পুনরায় চেষ্টা",
+  "zakatTitle": "যাকাত ক্যালকুলেটর",
+  "zakatCurrency": "মুদ্রা",
+  "zakatWaterMethod": "সেচ পদ্ধতি",
+  "zakatRain": "বৃষ্টির পানি",
+  "zakatCost": "ব্যয়বহুল",
+  "waqfTitle": "ওয়াকফ",
+  "waqfSubtitle": "ওয়াকফ দান",
+  "waqfStats": "ওয়াকফ পরিসংখ্যান",
+  "sacredPlacesTitle": "পবিত্র স্থান",
+  "sacredPlacesComingSoon": "শীঘ্রই আসছে...",
+  "tajweedLessonsTitle": "তাজবীদ পাঠ",
+  "tajweedMushafTooltip": "মুসহাফ খুলুন",
+  "hadithadTitle": "হাদিস",
+  "loginSessionExpired": "আপনার সেশন শেষ হয়ে গেছে। দয়া করে পুনরায় লগ ইন করুন।",
+  "loginRestoreCredentialsError": "সংরক্ষিত লগ ইন তথ্য পুনরুদ্ধার করা যায়নি।",
+  "loginEnterEmailPassword": "আপনার ইমেইল এবং পাসওয়ার্ড দিন।",
+  "loginGoogleFailed": "Google দিয়ে লগ ইন ব্যর্থ: {message}",
+  "@loginGoogleFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "loginGoogleSuccess": "Google দিয়ে সফলভাবে লগ ইন হয়েছে।",
+  "loginGoogleError": "Google দিয়ে লগ ইনে ত্রুটি: {error}",
+  "@loginGoogleError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loginNotifDisabled": "ডিভাইস বিজ্ঞপ্তি সক্রিয় করা যায়নি।",
+  "loginNotifError": "এই ডিভাইসটি বিজ্ঞপ্তির জন্য নিবন্ধন করা যায়নি: {error}",
+  "@loginNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loginSubtitle": "আপনার কুরআন তিলাওয়াত নিখুঁত করুন",
+  "loginTitle": "লগ ইন",
+  "loginRememberMe": "আমাকে মনে রাখুন",
+  "loginCreateAccount": "অ্যাকাউন্ট তৈরি করুন",
+  "loginContinueAsGuest": "অতিথি হিসেবে চালিয়ে যান",
+  "navPrayer": "নামাজ",
+  "navTasbih": "তাসবিহ",
+  "navMore": "আরও",
+  "prayerBannerLive": "লাইভ",
+  "prayerBannerRemaining": "আজানের বাকি সময় {time}",
+  "@prayerBannerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "unitSecond": "সেকেন্ড",
+  "unitMinute": "মিনিট",
+  "unitHour": "ঘণ্টা",
+  "prayerBannerTimetable": "সময়সূচি",
+  "prayerBannerListenAdhan": "আজান শুনুন",
+  "prayerBannerStopAdhan": "আজান থামান",
+  "prayerBannerAdhanError": "আজান চালানো যায়নি: {error}",
+  "@prayerBannerAdhanError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDailySpace": "আপনার দৈনিক স্থান",
+  "homeViewAll": "সব দেখুন",
+  "homeAllServices": "সকল ইসলামিক সেবা",
+  "homeServicesCount": "{count}টি সেবা",
+  "@homeServicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchServicesHint": "সেবা, সূরা বা জিকির খুঁজুন...",
+  "homeNoMatchingServices": "আপনার অনুসন্ধানের সাথে মিলে এমন কোনো সেবা নেই",
+  "homeFooterMotivation": "প্রতিদিনের ছোট পদক্ষেপ বড় প্রভাব ফেলে",
+  "homeDailyWirdTag": "আজকের ওজিফা",
+  "homeSampleSurah": "সূরা আল-কাহফ",
+  "homeSamplePageProgress": "পৃষ্ঠা ২৯৩ / ৬০৪ • হিজব ৩০",
+  "homeContinueReadingShort": "পড়া চালিয়ে যান",
+  "homeQuranTeacherTitle": "কোরআন শিক্ষক",
+  "homeQuranTeacherSub": "মুখস্থ, তিলাওয়াত ও পুনরাবৃত্তি",
+  "homeTasbihSubSample": "সুবহানাল্লাহ ৩৩/১০০",
+  "homeAdhkarEveningSub": "৫টির মধ্যে ২টি সম্পন্ন",
+  "homeDuaOfDay": "আজকের দোয়া",
+  "homeDuaOfDaySub": "সহজতা ও মুক্তির দোয়া",
+  "homeEveningAdhkarFortress": "আপনার দৈনিক সুরক্ষা ও প্রশান্তি",
+  "svcPrayerSub": "আজান ও নামাজের সময়সূচি",
+  "svcMushafTitle": "পবিত্র মুসহাফ",
+  "svcMushafSub": "আয়াত পাঠ ও চিন্তা",
+  "svcQiblaSub": "সঠিক কিবলা নির্ণয়",
+  "svcTasbihSub": "তাসবিহ ও ইস্তিগফার গণনা",
+  "svcAdhkarTitle": "জিকির ও দোয়া",
+  "svcAdhkarSub": "সকাল, সন্ধ্যা ও দোয়া",
+  "svcHadithTitle": "আজকের হাদিস",
+  "svcHadithSub": "নববী হাদিসসমূহ",
+  "svcZakatSub": "সম্পদের যাকাত হিসাব",
+  "svcCalendarSub": "ইসলামী দিবস ও আইয়ামে বীজ",
+  "svcPrayerScheduleTitle": "নামাজের তালিকা",
+  "svcPrayerScheduleSub": "মাসিক নামাজের সময়সূচি",
+  "svcNearbyMosquesSub": "নিকটস্থ মসজিদ খুঁজুন",
+  "svcFastingTitle": "রোজা",
+  "svcFastingSub": "সেহরি, ইফতার ও রিমাইন্ডার",
+  "svcHajjTitle": "হজ ও উমরাহ",
+  "svcHajjSub": "ধাপ ও নিয়মাবলি",
+  "svcRuqyahTitle": "সুরক্ষা ও রুকইয়াহ",
+  "svcRuqyahSub": "সুরক্ষার জিকির ও দোয়া",
+  "svcAsmaTitle": "আল্লাহর নামসমূহ",
+  "svcAsmaSub": "৯৯টি নাম ও ব্যাখ্যা",
+  "svcSeerahTitle": "সীরাতুন্নবী (সা.)",
+  "svcSeerahSub": "সীরাতের গুরুত্বপূর্ণ অধ্যায়",
+  "svcPrayerGuideTitle": "নামাজ শিক্ষা",
+  "svcPrayerGuideSub": "সবার জন্য ধাপে ধাপে",
+  "svcWaqfTitle": "সদকা ও ওয়াকফ",
+  "svcWaqfSub": "কল্যাণ ও দানের দ্বার",
+  "svcAudioSub": "বিখ্যাত কারীদের তিলাওয়াত",
+  "svcDuasTitle": "নির্বাচিত দোয়া",
+  "svcDuasSub": "সহিহ ও পূর্ণাঙ্গ দোয়া",
+  "svcSettingsSub": "অ্যাপ কাস্টমাইজ করুন",
+  "svcScreenshotTitle": "কার্ড শেয়ার 📸",
+  "svcScreenshotSub": "কার্ড ও আয়াত শেয়ার করুন",
+  "svcAiDocTitle": "সহায়ক গাইড 📄",
+  "svcAiDocSub": "এআই গাইড ও সেবা",
+  "settingsThemeLight": "হালকা",
+  "settingsPrayerNotifError": "নামাজের বিজ্ঞপ্তি সেট করা যায়নি: {error}",
+  "@settingsPrayerNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsViewSourceGithub": "GitHub-এ সোর্স কোড দেখুন",
+  "drawerDefaultUser": "আবদুল্লাহ",
+  "drawerDefaultSubtitle": "লেভেল ৭ • অন্বেষী • ৮৬০ পয়েন্ট",
+  "drawerMainNav": "প্রধান নেভিগেশন",
+  "drawerHomeSub": "দৈনিক ড্যাশবোর্ড",
+  "drawerScreenshotTitle": "স্ক্রিনশট",
+  "drawerScreenshotSub": "পূর্ণ পৃষ্ঠার স্ন্যাপশট 📸",
+  "drawerCirclesTitle": "আমার সার্কেল",
+  "drawerCirclesSub": "পরিবার ও বন্ধুদের সার্কেল",
+  "drawerTasksTitle": "সার্কেলে আমার কাজ",
+  "drawerTasksSub": "৯টির মধ্যে ৪টি কাজ সম্পন্ন",
+  "drawerInvitationsTitle": "আমার আমন্ত্রণসমূহ",
+  "drawerInvitationsSub": "প্রিয়জনদের আমন্ত্রণ জানান",
+  "drawerFazakkirTitle": "ফাজাক্কির",
+  "drawerFazakkirSub": "স্মার্ট ব্যক্তিগত রিমাইন্ডার",
+  "drawerNearbyMosquesSub": "মসজিদ ও নামাজের সময় খুঁজুন",
+  "drawerPrayerNotifTitle": "নামাজের সময় বিজ্ঞপ্তি",
+  "drawerPrayerNotifSub": "আজান ও ৫ ওয়াক্ত নামাজের অ্যালার্ট",
+  "drawerSysNotifTitle": "সিস্টেম ও বার্তা বিজ্ঞপ্তি",
+  "drawerSysNotifSub": "সিস্টেম বার্তা ও সার্কেল কাজ",
+  "drawerItqanWorldTitle": "ইতকান বিশ্ব",
+  "drawerItqanWorldSub": "২০টি মিশন • পয়েন্ট সংগ্রহ করুন",
+  "drawerProfileRefTitle": "আমার প্রোফাইল ও রেফারেল কোড",
+  "drawerProfileRefSub": "ITQ-8X4K2 • কপি ও শেয়ার করুন",
+  "drawerShareCardsTitle": "শেয়ার কার্ড",
+  "drawerShareCardsSub": "শেয়ার করার জন্য দাওয়াহ ছবি",
+  "drawerTopTenTitle": "শীর্ষ ১০ লিডারবোর্ড",
+  "drawerTopTenSub": "এই সপ্তাহের লিডারবোর্ড",
+  "drawerBadgesTitle": "ব্যাজ ও অর্জনসমূহ",
+  "drawerBadgesSub": "১২টি ব্যাজ আপনার অপেক্ষায়",
+  "drawerSettingsSub": "বিজ্ঞপ্তি, অবস্থান ও থিম",
+  "drawerLanguageSub": "১০টি ভাষা সমর্থিত",
+  "drawerAiSub": "ইবাদত ও ফিকহ সম্পর্কে জিজ্ঞাসা করুন",
+  "drawerHelpDocTitle": "সহায়ক নথি",
+  "drawerHelpDocSub": "পরিবর্তন নির্দেশিকা 📄",
+  "drawerKidsTitle": "শিশু মোড",
+  "drawerKidsSub": "সহজ গল্প ও জিকির",
+  "drawerWaqfTitle": "সদকায়ে জারিয়া",
+  "drawerWaqfSub": "পানি, কাফালাহ ও ওয়াকফ",
+  "drawerContributorsTitle": "অবদানকারীদের ধন্যবাদ",
+  "drawerContributorsSub": "আমাদের সাথে কল্যাণের নির্মাতা",
+  "drawerAboutSub": "আমাদের লক্ষ্য ও সংস্করণ",
+  "drawerAccountSection": "অ্যাকাউন্ট",
+  "drawerUserLocationSub": "{name} • মক্কা",
+  "@drawerUserLocationSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerGuestSub": "ইতকান অতিথি • সাইন ইন করতে ট্যাপ করুন",
+  "drawerLogout": "সাইন আউট",
+  "drawerLoginHint": "আপনার ওজিফা সংরক্ষণ করুন",
+  "drawerLogoutHint": "শীঘ্রই দেখা হবে",
+  "drawerFooterVersion": "ইতকান • ইসলামিক জীবনসঙ্গী v2.5 🕌",
+  "svcUmrahTitle": "উমরাহ",
+  "svcUmrahSub": "নিয়ম, কাউন্টার ও দোয়া",
+  "svcInheritanceTitle": "উত্তরাধিকার",
+  "svcInheritanceSub": "সম্পত্তি ও উত্তরাধিকারী গণনা",
+  "smartAdhkarTraveler": "মুসাফির",
+  "smartAdhkarTravelerDesc": "সফরের দোয়া ও জিকির",
+  "smartAdhkarSick": "অসুস্থ",
+  "smartAdhkarSickDesc": "আরোগ্য ও অসুস্থতার দোয়া",
+  "smartAdhkarRain": "বৃষ্টি",
+  "smartAdhkarRainDesc": "বৃষ্টি ও বজ্রপাতের জিকির",
+  "smartAdhkarMosque": "মসজিদে",
+  "smartAdhkarMosqueDesc": "মসজিদে প্রবেশ ও বের হওয়ার দোয়া",
+  "smartAdhkarHome": "বাড়িতে",
+  "smartAdhkarHomeDesc": "ঘরে প্রবেশ ও বের হওয়ার জিকির",
+  "smartAdhkarSadness": "দুঃখিত বা চিন্তিত",
+  "smartAdhkarSadnessDesc": "দুশ্চিন্তা ও দুঃখ দূর করার দোয়া",
+  "smartAdhkarHeaderDesc": "আপনার বর্তমান অবস্থা বা অবস্থান নির্বাচন করুন, আমরা প্রাসঙ্গিক জিকির ও দোয়া প্রদর্শন করব।",
+  "zakatTabMoney": "অর্থসম্পদ",
+  "zakatTabCrops": "শস্য",
+  "zakatTabMinerals": "খনিজ",
+  "zakatTabLivestock": "গবাদি পশু",
+  "zakatSelectCurrency": "মুদ্রা নির্বাচন করুন (ডিফল্ট: ইয়েমেনি রিয়াল)",
+  "waqfYouMakeDiff": "আপনি পার্থক্য তৈরি করছেন",
+  "waqfEveryPage": "আপনার পড়া প্রতিটি পৃষ্ঠা ও তাসবিহ উত্তম প্রতিদান হিসেবে গণ্য।",
+  "waqfYourStats": "আপনার প্রকৃত পরিসংখ্যান:",
+  "waqfAyahRead": "পঠিত আয়াত",
+  "waqfKhatmahCompleted": "সম্পূর্ণ খতম",
+  "waqfTasbihUnit": "তাসবিহ",
+  "waqfReadAyahBtn": "+ আয়াত পড়ুন",
+  "waqfTasbihBtn": "+ তাসবিহ",
+  "waqfFetchError": "তথ্য আনতে ত্রুটি",
+  "waqfConnectionError": "সংযোগ ত্রুটি",
+  "nearbyMosquesDiscovered": "চিহ্নিত মসজিদ ({count})",
+  "@nearbyMosquesDiscovered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyMosquesClosestFirst": "কাছেরটি আগে"
 }

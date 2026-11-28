@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:itqan/l10n/app_localizations.dart';
 
 class ZakatCalculatorScreen extends StatefulWidget {
   const ZakatCalculatorScreen({super.key});
@@ -130,11 +131,12 @@ class _ZakatCalculatorScreenState extends State<ZakatCalculatorScreen> with Sing
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('حاسبة الزكاة الشاملة', style: TextStyle(color: Colors.white, fontSize: 18)),
+        title: Text(l10n.zakatTitle, style: const TextStyle(color: Colors.white, fontSize: 18)),
         centerTitle: true,
         backgroundColor: const Color(0xFF1B5E20),
         iconTheme: const IconThemeData(color: Colors.white),
@@ -144,11 +146,11 @@ class _ZakatCalculatorScreenState extends State<ZakatCalculatorScreen> with Sing
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white70,
           isScrollable: true,
-          tabs: const [
-            Tab(text: 'الأموال'),
-            Tab(text: 'الزروع'),
-            Tab(text: 'المعادن'),
-            Tab(text: 'الأنعام'),
+          tabs: [
+            Tab(text: l10n.zakatTabMoney),
+            Tab(text: l10n.zakatTabCrops),
+            Tab(text: l10n.zakatTabMinerals),
+            Tab(text: l10n.zakatTabLivestock),
           ],
         ),
       ),
@@ -167,7 +169,7 @@ class _ZakatCalculatorScreenState extends State<ZakatCalculatorScreen> with Sing
                     initialValue: _selectedCurrencyName,
                     isExpanded: true, // لمنع خروج النص عن الإطار
                     decoration: InputDecoration(
-                      labelText: 'اختر العملة (الافتراضي: ريال يمني)',
+                      labelText: l10n.zakatSelectCurrency,
                       labelStyle: const TextStyle(color: Color(0xFF1B5E20), fontWeight: FontWeight.bold),
                       filled: true,
                       fillColor: theme.scaffoldBackgroundColor,

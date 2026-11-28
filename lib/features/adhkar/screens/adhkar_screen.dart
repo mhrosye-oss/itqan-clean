@@ -21,82 +21,82 @@ class AdhkarScreen extends StatefulWidget {
 }
 
 class _AdhkarScreenState extends State<AdhkarScreen> {
-  final List<Map<String, dynamic>> _sections = [
-    {
-      'title': 'أذكار الصباح',
-      'items': [
-        DhikrItem(
-          title: 'أذكار الصباح',
-          arabicText: 'اللَّهُ أَكْبَرُ',
-          count: 1,
-        ),
-        DhikrItem(
-          title: 'أذكار الصباح',
-          arabicText: 'سُبْحَانَ اللَّهِ',
-          count: 3,
-        ),
-        DhikrItem(
-          title: 'أذكار الصباح',
-          arabicText: 'أَسْتَغْفِرُ اللَّهَ',
-          count: 3,
-        ),
-      ],
-    },
-    {
-      'title': 'أذكار المساء',
-      'items': [
-        DhikrItem(
-          title: 'أذكار المساء',
-          arabicText: 'اللَّهُ أَكْبَرُ',
-          count: 1,
-        ),
-        DhikrItem(
-          title: 'أذكار المساء',
-          arabicText: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
-          count: 1,
-        ),
-        DhikrItem(
-          title: 'أذكار المساء',
-          arabicText: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',
-          count: 1,
-        ),
-      ],
-    },
-    {
-      'title': 'أذكار النوم',
-      'items': [
-        DhikrItem(
-          title: 'أذكار النوم',
-          arabicText: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ',
-          count: 1,
-        ),
-        DhikrItem(
-          title: 'أذكار النوم',
-          arabicText: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
-          count: 1,
-        ),
-        DhikrItem(
-          title: 'أذكار النوم',
-          arabicText: 'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ',
-          count: 1,
-        ),
-      ],
-    },
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final localizedSections = [
+      {
+        'title': l10n.adhkarMorning,
+        'items': [
+          DhikrItem(
+            title: l10n.adhkarMorning,
+            arabicText: 'اللَّهُ أَكْبَرُ',
+            count: 1,
+          ),
+          DhikrItem(
+            title: l10n.adhkarMorning,
+            arabicText: 'سُبْحَانَ اللَّهِ',
+            count: 3,
+          ),
+          DhikrItem(
+            title: l10n.adhkarMorning,
+            arabicText: 'أَسْتَغْفِرُ اللَّهَ',
+            count: 3,
+          ),
+        ],
+      },
+      {
+        'title': l10n.adhkarEvening,
+        'items': [
+          DhikrItem(
+            title: l10n.adhkarEvening,
+            arabicText: 'اللَّهُ أَكْبَرُ',
+            count: 1,
+          ),
+          DhikrItem(
+            title: l10n.adhkarEvening,
+            arabicText: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
+            count: 1,
+          ),
+          DhikrItem(
+            title: l10n.adhkarEvening,
+            arabicText: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',
+            count: 1,
+          ),
+        ],
+      },
+      {
+        'title': l10n.adhkarSleep,
+        'items': [
+          DhikrItem(
+            title: l10n.adhkarSleep,
+            arabicText: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ',
+            count: 1,
+          ),
+          DhikrItem(
+            title: l10n.adhkarSleep,
+            arabicText: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
+            count: 1,
+          ),
+          DhikrItem(
+            title: l10n.adhkarSleep,
+            arabicText: 'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ',
+            count: 1,
+          ),
+        ],
+      },
+    ];
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
-        title: const Text(
-          'الأذكار',
-          style: TextStyle(
+        title: Text(
+          l10n.smartAdhkarTitle,
+          style: const TextStyle(
             color: Color(0xFF1A1A1A),
             fontWeight: FontWeight.w700,
             fontSize: 22,
           ),
-          textDirection: TextDirection.rtl,
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -104,9 +104,9 @@ class _AdhkarScreenState extends State<AdhkarScreen> {
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(20),
-        itemCount: _sections.length,
+        itemCount: localizedSections.length,
         itemBuilder: (context, index) {
-          final section = _sections[index];
+          final section = localizedSections[index];
           final items = section['items'] as List<DhikrItem>;
 
           return Column(
@@ -120,7 +120,6 @@ class _AdhkarScreenState extends State<AdhkarScreen> {
                   fontWeight: FontWeight.w700,
                   color: Color(0xFF1A1A1A),
                 ),
-                textDirection: TextDirection.rtl,
               ),
               const SizedBox(height: 12),
               ...items.map((item) => _DhikrCard(item: item)),

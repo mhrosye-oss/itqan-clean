@@ -7,7 +7,495 @@
   "navSettings": "Sozlamalar",
   "homeGreeting": "Assalomu alaykum",
   "homeSubtitle": "Itqan ga xush kelibsiz",
+  "homeContinueReading": "O'qishni davom ettirish",
+  "homeStartReading": "Fotiha surasidan boshlang",
+  "homeContinueBtn": "Davom etish →",
+  "homeStartFromBeginning": "1-dan boshlash",
+  "homeLastRead": "Oxirgi o'qilgan",
+  "homePracticeMode": "Mashq rejimi",
+  "homeReadMode": "O'qish rejimi",
+  "homeListenMode": "Tinglash rejimi",
+  "homeProgressMode": "Rivojlanish",
+  "quranTitle": "Qur'oni Karim",
+  "quranSurahsTab": "Suralar",
+  "quranJuzTab": "Juzlar",
+  "quranSearchHint": "Surani qidirish...",
+  "quranAyahCount": "{count} oyat",
+  "@quranAyahCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quranMakki": "Makkiy",
+  "quranMadani": "Madaniy",
+  "quranJuzLabel": "{number}-juz",
+  "@quranJuzLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "quranReadBtn": "O'qish",
+  "quranPracticeBtn": "Mashq qilish",
+  "mushafPage": "{page}-sahifa",
+  "@mushafPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafJuz": "{number}-juz",
+  "@mushafJuz": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafBookmarkSaved": "Xatcho'p saqlandi ✓",
+  "mushafBookmarkRemoved": "Xatcho'p o'chirildi",
+  "mushafJumpToPage": "Sahifaga o'tish",
+  "mushafJumpConfirm": "O'tish",
+  "mushafJumpCancel": "Bekor qilish",
+  "mushafTranslationToggle": "Tarjima",
+  "mushafTajweedToggle": "Tajvid",
+  "recitationTitle": "Tilovat",
+  "recitationListenFirst": "Avval tinglang",
+  "recitationRecord": "Yozib olish",
+  "recitationStop": "To'xtatish",
+  "recitationRetry": "Qayta urinish",
+  "expected_text_label": "Kutilgan matn",
+  "retry_button": "Qayta urinish",
+  "save_progress_button": "Natijani saqlash",
+  "progress_saved_message": "Natija saqlandi",
+  "transcript_label": "Transkripsiya",
+  "recitationNextAyah": "Keyingi oyat →",
+  "recitationRecording": "Yozib olinmoqda",
+  "recitationProcessing": "Tahlil qilinmoqda...",
+  "recitationNextAyahLabel": "Keyingi oyat",
+  "recitationLastAyah": "Bu oxirgi oyat",
+  "resultsTitle": "Natijalar",
+  "resultsOverallScore": "Umumiy ball",
+  "resultsWordAccuracy": "So'z aniqligi",
+  "resultsLetterAccuracy": "Harf aniqligi",
+  "resultsTajweed": "Tajvid",
+  "resultsFluency": "Ravonlik",
+  "resultsExcellent": "A'lo! Mashaalloh",
+  "resultsGood": "Yaxshi natija! Davom eting",
+  "resultsNeedsWork": "Birga yaxshilaymiz",
+  "resultsMistakeCards": "Xatolar",
+  "resultsHearCorrect": "To'g'risini tinglash",
+  "resultsMyAudio": "Mening yozuvim",
+  "progressTitle": "Rivojlanish",
+  "progressWeeklySummary": "Shu hafta",
+  "progressSessions": "mashg'ulot",
+  "progressMinutes": "daqiqa",
+  "progressAvgScore": "O'rtacha ball",
+  "progressStreak": "{days} kunlik seriya",
+  "@progressStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "progressActivity": "Faoliyat",
+  "progressSurahsMastery": "Suralarni o'zlashtirish",
+  "progressFocusAreas": "Yaxshilash sohalari",
+  "progressNoData": "Rivojlanishni ko'rish uchun tilovatni boshlang",
+  "progressTajweedMastery": "Tajvidni o'zlashtirish",
+  "teacher_home_title": "O'qituvchi paneli",
+  "settingsTitle": "Sozlamalar",
+  "settingsProfile": "Profil",
+  "settingsName": "Ism",
+  "settingsLevel": "Tilovat darajasi",
+  "settingsLevelBeginner": "Boshlang'ich",
+  "settingsLevelIntermediate": "O'rta",
+  "settingsLevelAdvanced": "Yuqori",
+  "settingsDailyGoal": "Kunlik maqsad",
+  "settingsQuranDisplay": "Qur'on ko'rinishi",
+  "settingsScript": "Yozuv turi",
+  "settingsFontSize": "Shrift o'lchami",
+  "settingsTajweedColors": "Tajvid ranglari",
+  "settingsTranslationLanguage": "Tarjima tili",
+  "settingsAudio": "Audio",
+  "settingsQari": "Qori",
+  "settingsPlaybackSpeed": "Ijro tezligi",
+  "settingsScoring": "Baholash",
+  "settingsDifficulty": "Qiyinlik darajasi",
+  "settingsApp": "Ilova",
+  "settingsTheme": "Mavzu",
   "settingsLanguage": "Til",
-  "settingsTitle": "Sozlamalar"
+  "settingsNotifications": "Bildirishnomalar",
+  "settingsAbout": "Ilova haqida",
+  "settingsVersion": "Versiya",
+  "settingsOpenSource": "Ochiq kodli — MIT litsenziyasi",
+  "settingsCredits": "Ma'lumotlar: quran.com • EveryAyah.com",
+  "settingsBookmarks": "Xatcho'plar",
+  "settingsSaveLanguageError": "Tilni saqlab bo'lmadi",
+  "settingsLangArabic": "Arabcha",
+  "settingsLangEnglish": "Inglizcha",
+  "settingsLangFrench": "Fransuzcha",
+  "settingsLangTurkish": "Turkcha",
+  "settingsLangUrdu": "Urducha",
+  "settingsLangBengali": "Bengalcha",
+  "settingsLangHindi": "Hindcha",
+  "settingsLangSpanish": "Ispancha",
+  "settingsLangIndonesian": "Indonezcha",
+  "settingsLangUzbek": "O'zbekcha",
+  "bookmarksTitle": "Xatcho'plar",
+  "bookmarksEmpty": "Hozircha xatcho'plar yo'q",
+  "bookmarksEmptyHint": "O'qiyotganda joyingizni saqlash uchun ⊕ tugmasini bosing",
+  "bookmarksPageLabel": "{page}-sahifa",
+  "@bookmarksPageLabel": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "timeJustNow": "hozirgina",
+  "timeMinutesAgo": "{minutes} daqiqa oldin",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "{hours} soat oldin",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "timeYesterday": "kecha",
+  "timeDaysAgo": "{days} kun oldin",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "errorLoadFailed": "Yuklab bo'lmadi",
+  "errorRetry": "Qayta urinish",
+  "errorNoInternet": "Internet aloqasi yo'q",
+  "onboardingWelcomeTitle": "Itqan ga xush kelibsiz",
+  "onboardingWelcomeSubtitle": "Qur'on tilovatingizni mukammallashtiring",
+  "onboardingLevelTitle": "Darajangiz qanday?",
+  "onboardingLevelBeginner": "Boshlang'ich — O'qishni o'rganmoqdaman",
+  "onboardingLevelIntermediate": "O'rta — Tajvidni yaxshilashni xohlayman",
+  "onboardingLevelAdvanced": "Yuqori — Tilovatni mukammallashtirmoqchiman",
+  "onboardingGoalTitle": "Kuniga necha daqiqa?",
+  "onboardingStartBtn": "Fotiha surasidan boshlash",
+  "onboardingContinue": "Davom etish",
+  "wordDetailClose": "Yopish",
+  "wordDetailYouSaid": "Siz aytganingiz",
+  "wordDetailCorrect": "To'g'ri",
+  "wordDetailTajweedRule": "Tajvid qoidasi",
+  "wordDetailPracticeAyah": "Shu oyatni mashq qilish",
+  "aboutTitle": "Ilova haqida",
+  "aboutWhoWeAre": "Biz kimmiz",
+  "aboutContact": "Biz bilan bog'lanish",
+  "aboutWhatsapp": "WhatsApp",
+  "aboutEmail": "Elektron pochta",
+  "adhkarMorning": "Tonggi zikrlar",
+  "adhkarEvening": "Kechki zikrlar",
+  "adhkarSleep": "Uyqudan oldingi zikrlar",
+  "adhkarRepeatCount": "Takrorlash soni",
+  "duasTitle": "Duolar kutubxonasi",
+  "duasCopied": "Duo nusxalandi",
+  "smartAdhkarTitle": "Aqlli zikrlar",
+  "aiChatTitle": "AI Yordamchi",
+  "aiChatHint": "Savolingizni shu yerga yozing...",
+  "aiChatSend": "Yuborish",
+  "audioQuranTitle": "Audio Qur'on",
+  "audioQuranSearchHint": "Surani qidirish...",
+  "audioQuranSearchTooltip": "Qidirish",
+  "loginEmail": "Elektron pochta",
+  "loginPassword": "Parol",
+  "loginSignIn": "Kirish",
+  "loginOr": "yoki",
+  "registerTitle": "Hisob yaratish",
+  "registerFullName": "To'liq ism",
+  "registerEmail": "Elektron pochta",
+  "registerPhone": "Telefon raqami",
+  "registerPassword": "Parol",
+  "registerReferralCode": "Taklif kodi",
+  "registerValidation": "Iltimos, barcha maydonlarni to'ldiring",
+  "registerGoogleError": "Google orqali kirib bo'lmadi",
+  "registerError": "Hisob yaratib bo'lmadi",
+  "registerNotifError": "Bildirishnomalarni yoqib bo'lmadi",
+  "prayerTimesTitle": "Namoz vaqtlari",
+  "prayerFajr": "Bomdod",
+  "prayerDhuhr": "Peshin",
+  "prayerAsr": "Asr",
+  "prayerMaghrib": "Shom",
+  "prayerIsha": "Xufton",
+  "prayerSunrise": "Quyosh chiqishi",
+  "qiblaTitle": "Qibla",
+  "qiblaDirection": "Qibla yo'nalishi",
+  "qiblaLoading": "Yo'nalish aniqlanmoqda...",
+  "qiblaError": "Qibla yo'nalishini aniqlab bo'lmadi",
+  "nearbyMosquesTitle": "Yaqin masjidlar",
+  "nearbyMosquesLoading": "Masjidlar qidirilmoqda...",
+  "nearbyMosquesError": "Masjidlarni yuklab bo'lmadi",
+  "nearbyMosquesEmpty": "Yaqin atrofda masjidlar topilmadi",
+  "hijriCalendarTitle": "Hijriy taqvim",
+  "tasbihTitle": "Tasbeh",
+  "tasbihReset": "Nollash",
+  "tasbihResetConfirm": "Hisoblagichni nollamoqchimisiz?",
+  "tasbihResetYes": "Ha",
+  "tasbihResetCancel": "Bekor qilish",
+  "tafsirTitle": "Tafsir",
+  "tafsirNoSurahs": "Suralar mavjud emas",
+  "tafsirNoAyahs": "Oyatlar mavjud emas",
+  "tafsirRetry": "Qayta urinish",
+  "zakatTitle": "Zakot kalkulyatori",
+  "zakatCurrency": "Valyuta",
+  "zakatWaterMethod": "Sug'orish usuli",
+  "zakatRain": "Yomg'ir suvi bilan",
+  "zakatCost": "Xarajat bilan sug'oriladigan",
+  "waqfTitle": "Vaqf",
+  "waqfSubtitle": "Vaqfga ehson qilish",
+  "waqfStats": "Vaqf statistikasi",
+  "sacredPlacesTitle": "Muqaddas joylar",
+  "sacredPlacesComingSoon": "Tez kunda...",
+  "tajweedLessonsTitle": "Tajvid darslari",
+  "tajweedMushafTooltip": "Mushafni ochish",
+  "hadithadTitle": "Hadisi shariflar",
+  "loginSessionExpired": "Sessiya muddati tugadi. Iltimos, qayta kiring.",
+  "loginRestoreCredentialsError": "Saqlangan kirish ma'lumotlarini tiklab bo'lmadi.",
+  "loginEnterEmailPassword": "Elektron pochta va parolingizni kiriting.",
+  "loginGoogleFailed": "Google orqali kirishda xatolik: {message}",
+  "@loginGoogleFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "loginGoogleSuccess": "Google orqali muvaffaqiyatli kirdingiz.",
+  "loginGoogleError": "Google orqali kirishda xatolik yuz berdi: {error}",
+  "@loginGoogleError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loginNotifDisabled": "Qurilma bildirishnomalarini yoqib bo'lmadi.",
+  "loginNotifError": "Qurilmani bildirishnomalar uchun ro'yxatdan o'tkazib bo'lmadi: {error}",
+  "@loginNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loginSubtitle": "Qur'on tilovatingizni mukammallashtiring",
+  "loginTitle": "Kirish",
+  "loginRememberMe": "Meni eslab qol",
+  "loginCreateAccount": "Hisob yaratish",
+  "loginContinueAsGuest": "Mehmon sifatida davom etish",
+  "navPrayer": "Namoz",
+  "navTasbih": "Tasbeh",
+  "navMore": "Ko'proq",
+  "prayerBannerLive": "Jonli",
+  "prayerBannerRemaining": "Azongacha qolgan vaqt {time}",
+  "@prayerBannerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "unitSecond": "Soniya",
+  "unitMinute": "Daqiqa",
+  "unitHour": "Soat",
+  "prayerBannerTimetable": "Vaqtlar",
+  "prayerBannerListenAdhan": "Azonni tinglash",
+  "prayerBannerStopAdhan": "Azonni to'xtatish",
+  "prayerBannerAdhanError": "Azonni ijro etib bo'lmadi: {error}",
+  "@prayerBannerAdhanError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDailySpace": "Kunlik bo'limingiz",
+  "homeViewAll": "Barchasini ko'rish",
+  "homeAllServices": "Barcha islomiy xizmatlar",
+  "homeServicesCount": "{count} xizmat",
+  "@homeServicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchServicesHint": "Xizmat, sura yoki zikr qidiring...",
+  "homeNoMatchingServices": "Qidiruvingizga mos xizmat topilmadi",
+  "homeFooterMotivation": "Har kunlik kichik qadam katta ta'sir yaratadi",
+  "homeDailyWirdTag": "Kunlik vird",
+  "homeSampleSurah": "Kahf surasi",
+  "homeSamplePageProgress": "293 / 604-sahifa • 30-hizb",
+  "homeContinueReadingShort": "O'qishni davom ettirish",
+  "homeQuranTeacherTitle": "Qur'on o'qituvchisi",
+  "homeQuranTeacherSub": "Yodlang, topshiring va takrorlang",
+  "homeTasbihSubSample": "Subhanalloh 33/100",
+  "homeAdhkarEveningSub": "5 tadan 2 tasi bajarildi",
+  "homeDuaOfDay": "Kun duosi",
+  "homeDuaOfDaySub": "Ishlar osonlashishi duosi",
+  "homeEveningAdhkarFortress": "Kundalik qo'rg'oningiz va xotirjamlik",
+  "svcPrayerSub": "Azon va namoz vaqtlari",
+  "svcMushafTitle": "Mushafi Sharif",
+  "svcMushafSub": "Oyatlarni o'qish va tadabbur",
+  "svcQiblaSub": "Qiblani aniq aniqlash",
+  "svcTasbihSub": "Tasbeh va istig'for hisoblagichi",
+  "svcAdhkarTitle": "Zikr va duolar",
+  "svcAdhkarSub": "Tonggi, kechki va duolar",
+  "svcHadithTitle": "Kun hadisi",
+  "svcHadithSub": "Payg'ambar hadislari",
+  "svcZakatSub": "Mol zakotini hisoblash",
+  "svcCalendarSub": "Muhim kunlar va oydin kunlar",
+  "svcPrayerScheduleTitle": "Namoz jadvali",
+  "svcPrayerScheduleSub": "Oylik namoz vaqtlari",
+  "svcNearbyMosquesSub": "Eng yaqin masjidni topish",
+  "svcFastingTitle": "Ro'za",
+  "svcFastingSub": "Saharlik, iftorlik va eslatma",
+  "svcHajjTitle": "Haj va Umra",
+  "svcHajjSub": "Qadamlar va marosimlar",
+  "svcRuqyahTitle": "Himoya va ruqiya",
+  "svcRuqyahSub": "Himoya zikr va duolari",
+  "svcAsmaTitle": "Allohning ismlari",
+  "svcAsmaSub": "99 ism va sharhi",
+  "svcSeerahTitle": "Siyrat",
+  "svcSeerahSub": "Siyrat sahifalari",
+  "svcPrayerGuideTitle": "Namoz o'rganish",
+  "svcPrayerGuideSub": "Hamma uchun bosqichma-bosqich",
+  "svcWaqfTitle": "Sadaqa va vaqf",
+  "svcWaqfSub": "Xayr va ehson eshiklari",
+  "svcAudioSub": "Qorilar tilovati",
+  "svcDuasTitle": "Tanlangan duolar",
+  "svcDuasSub": "Ma'sur va keng qamrovli duolar",
+  "svcSettingsSub": "Ilovani moslash",
+  "svcScreenshotTitle": "Ulashish kartalari 📸",
+  "svcScreenshotSub": "Karta va oyatlarni ulashish",
+  "svcAiDocTitle": "Yordamchi qo'llanmasi 📄",
+  "svcAiDocSub": "AI qo'llanma va xizmatlar",
+  "settingsThemeLight": "Yorug'",
+  "settingsPrayerNotifError": "Namoz bildirishnomalarini sozlab bo'lmadi: {error}",
+  "@settingsPrayerNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsViewSourceGithub": "GitHub'da manba kodini ko'rish",
+  "drawerDefaultUser": "Abdulloh",
+  "drawerDefaultSubtitle": "7-daraja • Izlanuvchi • 860 ball",
+  "drawerMainNav": "Asosiy menyu",
+  "drawerHomeSub": "Kunlik kuzatuv paneli",
+  "drawerScreenshotTitle": "Skrinshot",
+  "drawerScreenshotSub": "To'liq sahifa tasviri 📸",
+  "drawerCirclesTitle": "Mening halqalarim",
+  "drawerCirclesSub": "Oila va do'stlar halqalari",
+  "drawerTasksTitle": "Halqadagi vazifalarim",
+  "drawerTasksSub": "9 ta vazifadan 4 tasi bajarildi",
+  "drawerInvitationsTitle": "Mening takliflarim",
+  "drawerInvitationsSub": "Yaqinlaringizni taklif qiling",
+  "drawerFazakkirTitle": "Fazakkir",
+  "drawerFazakkirSub": "Aqlli shaxsiy eslatma",
+  "drawerNearbyMosquesSub": "Masjidlar va namoz vaqtlarini topish",
+  "drawerPrayerNotifTitle": "Namoz vaqti bildirishnomalari",
+  "drawerPrayerNotifSub": "Azon va 5 vaqt namoz eslatmasi",
+  "drawerSysNotifTitle": "Tizim va xabar bildirishnomalari",
+  "drawerSysNotifSub": "Tizim xabarlari va halqa vazifalari",
+  "drawerItqanWorldTitle": "Itqan dunyosi",
+  "drawerItqanWorldSub": "20 ta vazifa • Ball to'plang",
+  "drawerProfileRefTitle": "Profilim va taklif kodi",
+  "drawerProfileRefSub": "ITQ-8X4K2 • Nusxalash va ulashish",
+  "drawerShareCardsTitle": "Ulashish kartalari",
+  "drawerShareCardsSub": "Ulashish uchun da'vat rasmlari",
+  "drawerTopTenTitle": "Eng yaxshi 10 talik",
+  "drawerTopTenSub": "Shu haftalik peshqadamlar",
+  "drawerBadgesTitle": "Nishonlar va yutuqlar",
+  "drawerBadgesSub": "12 ta nishon sizni kutmoqda",
+  "drawerSettingsSub": "Bildirishnoma, joylashuv va mavzu",
+  "drawerLanguageSub": "10 ta til mavjud",
+  "drawerAiSub": "Ibodat va fiqh haqida so'rang",
+  "drawerHelpDocTitle": "Yordamchi hujjati",
+  "drawerHelpDocSub": "O'zgarishlar qo'llanmasi 📄",
+  "drawerKidsTitle": "Bolalar rejimi",
+  "drawerKidsSub": "Oddiy hikoyalar va zikrlar",
+  "drawerWaqfTitle": "Sadaqai joriya",
+  "drawerWaqfSub": "Suv, homiylik va vaqf",
+  "drawerContributorsTitle": "Hissa qo'shuvchilarga rahmat",
+  "drawerContributorsSub": "Biz bilan yaxshilik qiluvchilar",
+  "drawerAboutSub": "Maqsadimiz va ilova versiyasi",
+  "drawerAccountSection": "Hisob",
+  "drawerUserLocationSub": "{name} • Makka",
+  "@drawerUserLocationSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerGuestSub": "Itqan mehmoni • Kirish uchun bosing",
+  "drawerLogout": "Chiqish",
+  "drawerLoginHint": "Virdingizni saqlang va kuzating",
+  "drawerLogoutHint": "Ko'rishguncha",
+  "drawerFooterVersion": "Itqan • Islomiy hayot hamrohi v2.5 🕌",
+  "svcUmrahTitle": "Umra",
+  "svcUmrahSub": "Marosimlar, hisoblagich va duolar",
+  "svcInheritanceTitle": "Meros",
+  "svcInheritanceSub": "Meros va vorislarni hisoblash",
+  "smartAdhkarTraveler": "Musofir",
+  "smartAdhkarTravelerDesc": "Safar duolari va zikrlari",
+  "smartAdhkarSick": "Bemor",
+  "smartAdhkarSickDesc": "Shifo va kasallik duolari",
+  "smartAdhkarRain": "Yomg'ir",
+  "smartAdhkarRainDesc": "Yomg'ir va chaqmoq zikrlari",
+  "smartAdhkarMosque": "Masjidda",
+  "smartAdhkarMosqueDesc": "Masjidga kirish va chiqish duolari",
+  "smartAdhkarHome": "Uyda",
+  "smartAdhkarHomeDesc": "Uyga kirish va chiqish zikrlari",
+  "smartAdhkarSadness": "G'amgin yoki xavotirli",
+  "smartAdhkarSadnessDesc": "G'am va tashvishni ketkazish duolari",
+  "smartAdhkarHeaderDesc": "Hozirgi holatingiz yoki joyingizni tanlang, mos zikr va duolarni ko'rsatamiz.",
+  "zakatTabMoney": "Mablag'",
+  "zakatTabCrops": "Ekinlar",
+  "zakatTabMinerals": "Foydali qazilmalar",
+  "zakatTabLivestock": "Chorva",
+  "zakatSelectCurrency": "Valyutani tanlang (Standart: Yaman riali)",
+  "waqfYouMakeDiff": "Siz o'zgarish yaratmoqdasiz",
+  "waqfEveryPage": "Har bir o'qilgan sahifa va tasbeh xayrli iz bo'lib qoladi.",
+  "waqfYourStats": "Haqiqiy statistikangiz:",
+  "waqfAyahRead": "O'qilgan oyatlar",
+  "waqfKhatmahCompleted": "Tugallangan xatm",
+  "waqfTasbihUnit": "Tasbeh",
+  "waqfReadAyahBtn": "+ Oyat o'qish",
+  "waqfTasbihBtn": "+ Tasbeh",
+  "waqfFetchError": "Ma'lumotlarni yuklashda xatolik",
+  "waqfConnectionError": "Aloqa xatosi",
+  "nearbyMosquesDiscovered": "Topilgan masjidlar ({count})",
+  "@nearbyMosquesDiscovered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyMosquesClosestFirst": "Avval yaqinrog'i"
 }
-

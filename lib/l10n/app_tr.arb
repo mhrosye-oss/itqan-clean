@@ -7,6 +7,495 @@
   "navSettings": "Ayarlar",
   "homeGreeting": "Esselamu Aleykum",
   "homeSubtitle": "Itqan'a hoş geldiniz",
+  "homeContinueReading": "Okumaya Devam Et",
+  "homeStartReading": "Fatiha ile Başla",
+  "homeContinueBtn": "Devam →",
+  "homeStartFromBeginning": "Baştan ١",
+  "homeLastRead": "Son Okunan",
+  "homePracticeMode": "Alıştırma",
+  "homeReadMode": "Okuma",
+  "homeListenMode": "Dinleme",
+  "homeProgressMode": "İlerleme",
+  "quranTitle": "Kur'an-ı Kerim",
+  "quranSurahsTab": "Sureler",
+  "quranJuzTab": "Cüzler",
+  "quranSearchHint": "Sure ara...",
+  "quranAyahCount": "{count} ayet",
+  "@quranAyahCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quranMakki": "Mekki",
+  "quranMadani": "Medeni",
+  "quranJuzLabel": "Cüz {number}",
+  "@quranJuzLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "quranReadBtn": "Oku",
+  "quranPracticeBtn": "Alıştırma",
+  "mushafPage": "Sayfa {page}",
+  "@mushafPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafJuz": "Cüz {number}",
+  "@mushafJuz": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafBookmarkSaved": "Yer imi kaydedildi ✓",
+  "mushafBookmarkRemoved": "Yer imi kaldırıldı",
+  "mushafJumpToPage": "Sayfaya git",
+  "mushafJumpConfirm": "Git",
+  "mushafJumpCancel": "İptal",
+  "mushafTranslationToggle": "Tercüme",
+  "mushafTajweedToggle": "Tecvid",
+  "recitationTitle": "Tilavet",
+  "recitationListenFirst": "Önce Dinle",
+  "recitationRecord": "Kaydet",
+  "recitationStop": "Durdur",
+  "recitationRetry": "Tekrar Dene",
+  "expected_text_label": "Beklenen Metin",
+  "retry_button": "Tekrar Dene",
+  "save_progress_button": "İlerlemeyi Kaydet",
+  "progress_saved_message": "İlerleme kaydedildi",
+  "transcript_label": "Transkript",
+  "recitationNextAyah": "Sonraki Ayet →",
+  "recitationRecording": "Kaydediliyor",
+  "recitationProcessing": "Analiz ediliyor...",
+  "recitationNextAyahLabel": "Sonraki Ayet",
+  "recitationLastAyah": "Bu son ayettir",
+  "resultsTitle": "Sonuçlar",
+  "resultsOverallScore": "Genel Puan",
+  "resultsWordAccuracy": "Kelime Doğruluğu",
+  "resultsLetterAccuracy": "Harf Doğruluğu",
+  "resultsTajweed": "Tecvid",
+  "resultsFluency": "Akıcılık",
+  "resultsExcellent": "Mükemmel! Maşallah",
+  "resultsGood": "İyi ilerleme! Devam et",
+  "resultsNeedsWork": "Birlikte çalışalım",
+  "resultsMistakeCards": "Hatalar",
+  "resultsHearCorrect": "Doğrusunu dinle",
+  "resultsMyAudio": "Kaydım",
+  "progressTitle": "İlerleme",
+  "progressWeeklySummary": "Bu Hafta",
+  "progressSessions": "oturum",
+  "progressMinutes": "dakika",
+  "progressAvgScore": "Ort. Puan",
+  "progressStreak": "{days} günlük seri",
+  "@progressStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "progressActivity": "Etkinlik",
+  "progressSurahsMastery": "Sure Ustalığı",
+  "progressFocusAreas": "Gelişim Alanları",
+  "progressNoData": "İlerlemenizi görmek için tilavet yapın",
+  "progressTajweedMastery": "Tecvid Ustalığı",
+  "teacher_home_title": "Akıllı Kur'an Öğretmeni",
+  "settingsTitle": "Ayarlar",
+  "settingsProfile": "Profil",
+  "settingsName": "Ad",
+  "settingsLevel": "Tilavet Seviyesi",
+  "settingsLevelBeginner": "Başlangıç",
+  "settingsLevelIntermediate": "Orta",
+  "settingsLevelAdvanced": "İleri",
+  "settingsDailyGoal": "Günlük Hedef",
+  "settingsQuranDisplay": "Kur'an Görünümü",
+  "settingsScript": "Yazı Stili",
+  "settingsFontSize": "Yazı Boyutu",
+  "settingsTajweedColors": "Tecvid Renkleri",
+  "settingsTranslationLanguage": "Tercüme Dili",
+  "settingsAudio": "Ses",
+  "settingsQari": "Kari",
+  "settingsPlaybackSpeed": "Oynatma Hızı",
+  "settingsScoring": "Puanlama",
+  "settingsDifficulty": "Zorluk",
+  "settingsApp": "Uygulama",
+  "settingsTheme": "Tema",
   "settingsLanguage": "Dil",
-  "settingsTitle": "Ayarlar"
+  "settingsNotifications": "Bildirimler",
+  "settingsAbout": "Hakkında",
+  "settingsVersion": "Sürüm",
+  "settingsOpenSource": "Açık Kaynak — MIT Lisansı",
+  "settingsCredits": "Veri: quran.com • EveryAyah.com",
+  "settingsBookmarks": "Yer İmleri",
+  "settingsSaveLanguageError": "Dil kaydedilemedi",
+  "settingsLangArabic": "Arapça",
+  "settingsLangEnglish": "İngilizce",
+  "settingsLangFrench": "Fransızca",
+  "settingsLangTurkish": "Türkçe",
+  "settingsLangUrdu": "Urduca",
+  "settingsLangBengali": "Bengalce",
+  "settingsLangHindi": "Hintçe",
+  "settingsLangSpanish": "İspanyolca",
+  "settingsLangIndonesian": "Endonezce",
+  "settingsLangUzbek": "Özbekçe",
+  "bookmarksTitle": "Yer İmleri",
+  "bookmarksEmpty": "Henüz yer imi yok",
+  "bookmarksEmptyHint": "Okurken ⊕ simgesine dokunarak yerinizi kaydedin",
+  "bookmarksPageLabel": "Sayfa {page}",
+  "@bookmarksPageLabel": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "timeJustNow": "az önce",
+  "timeMinutesAgo": "{minutes} dakika önce",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "{hours} saat önce",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "timeYesterday": "dün",
+  "timeDaysAgo": "{days} gün önce",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "errorLoadFailed": "Yüklenemedi",
+  "errorRetry": "Tekrar Dene",
+  "errorNoInternet": "İnternet bağlantısı yok",
+  "onboardingWelcomeTitle": "Itqan'a Hoş Geldiniz",
+  "onboardingWelcomeSubtitle": "Kur'an tilavetinizi mükemmelleştirin",
+  "onboardingLevelTitle": "Seviyeniz nedir?",
+  "onboardingLevelBeginner": "Başlangıç — Okumayı öğreniyorum",
+  "onboardingLevelIntermediate": "Orta — Tecvidimi geliştirmek istiyorum",
+  "onboardingLevelAdvanced": "İleri — Tilavetimi mükemmelleştirmek istiyorum",
+  "onboardingGoalTitle": "Günde kaç dakika?",
+  "onboardingStartBtn": "Fatiha ile Başla",
+  "onboardingContinue": "Devam",
+  "wordDetailClose": "Kapat",
+  "wordDetailYouSaid": "Söylediğiniz",
+  "wordDetailCorrect": "Doğrusu",
+  "wordDetailTajweedRule": "Tecvid Kuralı",
+  "wordDetailPracticeAyah": "Bu ayeti çalış",
+  "aboutTitle": "Hakkında",
+  "aboutWhoWeAre": "Hakkımızda",
+  "aboutContact": "İletişim",
+  "aboutWhatsapp": "WhatsApp",
+  "aboutEmail": "E-posta",
+  "adhkarMorning": "Sabah Zikirleri",
+  "adhkarEvening": "Akşam Zikirleri",
+  "adhkarSleep": "Uyku Zikirleri",
+  "adhkarRepeatCount": "Tekrar sayısı",
+  "duasTitle": "Dualar",
+  "duasCopied": "Dua kopyalandı",
+  "smartAdhkarTitle": "Akıllı Zikirler",
+  "aiChatTitle": "Yapay Zeka Asistanı",
+  "aiChatHint": "Sorunuzu yazın...",
+  "aiChatSend": "Gönder",
+  "audioQuranTitle": "Sesli Kur'an",
+  "audioQuranSearchHint": "Sure ara...",
+  "audioQuranSearchTooltip": "Ara",
+  "loginEmail": "E-posta",
+  "loginPassword": "Şifre",
+  "loginSignIn": "Giriş Yap",
+  "loginOr": "veya",
+  "registerTitle": "Hesap Oluştur",
+  "registerFullName": "Ad Soyad",
+  "registerEmail": "E-posta",
+  "registerPhone": "Telefon Numarası",
+  "registerPassword": "Şifre",
+  "registerReferralCode": "Davet Kodu",
+  "registerValidation": "Lütfen tüm alanları doldurun",
+  "registerGoogleError": "Google ile giriş yapılamadı",
+  "registerError": "Hesap oluşturulamadı",
+  "registerNotifError": "Bildirimler etkinleştirilemedi",
+  "prayerTimesTitle": "Namaz Vakitleri",
+  "prayerFajr": "İmsak",
+  "prayerDhuhr": "Öğle",
+  "prayerAsr": "İkindi",
+  "prayerMaghrib": "Akşam",
+  "prayerIsha": "Yatsı",
+  "prayerSunrise": "Güneş",
+  "qiblaTitle": "Kıble",
+  "qiblaDirection": "Kıble Yönü",
+  "qiblaLoading": "Yön belirleniyor...",
+  "qiblaError": "Kıble yönü belirlenemedi",
+  "nearbyMosquesTitle": "Yakındaki Camiler",
+  "nearbyMosquesLoading": "Camiler aranıyor...",
+  "nearbyMosquesError": "Camiler yüklenemedi",
+  "nearbyMosquesEmpty": "Yakında cami bulunamadı",
+  "hijriCalendarTitle": "Hicri Takvim",
+  "tasbihTitle": "Tesbih",
+  "tasbihReset": "Sıfırla",
+  "tasbihResetConfirm": "Sayacı sıfırlamak istiyor musunuz?",
+  "tasbihResetYes": "Evet",
+  "tasbihResetCancel": "İptal",
+  "tafsirTitle": "Tefsir",
+  "tafsirNoSurahs": "Sure bulunamadı",
+  "tafsirNoAyahs": "Ayet bulunamadı",
+  "tafsirRetry": "Tekrar Dene",
+  "zakatTitle": "Zekât Hesaplayıcı",
+  "zakatCurrency": "Para Birimi",
+  "zakatWaterMethod": "Sulama Yöntemi",
+  "zakatRain": "Yağmur suyu",
+  "zakatCost": "Masraflı",
+  "waqfTitle": "Vakıf",
+  "waqfSubtitle": "Vakıf Bağışı",
+  "waqfStats": "Vakıf İstatistikleri",
+  "sacredPlacesTitle": "Kutsal Yerler",
+  "sacredPlacesComingSoon": "Yakında...",
+  "tajweedLessonsTitle": "Tecvid Dersleri",
+  "tajweedMushafTooltip": "Mushaf'ı Aç",
+  "hadithadTitle": "Hadis-i Şerifler",
+  "loginSessionExpired": "Oturumunuz sona erdi. Lütfen tekrar giriş yapın.",
+  "loginRestoreCredentialsError": "Kayıtlı giriş bilgileri geri yüklenemedi.",
+  "loginEnterEmailPassword": "E-posta ve şifrenizi girin.",
+  "loginGoogleFailed": "Google ile giriş başarısız: {message}",
+  "@loginGoogleFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "loginGoogleSuccess": "Google ile giriş başarılı.",
+  "loginGoogleError": "Google ile giriş sırasında hata oluştu: {error}",
+  "@loginGoogleError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loginNotifDisabled": "Cihaz bildirimleri etkinleştirilemedi.",
+  "loginNotifError": "Bu cihaz bildirimler için kaydedilemedi: {error}",
+  "@loginNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loginSubtitle": "Kur'an tilavetinizi mükemmelleştirin",
+  "loginTitle": "Giriş Yap",
+  "loginRememberMe": "Beni hatırla",
+  "loginCreateAccount": "Hesap oluştur",
+  "loginContinueAsGuest": "Misafir olarak devam et",
+  "navPrayer": "Namaz",
+  "navTasbih": "Tesbih",
+  "navMore": "Daha fazla",
+  "prayerBannerLive": "Canlı",
+  "prayerBannerRemaining": "Ezana kalan süre {time}",
+  "@prayerBannerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "unitSecond": "Sn",
+  "unitMinute": "Dk",
+  "unitHour": "Sa",
+  "prayerBannerTimetable": "Vakitler",
+  "prayerBannerListenAdhan": "Ezanı Dinle",
+  "prayerBannerStopAdhan": "Ezanı Durdur",
+  "prayerBannerAdhanError": "Ezan çalınamadı: {error}",
+  "@prayerBannerAdhanError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDailySpace": "Günlük Alanınız",
+  "homeViewAll": "Tümünü gör",
+  "homeAllServices": "Tüm İslami Hizmetler",
+  "homeServicesCount": "{count} hizmet",
+  "@homeServicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchServicesHint": "Hizmet, sure veya zikir ara...",
+  "homeNoMatchingServices": "Aramanızla eşleşen hizmet yok",
+  "homeFooterMotivation": "Her gün atılan küçük bir adım büyük bir etki yaratır",
+  "homeDailyWirdTag": "Günlük Vird",
+  "homeSampleSurah": "Kehf Suresi",
+  "homeSamplePageProgress": "Sayfa 293 / 604 • Hizb 30",
+  "homeContinueReadingShort": "Okumaya devam et",
+  "homeQuranTeacherTitle": "Kur'an Öğretmeni",
+  "homeQuranTeacherSub": "Ezberle, dinlet ve tekrar et",
+  "homeTasbihSubSample": "Sübhanallah 33/100",
+  "homeAdhkarEveningSub": "5'ten 2'si tamamlandı",
+  "homeDuaOfDay": "Günün Duası",
+  "homeDuaOfDaySub": "Kolaylık ve ferahlık duası",
+  "homeEveningAdhkarFortress": "Günlük sığınağınız ve huzur",
+  "svcPrayerSub": "Ezan ve namaz vakitleri",
+  "svcMushafTitle": "Mushaf-ı Şerif",
+  "svcMushafSub": "Ayetleri oku ve tefekkür et",
+  "svcQiblaSub": "Hassas kıble yönü",
+  "svcTasbihSub": "Zikir ve istiğfar sayacı",
+  "svcAdhkarTitle": "Zikirler ve Dualar",
+  "svcAdhkarSub": "Sabah, akşam ve dualar",
+  "svcHadithTitle": "Günün Hadisi",
+  "svcHadithSub": "Hadis-i şerifler",
+  "svcZakatSub": "Mal zekatını hesapla",
+  "svcCalendarSub": "Önemli günler ve eyyam-ı biyd",
+  "svcPrayerScheduleTitle": "Namaz Takvimi",
+  "svcPrayerScheduleSub": "Aylık namaz vakitleri",
+  "svcNearbyMosquesSub": "En yakın camiyi bul",
+  "svcFastingTitle": "Oruç",
+  "svcFastingSub": "İmsak, iftar ve hatırlatma",
+  "svcHajjTitle": "Hac ve Umre",
+  "svcHajjSub": "Adımlar ve menasik",
+  "svcRuqyahTitle": "Korunma ve Rukye",
+  "svcRuqyahSub": "Korunma zikir ve duaları",
+  "svcAsmaTitle": "Esmaül Hüsna",
+  "svcAsmaSub": "99 isim ve açıklamaları",
+  "svcSeerahTitle": "Siyer-i Nebi",
+  "svcSeerahSub": "Nurlu siyer durakları",
+  "svcPrayerGuideTitle": "Namaz Öğrenimi",
+  "svcPrayerGuideSub": "Herkes için adım adım",
+  "svcWaqfTitle": "Sadaka ve Vakıf",
+  "svcWaqfSub": "İyilik ve infak kapıları",
+  "svcAudioSub": "Kârilerden tilavetler",
+  "svcDuasTitle": "Seçkin Dualar",
+  "svcDuasSub": "Sahih ve kapsamlı dualar",
+  "svcSettingsSub": "Uygulamayı özelleştir",
+  "svcScreenshotTitle": "Kart Paylaşımı 📸",
+  "svcScreenshotSub": "Kart ve ayet paylaş",
+  "svcAiDocTitle": "Asistan Rehberi 📄",
+  "svcAiDocSub": "Yapay zeka rehberi",
+  "settingsThemeLight": "Açık",
+  "settingsPrayerNotifError": "Namaz bildirimleri ayarlanamadı: {error}",
+  "@settingsPrayerNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsViewSourceGithub": "Kaynak kodunu GitHub'da görüntüle",
+  "drawerDefaultUser": "Abdullah",
+  "drawerDefaultSubtitle": "Seviye 7 • Arayıcı • 860 puan",
+  "drawerMainNav": "Ana Menü",
+  "drawerHomeSub": "Günlük takip paneli",
+  "drawerScreenshotTitle": "Ekran Görüntüsü",
+  "drawerScreenshotSub": "Tam sayfa görüntüsü 📸",
+  "drawerCirclesTitle": "Halkalarım",
+  "drawerCirclesSub": "Aile ve arkadaş halkaları",
+  "drawerTasksTitle": "Halka Görevlerim",
+  "drawerTasksSub": "9 görevden 4'ü tamamlandı",
+  "drawerInvitationsTitle": "Davetiyelerim",
+  "drawerInvitationsSub": "Sevdiklerinizi davet edin",
+  "drawerFazakkirTitle": "Fezekkir",
+  "drawerFazakkirSub": "Akıllı kişisel hatırlatıcı",
+  "drawerNearbyMosquesSub": "Camileri ve namaz vakitlerini bul",
+  "drawerPrayerNotifTitle": "Namaz Vakti Bildirimleri",
+  "drawerPrayerNotifSub": "Ezan ve 5 vakit namaz uyarısı",
+  "drawerSysNotifTitle": "Sistem ve Mesaj Bildirimleri",
+  "drawerSysNotifSub": "Sistem mesajları ve halka görevleri",
+  "drawerItqanWorldTitle": "Itqan Dünyası",
+  "drawerItqanWorldSub": "20 Görev • Puan topla",
+  "drawerProfileRefTitle": "Profilim ve Davet Kodu",
+  "drawerProfileRefSub": "ITQ-8X4K2 • Kopyala ve paylaş",
+  "drawerShareCardsTitle": "Paylaşım Kartları",
+  "drawerShareCardsSub": "Paylaşılacak davet görselleri",
+  "drawerTopTenTitle": "İlk 10 Sıralama",
+  "drawerTopTenSub": "Bu haftanın lider tablosu",
+  "drawerBadgesTitle": "Rozetler ve Başarılar",
+  "drawerBadgesSub": "12 rozet sizi bekliyor",
+  "drawerSettingsSub": "Bildirimler, konum ve tema",
+  "drawerLanguageSub": "10 dil destekleniyor",
+  "drawerAiSub": "İbadet ve fıkıh hakkında sor",
+  "drawerHelpDocTitle": "Asistan Rehberi",
+  "drawerHelpDocSub": "Değişiklik rehberi 📄",
+  "drawerKidsTitle": "Çocuk Modu",
+  "drawerKidsSub": "Basit hikayeler ve zikirler",
+  "drawerWaqfTitle": "Sadaka-i Cariye",
+  "drawerWaqfSub": "Su, kefalet ve vakıf",
+  "drawerContributorsTitle": "Katkıda Bulunanlara Teşekkürler",
+  "drawerContributorsSub": "Bizimle iyilik yapanlar",
+  "drawerAboutSub": "Vizyonumuz ve sürüm",
+  "drawerAccountSection": "Hesap",
+  "drawerUserLocationSub": "{name} • Mekke",
+  "@drawerUserLocationSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerGuestSub": "Itqan Misafiri • Giriş için dokunun",
+  "drawerLogout": "Çıkış yap",
+  "drawerLoginHint": "Virdini kaydet ve görevleri takip et",
+  "drawerLogoutHint": "Görüşmek üzere",
+  "drawerFooterVersion": "Itqan • İslami Yaşam Rehberi v2.5 🕌",
+  "svcUmrahTitle": "Umre",
+  "svcUmrahSub": "Menasik, sayaçlar ve dualar",
+  "svcInheritanceTitle": "Miras Hesaplama",
+  "svcInheritanceSub": "Tereke ve mirasçı hesabı",
+  "smartAdhkarTraveler": "Yolcu",
+  "smartAdhkarTravelerDesc": "Yolculuk duaları ve zikirleri",
+  "smartAdhkarSick": "Hasta",
+  "smartAdhkarSickDesc": "Şifa ve hastalık duaları",
+  "smartAdhkarRain": "Yağmur",
+  "smartAdhkarRainDesc": "Yağmur ve gök gürültüsü duaları",
+  "smartAdhkarMosque": "Camide",
+  "smartAdhkarMosqueDesc": "Camiye giriş ve çıkış duaları",
+  "smartAdhkarHome": "Evde",
+  "smartAdhkarHomeDesc": "Eve giriş ve çıkış duaları",
+  "smartAdhkarSadness": "Hüzünlü veya Kederli",
+  "smartAdhkarSadnessDesc": "Keder ve hüznü giderme duaları",
+  "smartAdhkarHeaderDesc": "Mevcut durumunuzu veya konumunuzu seçin, uygun zikir ve duaları gösterelim.",
+  "zakatTabMoney": "Para",
+  "zakatTabCrops": "Ziraat",
+  "zakatTabMinerals": "Madenler",
+  "zakatTabLivestock": "Hayvancılık",
+  "zakatSelectCurrency": "Para birimi seçin (Varsayılan: YER)",
+  "waqfYouMakeDiff": "Bir fark yaratıyorsunuz",
+  "waqfEveryPage": "Okuduğunuz her sayfa ve her tesbih hayırlı bir iz olarak yazılır.",
+  "waqfYourStats": "Gerçek İstatistikleriniz:",
+  "waqfAyahRead": "Okunan Ayet",
+  "waqfKhatmahCompleted": "Tamamlanan Hatim",
+  "waqfTasbihUnit": "Tesbih",
+  "waqfReadAyahBtn": "+ Ayet Oku",
+  "waqfTasbihBtn": "+ Tesbih",
+  "waqfFetchError": "Veri çekme hatası",
+  "waqfConnectionError": "Bağlantı hatası",
+  "nearbyMosquesDiscovered": "Bulunan Camiler ({count})",
+  "@nearbyMosquesDiscovered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyMosquesClosestFirst": "Önce en yakın"
 }

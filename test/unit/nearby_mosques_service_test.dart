@@ -69,6 +69,28 @@ void main() {
       expect(mosques.first.distanceMeters, lessThan(mosques.last.distanceMeters));
     });
 
+    test('uses the regional hosted Overpass server first and falls back after 503', () async {
+      var calls = 0;
+      final client = MockClient((request) async {
+        calls++;
+        if (calls == 1) {
+          expect(request.url.host, 'ovp.dresel.systems');
+          expect(request.url.path, '/api-as/interpreter');
+          return http.Response('unavailable', 503);
+        }
+        expect(request.url.host, 'overpass.private.coffee');
+        return http.Response('{"elements":[]}', 200);
+      });
+      addTearDown(client.close);
+      final service = NearbyMosquesService(client: client);
+
+      expect(
+        await service.fetchNearbyMosques(latitude: 15.3694, longitude: 44.1910),
+        isEmpty,
+      );
+      expect(calls, 3); // fallback for 3 km, then one expanded 8 km query.
+    });
+
     test('searches once at 3 km, expands once to 8 km, and caches a valid empty result', () async {
       var calls = 0;
       final client = MockClient((request) async {
@@ -100,7 +122,7 @@ void main() {
       expect(cached.isStale, isFalse);
     });
 
-    test('stops at HTTP 429, honors Retry-After, and blocks immediate requests app-wide', () async {
+    test('tries all endpoints after HTTP 429 and blocks immediate requests app-wide', () async {
       var firstCalls = 0;
       final firstClient = MockClient((_) async {
         firstCalls++;
@@ -120,7 +142,7 @@ void main() {
               .having((error) => error.retryAfterSeconds, 'retryAfterSeconds', 90),
         ),
       );
-      expect(firstCalls, 1);
+      expect(firstCalls, 2);
 
       var secondCalls = 0;
       final secondClient = MockClient((_) async {
@@ -137,6 +159,28 @@ void main() {
         throwsA(isA<NearbyMosquesException>()),
       );
       expect(secondCalls, 0);
+    });
+
+    test('continues to the next endpoint after a rate-limited response', () async {
+      var calls = 0;
+      final client = MockClient((request) async {
+        calls++;
+        if (request.url.host == 'one.invalid') {
+          return http.Response('rate limited', 429, headers: {'retry-after': '90'});
+        }
+        return http.Response('{"elements":[]}', 200);
+      });
+      addTearDown(client.close);
+      final service = NearbyMosquesService(
+        client: client,
+        endpoints: const ['https://one.invalid/api', 'https://two.invalid/api'],
+      );
+
+      expect(
+        await service.fetchNearbyMosques(latitude: 41.9, longitude: 12.5),
+        isEmpty,
+      );
+      expect(calls, 3); // fallback succeeds at 3 km; empty results expand to 8 km.
     });
 
     test('uses fresh local cache without another HTTP request', () async {

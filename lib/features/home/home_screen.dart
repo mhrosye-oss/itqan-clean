@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:itqan/core/extensions/context_extensions.dart';
 
 import '../../core/theme/colors.dart';
 import '../about/screens/about_screen.dart';
@@ -11,6 +12,7 @@ import '../audio/screens/audio_quran_screen.dart';
 import '../calendar/screens/hijri_calendar_screen.dart';
 import '../engagement/presentation/widgets/banner_slider_widget.dart';
 import '../engagement/presentation/widgets/dynamic_popup_widget.dart';
+import '../engagement/presentation/widgets/engagement_widgets.dart';
 import '../fazakkir/presentation/screens/fazakkir_dashboard_screen.dart';
 import '../gamification/presentation/widgets/journey_banner.dart';
 import '../hadiths/screens/hadiths_screen.dart';
@@ -39,6 +41,7 @@ import '../tafsir/screens/tafsir_screen.dart';
 import '../tasbih/screens/smart_tasbih_screen.dart';
 import '../waqf/screens/waqf_screen.dart';
 import '../zakat/screens/zakat_calculator_screen.dart';
+import '../umrah/umrah_screens.dart';
 import 'widgets/custom_drawer.dart';
 import 'widgets/itqan_bottom_nav_bar.dart';
 import 'widgets/next_prayer_banner.dart';
@@ -58,10 +61,15 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      DynamicPopupWidget.showIfAvailable(
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      await DynamicPopupWidget.showAvailablePopups(
         context,
-        placementKey: 'welcome_popup',
+        onNavigateRoute: (route) => _open(context, route),
+      );
+      if (!mounted) return;
+      await EngagementToastHelper.showIfAvailable(
+        context,
         onNavigateRoute: (route) => _open(context, route),
       );
     });
@@ -163,6 +171,9 @@ class _HomeScreenState extends State<HomeScreen> {
       case 'sacred_places':
         page = const SacredPlacesScreen();
         break;
+      case 'umrah':
+        page = const UmrahWelcomeScreen();
+        break;
       case 'waqf':
         page = const WaqfScreen();
         break;
@@ -196,178 +207,195 @@ class _HomeScreenState extends State<HomeScreen> {
   // 22 services matching the exact screenshot
   List<({String title, String subtitle, String route, IconData icon, Color bg, Color iconColor})>
       _getAllServices(BuildContext context) {
+    final l10n = context.l10n;
     return [
       (
-        title: 'مواقيت الصلاة',
-        subtitle: 'مواقيت الأذان والصلوات',
+        title: l10n.prayerTimesTitle,
+        subtitle: l10n.svcPrayerSub,
         route: 'prayer',
         icon: Icons.access_time_filled_rounded,
         bg: const Color(0xFFEEF2FF),
         iconColor: const Color(0xFF4F46E5),
       ),
       (
-        title: 'المصحف الشريف',
-        subtitle: 'قراءة وتدبر الآيات',
+        title: l10n.svcMushafTitle,
+        subtitle: l10n.svcMushafSub,
         route: 'my_mushaf',
         icon: Icons.menu_book_rounded,
         bg: const Color(0xFFECFDF5),
         iconColor: const Color(0xFF059669),
       ),
       (
-        title: 'اتجاه القبلة',
-        subtitle: 'تحديد القبلة بدقة',
+        title: l10n.qiblaDirection,
+        subtitle: l10n.svcQiblaSub,
         route: 'qibla',
         icon: Icons.explore_rounded,
         bg: const Color(0xFFFEF3C7),
         iconColor: const Color(0xFFD97706),
       ),
       (
-        title: 'المسبحة',
-        subtitle: 'عداد استغفار وتسبيح',
+        title: l10n.tasbihTitle,
+        subtitle: l10n.svcTasbihSub,
         route: 'tasbih',
         icon: Icons.fingerprint_rounded,
         bg: const Color(0xFFF0FDF4),
         iconColor: const Color(0xFF16A34A),
       ),
       (
-        title: 'الأذكار والأدعية',
-        subtitle: 'صباح، مساء، وأدعية',
+        title: l10n.svcAdhkarTitle,
+        subtitle: l10n.svcAdhkarSub,
         route: 'adhkar',
         icon: Icons.spa_rounded,
         bg: const Color(0xFFF0FDFA),
         iconColor: const Color(0xFF0D9488),
       ),
       (
-        title: 'حديث اليوم',
-        subtitle: 'أحاديث نبوية شريفة',
+        title: l10n.svcHadithTitle,
+        subtitle: l10n.svcHadithSub,
         route: 'hadith',
         icon: Icons.format_quote_rounded,
         bg: const Color(0xFFFFF7ED),
         iconColor: const Color(0xFFEA580C),
       ),
       (
-        title: 'حاسبة الزكاة',
-        subtitle: 'حساب زكاة المال',
+        title: l10n.zakatTitle,
+        subtitle: l10n.svcZakatSub,
         route: 'zakat',
         icon: Icons.volunteer_activism_rounded,
         bg: const Color(0xFFFEF9C3),
         iconColor: const Color(0xFFCA8A04),
       ),
       (
-        title: 'التقويم الهجري',
-        subtitle: 'مناسبات وأيام بيض',
+        title: l10n.hijriCalendarTitle,
+        subtitle: l10n.svcCalendarSub,
         route: 'calendar',
         icon: Icons.calendar_month_rounded,
         bg: const Color(0xFFECFEFF),
         iconColor: const Color(0xFF0891B2),
       ),
       (
-        title: 'جدول الصلوات',
-        subtitle: 'جدول شهري للمواقيت',
-        route: 'prayer',
-        icon: Icons.schedule_rounded,
+        title: 'الأذان والتنبيهات',
+        subtitle: 'إعداد مواقيت الصلاة والصوت',
+        route: 'prayer_notifications',
+        icon: Icons.notifications_active_rounded,
         bg: const Color(0xFFECFDF5),
         iconColor: const Color(0xFF047857),
       ),
       (
-        title: 'مساجد قريبة',
-        subtitle: 'العثور على أقرب مسجد',
+        title: l10n.nearbyMosquesTitle,
+        subtitle: l10n.svcNearbyMosquesSub,
         route: 'nearby_mosques',
         icon: Icons.mosque_rounded,
         bg: const Color(0xFFF0F9FF),
         iconColor: const Color(0xFF0284C7),
       ),
       (
-        title: 'الصيام',
-        subtitle: 'إمساك وإفطار وتذكير',
+        title: l10n.svcFastingTitle,
+        subtitle: l10n.svcFastingSub,
         route: 'calendar',
         icon: Icons.nights_stay_rounded,
         bg: const Color(0xFFFAF5FF),
         iconColor: const Color(0xFF9333EA),
       ),
       (
-        title: 'الحج والعمرة',
-        subtitle: 'خطوات ومناسك',
+        title: l10n.svcHajjTitle,
+        subtitle: l10n.svcHajjSub,
         route: 'sacred_places',
         icon: Icons.mosque_rounded,
         bg: const Color(0xFFFFFBEB),
         iconColor: const Color(0xFFB45309),
       ),
       (
-        title: 'الحصانة والرقية',
-        subtitle: 'أذكار وأدعية التحصين',
+        title: l10n.svcRuqyahTitle,
+        subtitle: l10n.svcRuqyahSub,
         route: 'smart_adhkar',
         icon: Icons.shield_rounded,
         bg: const Color(0xFFE6FFFA),
         iconColor: const Color(0xFF2C7A7B),
       ),
       (
-        title: 'أسماء الله',
-        subtitle: '99 اسماً وشرحها',
+        title: l10n.svcUmrahTitle,
+        subtitle: l10n.svcUmrahSub,
+        route: 'umrah',
+        icon: Icons.mosque_rounded,
+        bg: const Color(0xFFECFDF5),
+        iconColor: const Color(0xFF047857),
+      ),
+      (
+        title: l10n.svcAsmaTitle,
+        subtitle: l10n.svcAsmaSub,
         route: 'asma',
         icon: Icons.local_florist_rounded,
         bg: const Color(0xFFFEF9C3),
         iconColor: const Color(0xFFB45309),
       ),
       (
-        title: 'السيرة النبوية',
-        subtitle: 'محطات السيرة العطرة',
+        title: l10n.svcSeerahTitle,
+        subtitle: l10n.svcSeerahSub,
         route: 'hadith',
         icon: Icons.auto_stories_rounded,
         bg: const Color(0xFFF0FDF4),
         iconColor: const Color(0xFF15803D),
       ),
       (
-        title: 'تعليم الصلاة',
-        subtitle: 'خطوة بخطوة للجميع',
+        title: l10n.svcPrayerGuideTitle,
+        subtitle: l10n.svcPrayerGuideSub,
         route: 'teacher_home',
         icon: Icons.accessibility_new_rounded,
         bg: const Color(0xFFE0F2FE),
         iconColor: const Color(0xFF0369A1),
       ),
       (
-        title: 'الصدقة والوقف',
-        subtitle: 'أبواب الخير والعطاء',
+        title: l10n.svcWaqfTitle,
+        subtitle: l10n.svcWaqfSub,
         route: 'waqf',
         icon: Icons.favorite_rounded,
         bg: const Color(0xFFFFF1F2),
         iconColor: const Color(0xFFE11D48),
       ),
       (
-        title: 'القرآن الصوتي',
-        subtitle: 'تلاوات بأصوات القراء',
+        title: l10n.svcInheritanceTitle,
+        subtitle: l10n.svcInheritanceSub,
+        route: 'inheritance',
+        icon: Icons.balance_rounded,
+        bg: const Color(0xFFE8F5EC),
+        iconColor: const Color(0xFF0A5C36),
+      ),
+      (
+        title: l10n.audioQuranTitle,
+        subtitle: l10n.svcAudioSub,
         route: 'audio',
         icon: Icons.graphic_eq_rounded,
         bg: const Color(0xFFCCFBF1),
         iconColor: const Color(0xFF0F766E),
       ),
       (
-        title: 'أدعية مختارة',
-        subtitle: 'أدعية مأثورة وشاملة',
+        title: l10n.svcDuasTitle,
+        subtitle: l10n.svcDuasSub,
         route: 'duas',
         icon: Icons.pan_tool_rounded,
         bg: const Color(0xFFF3E8FF),
         iconColor: const Color(0xFF7E22CE),
       ),
       (
-        title: 'الإعدادات',
-        subtitle: 'تخصيص التطبيق',
+        title: l10n.settingsTitle,
+        subtitle: l10n.svcSettingsSub,
         route: 'settings',
         icon: Icons.tune_rounded,
         bg: const Color(0xFFF1F5F9),
         iconColor: const Color(0xFF475569),
       ),
       (
-        title: 'تصوير الشاشة 📸',
-        subtitle: 'مشاركة البطاقات والآيات',
+        title: l10n.svcScreenshotTitle,
+        subtitle: l10n.svcScreenshotSub,
         route: 'social_share',
         icon: Icons.camera_alt_rounded,
         bg: const Color(0xFFFEF3C7),
         iconColor: const Color(0xFFD97706),
       ),
       (
-        title: 'وثيقة المساعد 📄',
-        subtitle: 'دليل وخدمات الذكاء',
+        title: l10n.svcAiDocTitle,
+        subtitle: l10n.svcAiDocSub,
         route: 'ai',
         icon: Icons.description_rounded,
         bg: const Color(0xFFFEF9C3),
@@ -406,11 +434,19 @@ class _HomeScreenState extends State<HomeScreen> {
                     onOpenDrawer: () => _scaffoldKey.currentState?.openDrawer(),
                   ),
 
-                  // Banners (home_top_desktop) - Between NextPrayerBanner and JourneyBanner
+                  // Responsive Top Banner (home_top_mobile on phones, home_top_desktop on wide screens)
                   BannerSliderWidget(
-                    placementKey: 'home_top_mobile',
+                    responsiveHomeTop: true,
                     onNavigateRoute: (route) => _open(context, route),
                     padding: const EdgeInsets.only(top: 18),
+                  ),
+
+                  EngagementMarqueeWidget(
+                    onNavigateRoute: (route) => _open(context, route),
+                  ),
+
+                  EngagementNotificationBubbleWidget(
+                    onNavigateRoute: (route) => _open(context, route),
                   ),
 
                   const SizedBox(height: 18),
@@ -420,29 +456,29 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   const SizedBox(height: 24),
 
-                  // 3. Daily Space Header (مساحتك اليومية)
+                  // 3. Daily Space Header
                   _buildSectionHeader(
-                    title: 'مساحتك اليومية',
-                    actionLabel: 'عرض الكل',
+                    title: context.l10n.homeDailySpace,
+                    actionLabel: context.l10n.homeViewAll,
                     onAction: () => _open(context, 'footer_quran'),
                   ),
 
                   const SizedBox(height: 12),
 
-                  // 4. Daily Space Bento (Big card right, 3 stacked cards left in RTL)
+                  // 4. Daily Space Bento
                   _buildDailySpaceBento(context),
 
                   const SizedBox(height: 12),
 
-                  // 5. Two Cards Row (دعاء اليوم & أذكار المساء)
+                  // 5. Two Cards Row
                   _buildDailyTwoCardsRow(context),
 
                   const SizedBox(height: 28),
 
                   // 6. All Islamic Services Header
                   _buildSectionHeader(
-                    title: 'جميع الخدمات الإسلامية',
-                    badge: '${allServices.length} خدمة',
+                    title: context.l10n.homeAllServices,
+                    badge: context.l10n.homeServicesCount(allServices.length),
                   ),
 
                   const SizedBox(height: 14),
@@ -454,6 +490,30 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   // 8. 3-Column Services Grid
                   _buildServicesGrid(context, filteredServices),
+
+                  BannerSliderWidget(
+                    placementKey: 'slider',
+                    onNavigateRoute: (route) => _open(context, route),
+                    padding: const EdgeInsets.only(top: 18),
+                  ),
+
+                  BannerSliderWidget(
+                    placementKey: 'inline_card',
+                    onNavigateRoute: (route) => _open(context, route),
+                    padding: const EdgeInsets.only(top: 14),
+                  ),
+
+                  BannerSliderWidget(
+                    placementKey: 'in_content',
+                    onNavigateRoute: (route) => _open(context, route),
+                    padding: const EdgeInsets.only(top: 14),
+                  ),
+
+                  BannerSliderWidget(
+                    placementKey: 'home_bottom',
+                    onNavigateRoute: (route) => _open(context, route),
+                    padding: const EdgeInsets.only(top: 18),
+                  ),
 
                   const SizedBox(height: 24),
 
@@ -553,22 +613,23 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ── Daily Space Bento (Big card right, 3 small left) ─────────────────────────
+  // ── Daily Space Bento ──────────────────────────────────────────────────────
   Widget _buildDailySpaceBento(BuildContext context) {
+    final l10n = context.l10n;
     return SizedBox(
       height: 228,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Left: 3 Stacked Cards (القبلة, التسبيح, أذكار المساء)
+          // Left: 3 Stacked Cards
           Expanded(
             flex: 5,
             child: Column(
               children: [
                 Expanded(
                   child: _buildSmallHorizontalCard(
-                    title: 'معلّم القرآن',
-                    subtitle: 'احفظ وسمّع وراجع',
+                    title: l10n.homeQuranTeacherTitle,
+                    subtitle: l10n.homeQuranTeacherSub,
                     icon: Icons.record_voice_over_rounded,
                     iconBg: const Color(0xFFFEF3C7),
                     iconColor: const Color(0xFFD97706),
@@ -578,8 +639,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 8),
                 Expanded(
                   child: _buildSmallHorizontalCard(
-                    title: 'التسبيح',
-                    subtitle: 'سبحان الله 33/100',
+                    title: l10n.navTasbih,
+                    subtitle: l10n.homeTasbihSubSample,
                     icon: Icons.fingerprint_rounded,
                     iconBg: const Color(0xFFD1FAE5),
                     iconColor: const Color(0xFF059669),
@@ -589,8 +650,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 8),
                 Expanded(
                   child: _buildSmallHorizontalCard(
-                    title: 'أذكار المساء',
-                    subtitle: 'تم إتمام 2 من 5',
+                    title: l10n.adhkarEvening,
+                    subtitle: l10n.homeAdhkarEveningSub,
                     icon: Icons.nights_stay_rounded,
                     iconBg: const Color(0xFF064E3B),
                     iconColor: Colors.white,
@@ -603,7 +664,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
           const SizedBox(width: 10),
 
-          // Right: Big Dark Green Card (ورد اليوم: سورة الكهف)
+          // Right: Big Dark Green Card
           Expanded(
             flex: 6,
             child: Material(
@@ -637,7 +698,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // Tag at top: "ورد اليوم"
+                      // Tag at top
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 4),
@@ -647,20 +708,20 @@ class _HomeScreenState extends State<HomeScreen> {
                           border: Border.all(
                               color: Colors.white.withValues(alpha: 0.2)),
                         ),
-                        child: const Row(
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              'ورد اليوم',
-                              style: TextStyle(
+                              l10n.homeDailyWirdTag,
+                              style: const TextStyle(
                                 fontFamily: 'Tajawal',
                                 color: Colors.white,
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                            SizedBox(width: 4),
-                            Icon(Icons.menu_book_rounded,
+                            const SizedBox(width: 4),
+                            const Icon(Icons.menu_book_rounded,
                                 size: 13, color: Color(0xFF34D399)),
                           ],
                         ),
@@ -670,9 +731,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          const Text(
-                            'سورة الكهف',
-                            style: TextStyle(
+                          Text(
+                            l10n.homeSampleSurah,
+                            style: const TextStyle(
                               fontFamily: 'Tajawal',
                               color: Colors.white,
                               fontSize: 22,
@@ -681,7 +742,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'الصفحة 293 من 604 • الحزب 30',
+                            l10n.homeSamplePageProgress,
                             style: TextStyle(
                               fontFamily: 'Tajawal',
                               color: Colors.white.withValues(alpha: 0.72),
@@ -718,16 +779,16 @@ class _HomeScreenState extends State<HomeScreen> {
                         ],
                       ),
 
-                      // Bottom link: "أكمل القراءة ←"
-                      const Row(
+                      // Bottom link
+                      Row(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                          Icon(Icons.arrow_back_rounded,
+                          const Icon(Icons.arrow_back_rounded,
                               size: 15, color: Color(0xFFFBBF24)),
-                          SizedBox(width: 4),
+                          const SizedBox(width: 4),
                           Text(
-                            'أكمل القراءة',
-                            style: TextStyle(
+                            l10n.homeContinueReadingShort,
+                            style: const TextStyle(
                               fontFamily: 'Tajawal',
                               color: Color(0xFFFBBF24),
                               fontSize: 12,
@@ -826,14 +887,15 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // ── Two Cards Row: دعاء اليوم & أذكار المساء ────────────────────────────────
+  // ── Two Cards Row ──────────────────────────────────────────────────────────
   Widget _buildDailyTwoCardsRow(BuildContext context) {
+    final l10n = context.l10n;
     return Row(
       children: [
         Expanded(
           child: _buildSmallHorizontalCard(
-            title: 'دعاء اليوم',
-            subtitle: 'دعاء تيسير الأمور والفرج',
+            title: l10n.homeDuaOfDay,
+            subtitle: l10n.homeDuaOfDaySub,
             icon: Icons.pan_tool_rounded,
             iconBg: const Color(0xFFF3E8FF),
             iconColor: const Color(0xFF7E22CE),
@@ -843,8 +905,8 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(width: 10),
         Expanded(
           child: _buildSmallHorizontalCard(
-            title: 'أذكار المساء',
-            subtitle: 'حصنك اليومي والسكينة',
+            title: l10n.adhkarEvening,
+            subtitle: l10n.homeEveningAdhkarFortress,
             icon: Icons.spa_rounded,
             iconBg: const Color(0xFFCCFBF1),
             iconColor: const Color(0xFF0D9488),
@@ -873,9 +935,8 @@ class _HomeScreenState extends State<HomeScreen> {
       child: TextField(
         controller: _searchController,
         onChanged: (val) => setState(() => _searchQuery = val),
-        textAlign: TextAlign.right,
         decoration: InputDecoration(
-          hintText: 'ابحث عن خدمة، سورة، أو ذكر...',
+          hintText: context.l10n.homeSearchServicesHint,
           hintStyle: const TextStyle(
             fontFamily: 'Tajawal',
             color: ItqanColors.muted,
@@ -913,9 +974,9 @@ class _HomeScreenState extends State<HomeScreen> {
       return Container(
         padding: const EdgeInsets.all(28),
         alignment: Alignment.center,
-        child: const Text(
-          'لا توجد خدمات مطابقة لبحثك',
-          style: TextStyle(
+        child: Text(
+          context.l10n.homeNoMatchingServices,
+          style: const TextStyle(
             fontFamily: 'Tajawal',
             fontSize: 14,
             color: ItqanColors.muted,
@@ -1050,7 +1111,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              'خطوة صغيرة كل يوم تصنع أثرًا كبيرًا',
+              context.l10n.homeFooterMotivation,
               style: TextStyle(
                 fontFamily: 'Tajawal',
                 color: Theme.of(context).textTheme.bodyLarge?.color ??
@@ -1058,7 +1119,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),
-              textDirection: TextDirection.rtl,
             ),
           ),
           const SizedBox(width: 8),

@@ -30,670 +30,1143 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeSubtitle => 'Bienvenido a Itqan';
 
   @override
-  String get homeContinueReading => 'متابعة القراءة';
+  String get homeContinueReading => 'Continuar leyendo';
 
   @override
-  String get homeStartReading => 'ابدأ بالفاتحة';
+  String get homeStartReading => 'Comenzar con Al-Fatiha';
 
   @override
-  String get homeContinueBtn => 'متابعة ←';
+  String get homeContinueBtn => 'Continuar →';
 
   @override
-  String get homeStartFromBeginning => 'من البداية ١';
+  String get homeStartFromBeginning => 'Desde el inicio ١';
 
   @override
-  String get homeLastRead => 'آخر قراءة';
+  String get homeLastRead => 'Última lectura';
 
   @override
-  String get homePracticeMode => 'وضع الممارسة';
+  String get homePracticeMode => 'Práctica';
 
   @override
-  String get homeReadMode => 'وضع القراءة';
+  String get homeReadMode => 'Lectura';
 
   @override
-  String get homeListenMode => 'وضع الاستماع';
+  String get homeListenMode => 'Escuchar';
 
   @override
-  String get homeProgressMode => 'التقدم';
+  String get homeProgressMode => 'Progreso';
 
   @override
-  String get quranTitle => 'القرآن الكريم';
+  String get quranTitle => 'El Sagrado Corán';
 
   @override
-  String get quranSurahsTab => 'السور';
+  String get quranSurahsTab => 'Suras';
 
   @override
-  String get quranJuzTab => 'الأجزاء';
+  String get quranJuzTab => 'Yuz';
 
   @override
-  String get quranSearchHint => 'ابحث عن سورة...';
+  String get quranSearchHint => 'Buscar sura...';
 
   @override
   String quranAyahCount(int count) {
-    return '$count آيات';
+    return '$count aleyas';
   }
 
   @override
-  String get quranMakki => 'مكية';
+  String get quranMakki => 'Mequí';
 
   @override
-  String get quranMadani => 'مدنية';
+  String get quranMadani => 'Medinés';
 
   @override
   String quranJuzLabel(int number) {
-    return 'الجزء $number';
+    return 'Yuz $number';
   }
 
   @override
-  String get quranReadBtn => 'قراءة';
+  String get quranReadBtn => 'Leer';
 
   @override
-  String get quranPracticeBtn => 'ممارسة';
+  String get quranPracticeBtn => 'Practicar';
 
   @override
   String mushafPage(int page) {
-    return 'صفحة $page';
+    return 'Página $page';
   }
 
   @override
   String mushafJuz(int number) {
-    return 'الجزء $number';
+    return 'Yuz $number';
   }
 
   @override
-  String get mushafBookmarkSaved => 'تم حفظ الإشارة ✓';
+  String get mushafBookmarkSaved => 'Marcador guardado ✓';
 
   @override
-  String get mushafBookmarkRemoved => 'تمت إزالة الإشارة';
+  String get mushafBookmarkRemoved => 'Marcador eliminado';
 
   @override
-  String get mushafJumpToPage => 'انتقل إلى صفحة';
+  String get mushafJumpToPage => 'Ir a la página';
 
   @override
-  String get mushafJumpConfirm => 'انتقال';
+  String get mushafJumpConfirm => 'Ir';
 
   @override
-  String get mushafJumpCancel => 'إلغاء';
+  String get mushafJumpCancel => 'Cancelar';
 
   @override
-  String get mushafTranslationToggle => 'الترجمة';
+  String get mushafTranslationToggle => 'Traducción';
 
   @override
-  String get mushafTajweedToggle => 'التجويد';
+  String get mushafTajweedToggle => 'Tajweed';
 
   @override
-  String get recitationTitle => 'التلاوة';
+  String get recitationTitle => 'Recitación';
 
   @override
-  String get recitationListenFirst => 'استمع أولاً';
+  String get recitationListenFirst => 'Escucha primero';
 
   @override
-  String get recitationRecord => 'سجّل';
+  String get recitationRecord => 'Grabar';
 
   @override
-  String get recitationStop => 'إيقاف';
+  String get recitationStop => 'Detener';
 
   @override
-  String get recitationRetry => 'إعادة المحاولة';
+  String get recitationRetry => 'Reintentar';
 
   @override
-  String get expected_text_label => 'النص المتوقع';
+  String get expected_text_label => 'Texto esperado';
 
   @override
-  String get retry_button => 'إعادة المحاولة';
+  String get retry_button => 'Reintentar';
 
   @override
-  String get save_progress_button => 'حفظ التقدم';
+  String get save_progress_button => 'Guardar progreso';
 
   @override
-  String get progress_saved_message => 'تم حفظ التقدم';
+  String get progress_saved_message => 'Progreso guardado';
 
   @override
-  String get transcript_label => 'نص التفريغ';
+  String get transcript_label => 'Transcripción';
 
   @override
-  String get recitationNextAyah => 'الآية التالية ←';
+  String get recitationNextAyah => 'Siguiente aleya →';
 
   @override
-  String get recitationRecording => 'جارٍ التسجيل';
+  String get recitationRecording => 'Grabando';
 
   @override
-  String get recitationProcessing => 'جارٍ التحليل...';
+  String get recitationProcessing => 'Analizando...';
 
   @override
-  String get recitationNextAyahLabel => 'الآية التالية';
+  String get recitationNextAyahLabel => 'Siguiente aleya';
 
   @override
-  String get recitationLastAyah => 'هذه آخر آية';
+  String get recitationLastAyah => 'Esta es la última aleya';
 
   @override
-  String get resultsTitle => 'النتائج';
+  String get resultsTitle => 'Resultados';
 
   @override
-  String get resultsOverallScore => 'النتيجة الإجمالية';
+  String get resultsOverallScore => 'Puntuación general';
 
   @override
-  String get resultsWordAccuracy => 'دقة الكلمات';
+  String get resultsWordAccuracy => 'Precisión de palabras';
 
   @override
-  String get resultsLetterAccuracy => 'دقة الحروف';
+  String get resultsLetterAccuracy => 'Precisión de letras';
 
   @override
-  String get resultsTajweed => 'التجويد';
+  String get resultsTajweed => 'Tajweed';
 
   @override
-  String get resultsFluency => 'الطلاقة';
+  String get resultsFluency => 'Fluidez';
 
   @override
-  String get resultsExcellent => 'ممتاز! ما شاء الله';
+  String get resultsExcellent => '¡Excelente! Ma sha Allah';
 
   @override
-  String get resultsGood => 'أداء جيد! استمر';
+  String get resultsGood => '¡Buen progreso! Sigue así';
 
   @override
-  String get resultsNeedsWork => 'هيا نتحسن معاً';
+  String get resultsNeedsWork => 'Trabajemos juntos en esto';
 
   @override
-  String get resultsMistakeCards => 'الأخطاء';
+  String get resultsMistakeCards => 'Errores';
 
   @override
-  String get resultsHearCorrect => 'استمع للصحيح';
+  String get resultsHearCorrect => 'Escuchar lo correcto';
 
   @override
-  String get resultsMyAudio => 'تسجيلي';
+  String get resultsMyAudio => 'Mi audio';
 
   @override
-  String get progressTitle => 'التقدم';
+  String get progressTitle => 'Progreso';
 
   @override
-  String get progressWeeklySummary => 'ملخص الأسبوع';
+  String get progressWeeklySummary => 'Esta semana';
 
   @override
-  String get progressSessions => 'جلسات';
+  String get progressSessions => 'sesiones';
 
   @override
-  String get progressMinutes => 'دقيقة';
+  String get progressMinutes => 'minutos';
 
   @override
-  String get progressAvgScore => 'متوسط النتيجة';
+  String get progressAvgScore => 'Punt. promedio';
 
   @override
   String progressStreak(int days) {
-    return 'سلسلة $days يوم';
+    return 'Racha de $days días';
   }
 
   @override
-  String get progressActivity => 'نشاطي';
+  String get progressActivity => 'Actividad';
 
   @override
-  String get progressSurahsMastery => 'إتقان السور';
+  String get progressSurahsMastery => 'Dominio de suras';
 
   @override
-  String get progressFocusAreas => 'مجالات التحسين';
+  String get progressFocusAreas => 'Áreas de mejora';
 
   @override
-  String get progressNoData => 'ابدأ التلاوة لرؤية تقدمك';
+  String get progressNoData => 'Comienza a recitar para ver tu progreso';
 
   @override
-  String get progressTajweedMastery => 'إتقان التجويد';
+  String get progressTajweedMastery => 'Dominio del tajweed';
 
   @override
-  String get teacher_home_title => 'شاشة المعلم';
+  String get teacher_home_title => 'Maestro de Corán Inteligente';
 
   @override
   String get settingsTitle => 'Configuración';
 
   @override
-  String get settingsProfile => 'الملف الشخصي';
+  String get settingsProfile => 'Perfil';
 
   @override
-  String get settingsName => 'الاسم';
+  String get settingsName => 'Nombre';
 
   @override
-  String get settingsLevel => 'مستوى التلاوة';
+  String get settingsLevel => 'Nivel de recitación';
 
   @override
-  String get settingsLevelBeginner => 'مبتدئ';
+  String get settingsLevelBeginner => 'Principiante';
 
   @override
-  String get settingsLevelIntermediate => 'متوسط';
+  String get settingsLevelIntermediate => 'Intermedio';
 
   @override
-  String get settingsLevelAdvanced => 'متقدم';
+  String get settingsLevelAdvanced => 'Avanzado';
 
   @override
-  String get settingsDailyGoal => 'الهدف اليومي';
+  String get settingsDailyGoal => 'Meta diaria';
 
   @override
-  String get settingsQuranDisplay => 'عرض القرآن';
+  String get settingsQuranDisplay => 'Visualización del Corán';
 
   @override
-  String get settingsScript => 'الرسم الإملائي';
+  String get settingsScript => 'Escritura';
 
   @override
-  String get settingsFontSize => 'حجم الخط';
+  String get settingsFontSize => 'Tamaño de fuente';
 
   @override
-  String get settingsTajweedColors => 'ألوان التجويد';
+  String get settingsTajweedColors => 'Colores de tajweed';
 
   @override
-  String get settingsTranslationLanguage => 'لغة الترجمة';
+  String get settingsTranslationLanguage => 'Idioma de traducción';
 
   @override
-  String get settingsAudio => 'الصوت';
+  String get settingsAudio => 'Audio';
 
   @override
-  String get settingsQari => 'القارئ';
+  String get settingsQari => 'Recitador';
 
   @override
-  String get settingsPlaybackSpeed => 'سرعة التشغيل';
+  String get settingsPlaybackSpeed => 'Velocidad de reproducción';
 
   @override
-  String get settingsScoring => 'التقييم';
+  String get settingsScoring => 'Puntuación';
 
   @override
-  String get settingsDifficulty => 'مستوى الصعوبة';
+  String get settingsDifficulty => 'Dificultad';
 
   @override
-  String get settingsApp => 'التطبيق';
+  String get settingsApp => 'Aplicación';
 
   @override
-  String get settingsTheme => 'المظهر';
+  String get settingsTheme => 'Tema';
 
   @override
   String get settingsLanguage => 'Idioma';
 
   @override
-  String get settingsNotifications => 'الإشعارات';
+  String get settingsNotifications => 'Notificaciones';
 
   @override
-  String get settingsAbout => 'حول التطبيق';
+  String get settingsAbout => 'Acerca de';
 
   @override
-  String get settingsVersion => 'الإصدار';
+  String get settingsVersion => 'Versión';
 
   @override
-  String get settingsOpenSource => 'مفتوح المصدر — رخصة MIT';
+  String get settingsOpenSource => 'Código abierto — Licencia MIT';
 
   @override
-  String get settingsCredits => 'مصادر البيانات: quran.com • EveryAyah.com';
+  String get settingsCredits => 'Datos: quran.com • EveryAyah.com';
 
   @override
-  String get settingsBookmarks => 'الإشارات المرجعية';
+  String get settingsBookmarks => 'Marcadores';
 
   @override
-  String get settingsSaveLanguageError => 'تعذّر حفظ اللغة';
+  String get settingsSaveLanguageError => 'No se pudo guardar el idioma';
 
   @override
-  String get settingsLangArabic => 'العربية';
+  String get settingsLangArabic => 'Árabe';
 
   @override
-  String get settingsLangEnglish => 'الإنجليزية';
+  String get settingsLangEnglish => 'Inglés';
 
   @override
-  String get settingsLangFrench => 'الفرنسية';
+  String get settingsLangFrench => 'Francés';
 
   @override
-  String get settingsLangTurkish => 'التركية';
+  String get settingsLangTurkish => 'Turco';
 
   @override
-  String get settingsLangUrdu => 'الأردية';
+  String get settingsLangUrdu => 'Urdu';
 
   @override
-  String get settingsLangBengali => 'البنغالية';
+  String get settingsLangBengali => 'Bengalí';
 
   @override
-  String get settingsLangHindi => 'الهندية';
+  String get settingsLangHindi => 'Hindi';
 
   @override
-  String get settingsLangSpanish => 'الإسبانية';
+  String get settingsLangSpanish => 'Español';
 
   @override
-  String get settingsLangIndonesian => 'الإندونيسية';
+  String get settingsLangIndonesian => 'Indonesio';
 
   @override
-  String get settingsLangUzbek => 'الأوزبكية';
+  String get settingsLangUzbek => 'Uzbeko';
 
   @override
-  String get bookmarksTitle => 'الإشارات المرجعية';
+  String get bookmarksTitle => 'Marcadores';
 
   @override
-  String get bookmarksEmpty => 'لا توجد إشارات بعد';
+  String get bookmarksEmpty => 'Aún no hay marcadores';
 
   @override
-  String get bookmarksEmptyHint => 'اضغط ⊕ أثناء القراءة لحفظ موضعك';
+  String get bookmarksEmptyHint => 'Toca ⊕ mientras lees para guardar tu lugar';
 
   @override
   String bookmarksPageLabel(int page) {
-    return 'صفحة $page';
+    return 'Página $page';
   }
 
   @override
-  String get timeJustNow => 'الآن';
+  String get timeJustNow => 'ahora mismo';
 
   @override
   String timeMinutesAgo(int minutes) {
-    return 'منذ $minutes دقيقة';
+    return 'hace $minutes minutos';
   }
 
   @override
   String timeHoursAgo(int hours) {
-    return 'منذ $hours ساعة';
+    return 'hace $hours horas';
   }
 
   @override
-  String get timeYesterday => 'أمس';
+  String get timeYesterday => 'ayer';
 
   @override
   String timeDaysAgo(int days) {
-    return 'منذ $days أيام';
+    return 'hace $days días';
   }
 
   @override
-  String get errorLoadFailed => 'تعذّر التحميل';
+  String get errorLoadFailed => 'Error al cargar';
 
   @override
-  String get errorRetry => 'إعادة المحاولة';
+  String get errorRetry => 'Reintentar';
 
   @override
-  String get errorNoInternet => 'لا يوجد اتصال بالإنترنت';
+  String get errorNoInternet => 'Sin conexión a internet';
 
   @override
-  String get onboardingWelcomeTitle => 'أهلاً بك في إتقان';
+  String get onboardingWelcomeTitle => 'Bienvenido a Itqan';
 
   @override
-  String get onboardingWelcomeSubtitle => 'أتقِن تلاوة القرآن الكريم';
+  String get onboardingWelcomeSubtitle => 'Perfecciona tu recitación del Corán';
 
   @override
-  String get onboardingLevelTitle => 'ما مستواك؟';
+  String get onboardingLevelTitle => '¿Cuál es tu nivel?';
 
   @override
-  String get onboardingLevelBeginner => 'مبتدئ — أتعلم القراءة';
+  String get onboardingLevelBeginner => 'Principiante — Aprendiendo a leer';
 
   @override
-  String get onboardingLevelIntermediate => 'متوسط — أريد تحسين التجويد';
+  String get onboardingLevelIntermediate =>
+      'Intermedio — Quiero mejorar el tajweed';
 
   @override
-  String get onboardingLevelAdvanced => 'متقدم — أريد إتقان التلاوة';
+  String get onboardingLevelAdvanced =>
+      'Avanzado — Quiero perfeccionar la recitación';
 
   @override
-  String get onboardingGoalTitle => 'كم دقيقة يومياً؟';
+  String get onboardingGoalTitle => '¿Cuántos minutos al día?';
 
   @override
-  String get onboardingStartBtn => 'ابدأ بالفاتحة';
+  String get onboardingStartBtn => 'Comenzar con Al-Fatiha';
 
   @override
-  String get onboardingContinue => 'متابعة';
+  String get onboardingContinue => 'Continuar';
 
   @override
-  String get wordDetailClose => 'إغلاق';
+  String get wordDetailClose => 'Cerrar';
 
   @override
-  String get wordDetailYouSaid => 'ما قلته';
+  String get wordDetailYouSaid => 'Lo que dijiste';
 
   @override
-  String get wordDetailCorrect => 'الصحيح';
+  String get wordDetailCorrect => 'Correcto';
 
   @override
-  String get wordDetailTajweedRule => 'قاعدة التجويد';
+  String get wordDetailTajweedRule => 'Regla de tajweed';
 
   @override
-  String get wordDetailPracticeAyah => 'تدرّب على هذه الآية';
+  String get wordDetailPracticeAyah => 'Practica esta aleya';
 
   @override
-  String get aboutTitle => 'حول التطبيق';
+  String get aboutTitle => 'Acerca de';
 
   @override
-  String get aboutWhoWeAre => 'من نحن';
+  String get aboutWhoWeAre => 'Quiénes somos';
 
   @override
-  String get aboutContact => 'تواصل معنا';
+  String get aboutContact => 'Contacto';
 
   @override
-  String get aboutWhatsapp => 'واتساب';
+  String get aboutWhatsapp => 'WhatsApp';
 
   @override
-  String get aboutEmail => 'البريد الإلكتروني';
+  String get aboutEmail => 'Correo electrónico';
 
   @override
-  String get adhkarMorning => 'أذكار الصباح';
+  String get adhkarMorning => 'Recuerdos matutinos';
 
   @override
-  String get adhkarEvening => 'أذكار المساء';
+  String get adhkarEvening => 'Recuerdos vespertinos';
 
   @override
-  String get adhkarSleep => 'أذكار النوم';
+  String get adhkarSleep => 'Recuerdos antes de dormir';
 
   @override
-  String get adhkarRepeatCount => 'عدد مرات الترديد';
+  String get adhkarRepeatCount => 'Número de repeticiones';
 
   @override
-  String get duasTitle => 'الأدعية';
+  String get duasTitle => 'Súplicas';
 
   @override
-  String get duasCopied => 'تم نسخ الدعاء';
+  String get duasCopied => 'Súplica copiada';
 
   @override
-  String get smartAdhkarTitle => 'الأذكار الذكية';
+  String get smartAdhkarTitle => 'Recuerdos inteligentes';
 
   @override
-  String get aiChatTitle => 'المساعد الذكي';
+  String get aiChatTitle => 'Asistente de IA';
 
   @override
-  String get aiChatHint => 'اكتب سؤالك هنا...';
+  String get aiChatHint => 'Escribe tu pregunta...';
 
   @override
-  String get aiChatSend => 'إرسال';
+  String get aiChatSend => 'Enviar';
 
   @override
-  String get audioQuranTitle => 'القرآن الصوتي';
+  String get audioQuranTitle => 'Corán en audio';
 
   @override
-  String get audioQuranSearchHint => 'ابحث عن سورة...';
+  String get audioQuranSearchHint => 'Buscar sura...';
 
   @override
-  String get audioQuranSearchTooltip => 'بحث';
+  String get audioQuranSearchTooltip => 'Buscar';
 
   @override
-  String get loginEmail => 'البريد الإلكتروني';
+  String get loginEmail => 'Correo electrónico';
 
   @override
-  String get loginPassword => 'كلمة المرور';
+  String get loginPassword => 'Contraseña';
 
   @override
-  String get loginSignIn => 'تسجيل الدخول';
+  String get loginSignIn => 'Iniciar sesión';
 
   @override
-  String get loginOr => 'أو';
+  String get loginOr => 'o';
 
   @override
-  String get registerTitle => 'إنشاء حساب';
+  String get registerTitle => 'Crear cuenta';
 
   @override
-  String get registerFullName => 'الاسم الكامل';
+  String get registerFullName => 'Nombre completo';
 
   @override
-  String get registerEmail => 'البريد الإلكتروني';
+  String get registerEmail => 'Correo electrónico';
 
   @override
-  String get registerPhone => 'رقم الهاتف';
+  String get registerPhone => 'Número de teléfono';
 
   @override
-  String get registerPassword => 'كلمة المرور';
+  String get registerPassword => 'Contraseña';
 
   @override
-  String get registerReferralCode => 'رمز الإحالة';
+  String get registerReferralCode => 'Código de referido';
 
   @override
-  String get registerValidation => 'يرجى ملء جميع الحقول';
+  String get registerValidation => 'Por favor completa todos los campos';
 
   @override
-  String get registerGoogleError => 'تعذّر تسجيل الدخول بجوجل';
+  String get registerGoogleError => 'No se pudo iniciar sesión con Google';
 
   @override
-  String get registerError => 'تعذّر إنشاء الحساب';
+  String get registerError => 'No se pudo crear la cuenta';
 
   @override
-  String get registerNotifError => 'تعذّر تفعيل الإشعارات';
+  String get registerNotifError => 'No se pudieron activar las notificaciones';
 
   @override
-  String get prayerTimesTitle => 'مواقيت الصلاة';
+  String get prayerTimesTitle => 'Horarios de oración';
 
   @override
-  String get prayerFajr => 'الفجر';
+  String get prayerFajr => 'Fayer';
 
   @override
-  String get prayerDhuhr => 'الظهر';
+  String get prayerDhuhr => 'Dhuhr';
 
   @override
-  String get prayerAsr => 'العصر';
+  String get prayerAsr => 'Asr';
 
   @override
-  String get prayerMaghrib => 'المغرب';
+  String get prayerMaghrib => 'Maghrib';
 
   @override
-  String get prayerIsha => 'العشاء';
+  String get prayerIsha => 'Isha';
 
   @override
-  String get prayerSunrise => 'الشروق';
+  String get prayerSunrise => 'Amanecer';
 
   @override
-  String get qiblaTitle => 'القبلة';
+  String get qiblaTitle => 'Qibla';
 
   @override
-  String get qiblaDirection => 'اتجاه القبلة';
+  String get qiblaDirection => 'Dirección de la Qibla';
 
   @override
-  String get qiblaLoading => 'جارٍ تحديد الاتجاه...';
+  String get qiblaLoading => 'Determinando dirección...';
 
   @override
-  String get qiblaError => 'تعذّر تحديد اتجاه القبلة';
+  String get qiblaError => 'No se pudo determinar la dirección de la Qibla';
 
   @override
-  String get nearbyMosquesTitle => 'المساجد القريبة';
+  String get nearbyMosquesTitle => 'Mezquitas cercanas';
 
   @override
-  String get nearbyMosquesLoading => 'جارٍ البحث عن المساجد...';
+  String get nearbyMosquesLoading => 'Buscando mezquitas...';
 
   @override
-  String get nearbyMosquesError => 'تعذّر تحميل المساجد';
+  String get nearbyMosquesError => 'No se pudieron cargar las mezquitas';
 
   @override
-  String get nearbyMosquesEmpty => 'لا توجد مساجد قريبة';
+  String get nearbyMosquesEmpty => 'No se encontraron mezquitas cercanas';
 
   @override
-  String get hijriCalendarTitle => 'التقويم الهجري';
+  String get hijriCalendarTitle => 'Calendario Hijri';
 
   @override
-  String get tasbihTitle => 'السبحة';
+  String get tasbihTitle => 'Tasbih';
 
   @override
-  String get tasbihReset => 'إعادة الضبط';
+  String get tasbihReset => 'Reiniciar';
 
   @override
-  String get tasbihResetConfirm => 'هل تريد إعادة ضبط العداد؟';
+  String get tasbihResetConfirm => '¿Deseas reiniciar el contador?';
 
   @override
-  String get tasbihResetYes => 'نعم';
+  String get tasbihResetYes => 'Sí';
 
   @override
-  String get tasbihResetCancel => 'إلغاء';
+  String get tasbihResetCancel => 'Cancelar';
 
   @override
-  String get tafsirTitle => 'التفسير';
+  String get tafsirTitle => 'Tafsir';
 
   @override
-  String get tafsirNoSurahs => 'لا توجد سور';
+  String get tafsirNoSurahs => 'No hay suras disponibles';
 
   @override
-  String get tafsirNoAyahs => 'لا توجد آيات';
+  String get tafsirNoAyahs => 'No hay aleyas disponibles';
 
   @override
-  String get tafsirRetry => 'إعادة المحاولة';
+  String get tafsirRetry => 'Reintentar';
 
   @override
-  String get zakatTitle => 'حاسبة الزكاة';
+  String get zakatTitle => 'Calculadora de Zakat';
 
   @override
-  String get zakatCurrency => 'العملة';
+  String get zakatCurrency => 'Moneda';
 
   @override
-  String get zakatWaterMethod => 'طريقة حساب الماء';
+  String get zakatWaterMethod => 'Método de riego';
 
   @override
-  String get zakatRain => 'مطري';
+  String get zakatRain => 'Agua de lluvia';
 
   @override
-  String get zakatCost => 'تكلفة';
+  String get zakatCost => 'Costoso';
 
   @override
-  String get waqfTitle => 'الوقف';
+  String get waqfTitle => 'Waqf';
 
   @override
-  String get waqfSubtitle => 'تبرع بالوقف';
+  String get waqfSubtitle => 'Donación Waqf';
 
   @override
-  String get waqfStats => 'إحصائيات الوقف';
+  String get waqfStats => 'Estadísticas del Waqf';
 
   @override
-  String get sacredPlacesTitle => 'الأماكن المقدسة';
+  String get sacredPlacesTitle => 'Lugares sagrados';
 
   @override
-  String get sacredPlacesComingSoon => 'قريباً...';
+  String get sacredPlacesComingSoon => 'Próximamente...';
 
   @override
-  String get tajweedLessonsTitle => 'دروس التجويد';
+  String get tajweedLessonsTitle => 'Lecciones de tajweed';
 
   @override
-  String get tajweedMushafTooltip => 'فتح المصحف';
+  String get tajweedMushafTooltip => 'Abrir el Mushaf';
 
   @override
-  String get hadithadTitle => 'الأحاديث النبوية';
+  String get hadithadTitle => 'Hadices del Profeta';
 
   @override
-  String get loginSessionExpired => 'انتهت جلستك. يرجى تسجيل الدخول مجدداً';
+  String get loginSessionExpired =>
+      'Tu sesión ha expirado. Por favor inicia sesión nuevamente.';
 
   @override
   String get loginRestoreCredentialsError =>
-      'تعذر استعادة بيانات تسجيل الدخول المحفوظة';
+      'No se pudieron restaurar los datos de inicio de sesión.';
 
   @override
-  String get loginEnterEmailPassword =>
-      'يرجى إدخال البريد الإلكتروني وكلمة المرور';
+  String get loginEnterEmailPassword => 'Ingresa tu correo y contraseña.';
 
   @override
   String loginGoogleFailed(String message) {
-    return 'تعذر تسجيل الدخول باستخدام Google: $message';
+    return 'Inicio de sesión con Google fallido: $message';
   }
 
   @override
-  String get loginGoogleSuccess => 'تم تسجيل الدخول باستخدام Google بنجاح';
+  String get loginGoogleSuccess => 'Inicio de sesión con Google exitoso.';
 
   @override
   String loginGoogleError(String error) {
-    return 'حدث خطأ أثناء تسجيل الدخول باستخدام Google: $error';
+    return 'Ocurrió un error al iniciar sesión con Google: $error';
   }
 
   @override
-  String get loginNotifDisabled => 'تعذر تفعيل إشعارات الجهاز';
+  String get loginNotifDisabled =>
+      'No se pudieron activar las notificaciones del dispositivo.';
 
   @override
   String loginNotifError(String error) {
-    return 'تعذر تسجيل الجهاز للإشعارات: $error';
+    return 'No se pudo registrar este dispositivo para notificaciones: $error';
   }
 
   @override
-  String get loginSubtitle => 'أتقن تلاوة القرآن الكريم';
+  String get loginSubtitle => 'Perfecciona tu recitación del Corán';
 
   @override
-  String get loginTitle => 'تسجيل الدخول';
+  String get loginTitle => 'Iniciar sesión';
 
   @override
-  String get loginRememberMe => 'تذكرني';
+  String get loginRememberMe => 'Recuérdame';
 
   @override
-  String get loginCreateAccount => 'إنشاء حساب';
+  String get loginCreateAccount => 'Crear una cuenta';
 
   @override
-  String get loginContinueAsGuest => 'المتابعة كضيف';
+  String get loginContinueAsGuest => 'Continuar como invitado';
+
+  @override
+  String get navPrayer => 'Oración';
+
+  @override
+  String get navTasbih => 'Tasbih';
+
+  @override
+  String get navMore => 'Más';
+
+  @override
+  String get prayerBannerLive => 'En vivo';
+
+  @override
+  String prayerBannerRemaining(String time) {
+    return 'Falta para el Adhan $time';
+  }
+
+  @override
+  String get unitSecond => 'Seg';
+
+  @override
+  String get unitMinute => 'Min';
+
+  @override
+  String get unitHour => 'Hrs';
+
+  @override
+  String get prayerBannerTimetable => 'Horarios';
+
+  @override
+  String get prayerBannerListenAdhan => 'Escuchar Adhan';
+
+  @override
+  String get prayerBannerStopAdhan => 'Detener Adhan';
+
+  @override
+  String prayerBannerAdhanError(String error) {
+    return 'No se pudo reproducir el Adhan: $error';
+  }
+
+  @override
+  String get homeDailySpace => 'Tu espacio diario';
+
+  @override
+  String get homeViewAll => 'Ver todo';
+
+  @override
+  String get homeAllServices => 'Todos los servicios islámicos';
+
+  @override
+  String homeServicesCount(int count) {
+    return '$count servicios';
+  }
+
+  @override
+  String get homeSearchServicesHint => 'Buscar servicio, sura o dhikr...';
+
+  @override
+  String get homeNoMatchingServices =>
+      'No hay servicios que coincidan con tu búsqueda';
+
+  @override
+  String get homeFooterMotivation =>
+      'Un pequeño paso cada día genera un gran impacto';
+
+  @override
+  String get homeDailyWirdTag => 'Wird diario';
+
+  @override
+  String get homeSampleSurah => 'Sura Al-Kahf';
+
+  @override
+  String get homeSamplePageProgress => 'Página 293 de 604 • Hizb 30';
+
+  @override
+  String get homeContinueReadingShort => 'Seguir leyendo';
+
+  @override
+  String get homeQuranTeacherTitle => 'Profesor de Corán';
+
+  @override
+  String get homeQuranTeacherSub => 'Memoriza, recita y repasa';
+
+  @override
+  String get homeTasbihSubSample => 'SubhanAllah 33/100';
+
+  @override
+  String get homeAdhkarEveningSub => '2 de 5 completados';
+
+  @override
+  String get homeDuaOfDay => 'Súplica del día';
+
+  @override
+  String get homeDuaOfDaySub => 'Súplica para la facilidad';
+
+  @override
+  String get homeEveningAdhkarFortress => 'Tu fortaleza diaria y paz';
+
+  @override
+  String get svcPrayerSub => 'Horarios de Adhan y oración';
+
+  @override
+  String get svcMushafTitle => 'Noble Mushaf';
+
+  @override
+  String get svcMushafSub => 'Lee y reflexiona';
+
+  @override
+  String get svcQiblaSub => 'Dirección exacta de la Qibla';
+
+  @override
+  String get svcTasbihSub => 'Contador de tasbih';
+
+  @override
+  String get svcAdhkarTitle => 'Adhkar y Súplicas';
+
+  @override
+  String get svcAdhkarSub => 'Mañana, tarde y súplicas';
+
+  @override
+  String get svcHadithTitle => 'Hadiz del día';
+
+  @override
+  String get svcHadithSub => 'Dichos proféticos';
+
+  @override
+  String get svcZakatSub => 'Calcula tu zakat';
+
+  @override
+  String get svcCalendarSub => 'Eventos y días blancos';
+
+  @override
+  String get svcPrayerScheduleTitle => 'Tabla de oraciones';
+
+  @override
+  String get svcPrayerScheduleSub => 'Horario mensual';
+
+  @override
+  String get svcNearbyMosquesSub => 'Encuentra la mezquita más cercana';
+
+  @override
+  String get svcFastingTitle => 'Ayuno';
+
+  @override
+  String get svcFastingSub => 'Imsak, Iftar y recordatorios';
+
+  @override
+  String get svcHajjTitle => 'Hajj y Umrah';
+
+  @override
+  String get svcHajjSub => 'Pasos y rituales';
+
+  @override
+  String get svcRuqyahTitle => 'Protección y Ruqyah';
+
+  @override
+  String get svcRuqyahSub => 'Súplicas de protección';
+
+  @override
+  String get svcAsmaTitle => 'Nombres de Allah';
+
+  @override
+  String get svcAsmaSub => '99 nombres y significados';
+
+  @override
+  String get svcSeerahTitle => 'Biografía Profética';
+
+  @override
+  String get svcSeerahSub => 'Hitos de la Sira';
+
+  @override
+  String get svcPrayerGuideTitle => 'Aprender a orar';
+
+  @override
+  String get svcPrayerGuideSub => 'Paso a paso para todos';
+
+  @override
+  String get svcWaqfTitle => 'Caridad y Waqf';
+
+  @override
+  String get svcWaqfSub => 'Puertas del bien y dar';
+
+  @override
+  String get svcAudioSub => 'Recitaciones de recitadores';
+
+  @override
+  String get svcDuasTitle => 'Súplicas selectas';
+
+  @override
+  String get svcDuasSub => 'Súplicas auténticas';
+
+  @override
+  String get svcSettingsSub => 'Personalizar la app';
+
+  @override
+  String get svcScreenshotTitle => 'Tarjetas 📸';
+
+  @override
+  String get svcScreenshotSub => 'Comparte tarjetas y versos';
+
+  @override
+  String get svcAiDocTitle => 'Guía del asistente 📄';
+
+  @override
+  String get svcAiDocSub => 'Guía y servicios de IA';
+
+  @override
+  String get settingsThemeLight => 'Claro';
+
+  @override
+  String settingsPrayerNotifError(String error) {
+    return 'No se pudieron configurar las notificaciones: $error';
+  }
+
+  @override
+  String get settingsViewSourceGithub => 'Ver código fuente en GitHub';
+
+  @override
+  String get drawerDefaultUser => 'Abdullah';
+
+  @override
+  String get drawerDefaultSubtitle => 'Nivel 7 • Buscador • 860 pts';
+
+  @override
+  String get drawerMainNav => 'Navegación principal';
+
+  @override
+  String get drawerHomeSub => 'Panel diario';
+
+  @override
+  String get drawerScreenshotTitle => 'Captura de pantalla';
+
+  @override
+  String get drawerScreenshotSub => 'Captura completa 📸';
+
+  @override
+  String get drawerCirclesTitle => 'Mis círculos';
+
+  @override
+  String get drawerCirclesSub => 'Círculos de familia y amigos';
+
+  @override
+  String get drawerTasksTitle => 'Mis tareas en círculos';
+
+  @override
+  String get drawerTasksSub => '4 de 9 tareas completadas';
+
+  @override
+  String get drawerInvitationsTitle => 'Mis invitaciones';
+
+  @override
+  String get drawerInvitationsSub => 'Invita a tus seres queridos';
+
+  @override
+  String get drawerFazakkirTitle => 'Fazakkir';
+
+  @override
+  String get drawerFazakkirSub => 'Recordatorio inteligente';
+
+  @override
+  String get drawerNearbyMosquesSub => 'Ubicar mezquitas y horarios';
+
+  @override
+  String get drawerPrayerNotifTitle => 'Notificaciones de oración';
+
+  @override
+  String get drawerPrayerNotifSub => 'Adhan y alertas de 5 oraciones';
+
+  @override
+  String get drawerSysNotifTitle => 'Notificaciones del sistema';
+
+  @override
+  String get drawerSysNotifSub => 'Mensajes del sistema y tareas';
+
+  @override
+  String get drawerItqanWorldTitle => 'Mundo Itqan';
+
+  @override
+  String get drawerItqanWorldSub => '20 misiones • Junta puntos';
+
+  @override
+  String get drawerProfileRefTitle => 'Mi perfil y código';
+
+  @override
+  String get drawerProfileRefSub => 'ITQ-8X4K2 • Copiar y compartir';
+
+  @override
+  String get drawerShareCardsTitle => 'Tarjetas para compartir';
+
+  @override
+  String get drawerShareCardsSub => 'Imágenes islámicas para compartir';
+
+  @override
+  String get drawerTopTenTitle => 'Top 10 Clasificación';
+
+  @override
+  String get drawerTopTenSub => 'Clasificación de esta semana';
+
+  @override
+  String get drawerBadgesTitle => 'Insignias y logros';
+
+  @override
+  String get drawerBadgesSub => '12 insignias te esperan';
+
+  @override
+  String get drawerSettingsSub => 'Alertas, ubicación y tema';
+
+  @override
+  String get drawerLanguageSub => '10 idiomas disponibles';
+
+  @override
+  String get drawerAiSub => 'Pregunta sobre culto y fiqh';
+
+  @override
+  String get drawerHelpDocTitle => 'Guía del asistente';
+
+  @override
+  String get drawerHelpDocSub => 'Guía de cambios 📄';
+
+  @override
+  String get drawerKidsTitle => 'Modo Niños';
+
+  @override
+  String get drawerKidsSub => 'Historias y adhkar simples';
+
+  @override
+  String get drawerWaqfTitle => 'Caridad continua (Waqf)';
+
+  @override
+  String get drawerWaqfSub => 'Agua, patrocinio y waqf';
+
+  @override
+  String get drawerContributorsTitle => 'Gracias a los colaboradores';
+
+  @override
+  String get drawerContributorsSub => 'Creadores del bien';
+
+  @override
+  String get drawerAboutSub => 'Nuestra visión y versión';
+
+  @override
+  String get drawerAccountSection => 'Cuenta';
+
+  @override
+  String drawerUserLocationSub(String name) {
+    return '$name • La Meca';
+  }
+
+  @override
+  String get drawerGuestSub => 'Invitado Itqan • Toca para iniciar';
+
+  @override
+  String get drawerLogout => 'Cerrar sesión';
+
+  @override
+  String get drawerLoginHint => 'Guarda tu wird y tareas';
+
+  @override
+  String get drawerLogoutHint => 'Hasta pronto';
+
+  @override
+  String get drawerFooterVersion =>
+      'Itqan • Compañero de vida islámica v2.5 🕌';
+
+  @override
+  String get svcUmrahTitle => 'Umrah';
+
+  @override
+  String get svcUmrahSub => 'Ritos, contadores y súplicas';
+
+  @override
+  String get svcInheritanceTitle => 'Herencia';
+
+  @override
+  String get svcInheritanceSub => 'Cálculo de herencia y herederos';
+
+  @override
+  String get smartAdhkarTraveler => 'Viajero';
+
+  @override
+  String get smartAdhkarTravelerDesc => 'Súplicas de viaje';
+
+  @override
+  String get smartAdhkarSick => 'Enfermo';
+
+  @override
+  String get smartAdhkarSickDesc => 'Súplicas de curación';
+
+  @override
+  String get smartAdhkarRain => 'Lluvia';
+
+  @override
+  String get smartAdhkarRainDesc => 'Adhkar para lluvia y truenos';
+
+  @override
+  String get smartAdhkarMosque => 'En la mezquita';
+
+  @override
+  String get smartAdhkarMosqueDesc => 'Entrada y salida de la mezquita';
+
+  @override
+  String get smartAdhkarHome => 'En casa';
+
+  @override
+  String get smartAdhkarHomeDesc => 'Entrada y salida del hogar';
+
+  @override
+  String get smartAdhkarSadness => 'Triste o preocupado';
+
+  @override
+  String get smartAdhkarSadnessDesc => 'Súplicas contra la ansiedad y tristeza';
+
+  @override
+  String get smartAdhkarHeaderDesc =>
+      'Elige tu situación o lugar actual y te mostraremos las súplicas adecuadas.';
+
+  @override
+  String get zakatTabMoney => 'Dinero';
+
+  @override
+  String get zakatTabCrops => 'Cosechas';
+
+  @override
+  String get zakatTabMinerals => 'Minerales';
+
+  @override
+  String get zakatTabLivestock => 'Ganado';
+
+  @override
+  String get zakatSelectCurrency => 'Seleccionar moneda (Predeterminado: YER)';
+
+  @override
+  String get waqfYouMakeDiff => 'Estás marcando la diferencia';
+
+  @override
+  String get waqfEveryPage =>
+      'Cada página leída y cada tasbih cuenta como una buena obra duradera.';
+
+  @override
+  String get waqfYourStats => 'Tus estadísticas reales:';
+
+  @override
+  String get waqfAyahRead => 'Aleyas leídas';
+
+  @override
+  String get waqfKhatmahCompleted => 'Khatmahs completados';
+
+  @override
+  String get waqfTasbihUnit => 'Tasbihs';
+
+  @override
+  String get waqfReadAyahBtn => '+ Leer aleya';
+
+  @override
+  String get waqfTasbihBtn => '+ Tasbih';
+
+  @override
+  String get waqfFetchError => 'Error al obtener datos';
+
+  @override
+  String get waqfConnectionError => 'Error de conexión';
+
+  @override
+  String nearbyMosquesDiscovered(int count) {
+    return 'Mezquitas encontradas ($count)';
+  }
+
+  @override
+  String get nearbyMosquesClosestFirst => 'El más cercano primero';
 }

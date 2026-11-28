@@ -41,6 +41,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       'arabic': 'ar',
       'english': 'en',
       'french': 'fr',
+      'turkish': 'tr',
+      'urdu': 'ur',
+      'bengali': 'bn',
+      'hindi': 'hi',
+      'spanish': 'es',
+      'indonesian': 'id',
+      'uzbek': 'uz',
     };
     final code = localeCodes[language];
     if (code == null) return;
@@ -55,8 +62,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content:
-              Text('تم حفظ اللغة محليًا، لكن تعذر تحديثها على الخادم: $error'),
+          content: Text('${context.l10n.settingsSaveLanguageError}: $error'),
         ),
       );
     }
@@ -97,6 +103,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             const SizedBox(height: ItqanSpacing.sm),
             _SegmentedPicker(
               options: const ['Beginner', 'Intermediate', 'Advanced'],
+              labels: {
+                'Beginner': context.l10n.settingsLevelBeginner,
+                'Intermediate': context.l10n.settingsLevelIntermediate,
+                'Advanced': context.l10n.settingsLevelAdvanced,
+              },
               selected: _capitalize(s.level),
               onSelect: (v) => _update(s.copyWith(level: v.toLowerCase())),
             ),
@@ -106,6 +117,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             const SizedBox(height: ItqanSpacing.sm),
             _ChipPicker(
               options: const ['10 min', '20 min', '30 min'],
+              labels: {
+                '10 min': '10 ${context.l10n.progressMinutes}',
+                '20 min': '20 ${context.l10n.progressMinutes}',
+                '30 min': '30 ${context.l10n.progressMinutes}',
+              },
               selected: '${s.dailyGoalMinutes} min',
               onSelect: (v) => _update(
                   s.copyWith(dailyGoalMinutes: int.parse(v.split(' ')[0]))),
@@ -221,6 +237,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             const SizedBox(height: ItqanSpacing.sm),
             _SegmentedPicker(
               options: const ['Beginner', 'Intermediate', 'Advanced'],
+              labels: {
+                'Beginner': context.l10n.settingsLevelBeginner,
+                'Intermediate': context.l10n.settingsLevelIntermediate,
+                'Advanced': context.l10n.settingsLevelAdvanced,
+              },
               selected: _capitalize(s.scoringDifficulty),
               onSelect: (v) =>
                   _update(s.copyWith(scoringDifficulty: v.toLowerCase())),
@@ -248,9 +269,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     color: ItqanColors.roseGold.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(ItqanRadius.full),
                   ),
-                  child: const Text(
-                    'فاتح',
-                    style: TextStyle(
+                  child: Text(
+                    context.l10n.settingsThemeLight,
+                    style: const TextStyle(
                       color: ItqanColors.roseGold,
                       fontWeight: FontWeight.w700,
                     ),
@@ -262,10 +283,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             _DropdownRow(
               label: AppLocalizations.of(context)!.settingsLanguage,
               value: s.language,
-              options: const {
-                'arabic': 'العربية',
-                'english': 'English',
-                'french': 'Français'
+              options: {
+                'arabic': context.l10n.settingsLangArabic,
+                'english': context.l10n.settingsLangEnglish,
+                'french': context.l10n.settingsLangFrench,
+                'turkish': context.l10n.settingsLangTurkish,
+                'urdu': context.l10n.settingsLangUrdu,
+                'bengali': context.l10n.settingsLangBengali,
+                'hindi': context.l10n.settingsLangHindi,
+                'spanish': context.l10n.settingsLangSpanish,
+                'indonesian': context.l10n.settingsLangIndonesian,
+                'uzbek': context.l10n.settingsLangUzbek,
               },
               onChanged: _changeLanguage,
             ),
@@ -276,6 +304,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               onChanged: (enabled) async {
                 _update(s.copyWith(notifications: enabled));
                 final messenger = ScaffoldMessenger.of(context);
+                final l10n = context.l10n;
                 try {
                   if (enabled) {
                     await PrayerTimesService.scheduleUpcomingNotifications();
@@ -289,8 +318,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   messenger.showSnackBar(
                     SnackBar(
                       content: Text(
-                        'تعذر إعداد تنبيهات الصلاة: $error',
-                        textDirection: TextDirection.rtl,
+                        l10n.settingsPrayerNotifError('$error'),
                       ),
                     ),
                   );
@@ -307,8 +335,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             OutlinedButton.icon(
               onPressed: () {},
               icon: const Icon(Icons.code, color: ItqanColors.gold, size: 16),
-              label: const Text('View source on GitHub',
-                  style: TextStyle(color: ItqanColors.gold)),
+              label: Text(context.l10n.settingsViewSourceGithub,
+                  style: const TextStyle(color: ItqanColors.gold)),
               style: OutlinedButton.styleFrom(
                   side: const BorderSide(color: ItqanColors.goldGlow)),
             ),
@@ -351,12 +379,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
 class _SegmentedPicker extends StatelessWidget {
   final List<String> options;
+  final Map<String, String>? labels;
   final String selected;
   final ValueChanged<String> onSelect;
   final bool compact;
 
   const _SegmentedPicker({
     required this.options,
+    this.labels,
     required this.selected,
     required this.onSelect,
     this.compact = false,
@@ -381,7 +411,7 @@ class _SegmentedPicker extends StatelessWidget {
                 border: Border.all(
                     color: active ? ItqanColors.goldLight : Colors.transparent),
               ),
-              child: Text(o,
+              child: Text(labels?[o] ?? o,
                   style: TextStyle(
                     color: active ? ItqanColors.void_ : ItqanColors.silver,
                     fontSize: 12,
@@ -397,10 +427,14 @@ class _SegmentedPicker extends StatelessWidget {
 
 class _ChipPicker extends StatelessWidget {
   final List<String> options;
+  final Map<String, String>? labels;
   final String selected;
   final ValueChanged<String> onSelect;
   const _ChipPicker(
-      {required this.options, required this.selected, required this.onSelect});
+      {required this.options,
+      this.labels,
+      required this.selected,
+      required this.onSelect});
 
   @override
   Widget build(BuildContext context) {
@@ -409,7 +443,7 @@ class _ChipPicker extends StatelessWidget {
       children: options.map((o) {
         final active = o == selected;
         return ChoiceChip(
-          label: Text(o),
+          label: Text(labels?[o] ?? o),
           selected: active,
           selectedColor: ItqanColors.goldShimmer,
           backgroundColor: ItqanColors.charcoal,
@@ -466,7 +500,7 @@ class _DropdownRow extends StatelessWidget {
         children: [
           Text(label, style: ItqanTypography.body),
           DropdownButton<String>(
-            value: value,
+            value: options.containsKey(value) ? value : options.keys.first,
             dropdownColor: ItqanColors.onyx,
             style: ItqanTypography.body.copyWith(color: ItqanColors.gold),
             underline: const SizedBox(),
@@ -504,24 +538,25 @@ class _ScoringWeightsTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final weights = switch (level) {
       'intermediate' => {
-          'Word Accuracy': '30%',
-          'Letter Accuracy': '30%',
-          'Tajweed': '30%',
-          'Fluency': '10%'
+          l10n.resultsWordAccuracy: '30%',
+          l10n.resultsLetterAccuracy: '30%',
+          l10n.resultsTajweed: '30%',
+          l10n.resultsFluency: '10%'
         },
       'advanced' => {
-          'Word Accuracy': '20%',
-          'Letter Accuracy': '30%',
-          'Tajweed': '40%',
-          'Fluency': '10%'
+          l10n.resultsWordAccuracy: '20%',
+          l10n.resultsLetterAccuracy: '30%',
+          l10n.resultsTajweed: '40%',
+          l10n.resultsFluency: '10%'
         },
       _ => {
-          'Word Accuracy': '40%',
-          'Letter Accuracy': '30%',
-          'Tajweed': '20%',
-          'Fluency': '10%'
+          l10n.resultsWordAccuracy: '40%',
+          l10n.resultsLetterAccuracy: '30%',
+          l10n.resultsTajweed: '20%',
+          l10n.resultsFluency: '10%'
         },
     };
     return Column(

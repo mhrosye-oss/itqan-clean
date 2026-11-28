@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:itqan/l10n/app_localizations.dart';
 
 class HadithItem {
   final String reference;
@@ -65,14 +66,13 @@ class HadithsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(
-        title: const Text(
-          'الأحاديث',
-          style: TextStyle(
+        title: Text(
+          AppLocalizations.of(context)!.hadithadTitle,
+          style: const TextStyle(
             color: Color(0xFF1A1A1A),
             fontWeight: FontWeight.w700,
             fontSize: 22,
           ),
-          textDirection: TextDirection.rtl,
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,

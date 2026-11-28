@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:itqan/core/extensions/context_extensions.dart';
 import 'package:itqan/core/localization/app_localizations.dart';
 import 'package:itqan/core/services/auth_service.dart';
 import 'package:itqan/core/settings/app_settings_provider.dart';
@@ -11,6 +12,7 @@ import 'package:itqan/features/auth/screens/login_screen.dart';
 import 'package:itqan/features/circles/presentation/invitations_screen.dart';
 import 'package:itqan/features/circles/presentation/my_circles_screen.dart';
 import 'package:itqan/features/circles/presentation/my_tasks_screen.dart';
+import 'package:itqan/features/circles/presentation/owner_dashboard_screen.dart';
 import 'package:itqan/features/contributors/screens/hall_of_fame_screen.dart';
 import 'package:itqan/features/fazakkir/presentation/screens/fazakkir_dashboard_screen.dart';
 import 'package:itqan/features/gamification/presentation/screens/leaderboard_screen.dart';
@@ -146,10 +148,11 @@ class _CustomDrawerState extends ConsumerState<CustomDrawer> {
 
   @override
   Widget build(BuildContext context) {
-    final userName = _user?['name'] ?? 'عبد الله';
+    final l10n = context.l10n;
+    final userName = _user?['name'] ?? l10n.drawerDefaultUser;
     final userSubtitle = _user != null
         ? '${_user?['email']}'
-        : 'المستوى 7 • الساعي • 860 نقطة';
+        : l10n.drawerDefaultSubtitle;
 
     return Drawer(
       backgroundColor: ItqanColors.cream,
@@ -242,13 +245,13 @@ class _CustomDrawerState extends ConsumerState<CustomDrawer> {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
               children: [
                 // Section Title 1
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
                   child: Align(
-                    alignment: Alignment.centerRight,
+                    alignment: AlignmentDirectional.centerStart,
                     child: Text(
-                      'الملاحة الرئيسية',
-                      style: TextStyle(
+                      l10n.drawerMainNav,
+                      style: const TextStyle(
                         fontFamily: 'Tajawal',
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -261,176 +264,184 @@ class _CustomDrawerState extends ConsumerState<CustomDrawer> {
                 const SizedBox(height: 4),
 
                 _buildDrawerCard(
-                  title: 'الرئيسية',
-                  subtitle: 'لوحة المتابعة اليومية',
+                  title: l10n.navHome,
+                  subtitle: l10n.drawerHomeSub,
                   icon: Icons.home_rounded,
                   iconBg: const Color(0xFFECFDF5),
                   iconColor: const Color(0xFF059669),
                   onTap: () => Navigator.pop(context),
                 ),
                 _buildDrawerCard(
-                  title: 'تصوير الشاشة',
-                  subtitle: 'لقطة كاملة للصفحة 📸',
+                  title: l10n.drawerScreenshotTitle,
+                  subtitle: l10n.drawerScreenshotSub,
                   icon: Icons.camera_alt_rounded,
                   iconBg: const Color(0xFFFEF3C7),
                   iconColor: const Color(0xFFD97706),
                   onTap: () => _open(const ShareCardGeneratorScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'دوائري',
-                  subtitle: 'حلقات العائلة والأصدقاء',
+                  title: l10n.drawerCirclesTitle,
+                  subtitle: l10n.drawerCirclesSub,
                   icon: Icons.diversity_3_rounded,
                   iconBg: const Color(0xFFFEF3C7),
                   iconColor: const Color(0xFFD97706),
                   onTap: () => _open(const MyCirclesScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'مهامي في الدوائر',
-                  subtitle: '4 من 9 مهام منجزة',
+                  title: 'لوحة الدوائر',
+                  subtitle: 'إدارة الدوائر التي تقودها',
+                  icon: Icons.admin_panel_settings_rounded,
+                  iconBg: const Color(0xFFFFE8E8),
+                  iconColor: const Color(0xFFB45309),
+                  onTap: () => _open(const OwnerDashboardScreen()),
+                ),
+                _buildDrawerCard(
+                  title: l10n.drawerTasksTitle,
+                  subtitle: l10n.drawerTasksSub,
                   icon: Icons.checklist_rounded,
                   iconBg: const Color(0xFFE0F2FE),
                   iconColor: const Color(0xFF0284C7),
                   onTap: () => _open(const MyTasksScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'دعواتي',
-                  subtitle: 'ادعُ أحبابك واكسب الأجر',
+                  title: l10n.drawerInvitationsTitle,
+                  subtitle: l10n.drawerInvitationsSub,
                   icon: Icons.mail_outline_rounded,
                   iconBg: const Color(0xFFECFDF5),
                   iconColor: const Color(0xFF059669),
                   onTap: () => _open(const InvitationsScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'فَذَكِّر',
-                  subtitle: 'تذكير شخصي طازج',
+                  title: l10n.drawerFazakkirTitle,
+                  subtitle: l10n.drawerFazakkirSub,
                   icon: Icons.notifications_active_rounded,
                   iconBg: const Color(0xFFFEF3C7),
                   iconColor: const Color(0xFFD97706),
                   onTap: () => _open(const FazakkirDashboardScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'مساجد قريبة',
-                  subtitle: 'تحديد موقع المساجد وأوقات الصلاة',
+                  title: l10n.nearbyMosquesTitle,
+                  subtitle: l10n.drawerNearbyMosquesSub,
                   icon: Icons.mosque_rounded,
                   iconBg: const Color(0xFFECFDF5),
                   iconColor: const Color(0xFF059669),
                   onTap: () => _open(const NearbyMosquesScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'إشعارات مواقيت الصلاة',
-                  subtitle: 'الأذان وتنبيهات الصلوات الخمس',
+                  title: l10n.drawerPrayerNotifTitle,
+                  subtitle: l10n.drawerPrayerNotifSub,
                   icon: Icons.access_alarms_rounded,
                   iconBg: const Color(0xFFFEF9C3),
                   iconColor: const Color(0xFFCA8A04),
                   onTap: () => _open(const PrayerNotificationsScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'إشعارات النظام والرسائل',
-                  subtitle: 'رسائل فايربيس ومهام الحلقات',
+                  title: l10n.drawerSysNotifTitle,
+                  subtitle: l10n.drawerSysNotifSub,
                   icon: Icons.campaign_rounded,
                   iconBg: const Color(0xFFEEF2FF),
                   iconColor: const Color(0xFF4F46E5),
                   onTap: () => _open(const SystemNotificationsScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'عالم إتقان',
-                  subtitle: 'المهام العشرون • اجمع النقاط',
+                  title: l10n.drawerItqanWorldTitle,
+                  subtitle: l10n.drawerItqanWorldSub,
                   icon: Icons.public_rounded,
                   iconBg: const Color(0xFFECFEFF),
                   iconColor: const Color(0xFF0891B2),
                   onTap: () => _open(const ItqanWorldScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'ملفي وكود الإحالة',
-                  subtitle: 'ITQ-8X4K2 • انسخ وشارك',
+                  title: l10n.drawerProfileRefTitle,
+                  subtitle: l10n.drawerProfileRefSub,
                   icon: Icons.qr_code_rounded,
                   iconBg: const Color(0xFFF1F5F9),
                   iconColor: const Color(0xFF475569),
                   onTap: () => _open(const JourneyProfileScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'بطاقات المشاركة',
-                  subtitle: 'صور دعوية للمشاركة',
+                  title: l10n.drawerShareCardsTitle,
+                  subtitle: l10n.drawerShareCardsSub,
                   icon: Icons.share_rounded,
                   iconBg: const Color(0xFFFEF3C7),
                   iconColor: const Color(0xFFD97706),
                   onTap: () => _open(const ShareCardGeneratorScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'العشرة الأوائل',
-                  subtitle: 'لوحة المتصدرين هذا الأسبوع',
+                  title: l10n.drawerTopTenTitle,
+                  subtitle: l10n.drawerTopTenSub,
                   icon: Icons.emoji_events_rounded,
                   iconBg: const Color(0xFFFEF9C3),
                   iconColor: const Color(0xFFCA8A04),
                   onTap: () => _open(const LeaderboardScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'الأوسمة والإنجازات',
-                  subtitle: '12 وساماً بانتظارك',
+                  title: l10n.drawerBadgesTitle,
+                  subtitle: l10n.drawerBadgesSub,
                   icon: Icons.military_tech_rounded,
                   iconBg: const Color(0xFFECFDF5),
                   iconColor: const Color(0xFF059669),
                   onTap: () => _open(const JourneyAchievementsScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'الإعدادات',
-                  subtitle: 'تنبيهات وموقع وثيم',
+                  title: l10n.settingsTitle,
+                  subtitle: l10n.drawerSettingsSub,
                   icon: Icons.tune_rounded,
                   iconBg: const Color(0xFFF1F5F9),
                   iconColor: const Color(0xFF475569),
                   onTap: () => _open(const SettingsScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'اللغة',
-                  subtitle: 'العربية • English',
+                  title: l10n.settingsLanguage,
+                  subtitle: l10n.drawerLanguageSub,
                   icon: Icons.translate_rounded,
                   iconBg: const Color(0xFFFEF3C7),
                   iconColor: const Color(0xFFD97706),
                   onTap: _selectLanguage,
                 ),
                 _buildDrawerCard(
-                  title: 'المساعد الذكي',
-                  subtitle: 'اسأل عن العبادات والفقه',
+                  title: l10n.aiChatTitle,
+                  subtitle: l10n.drawerAiSub,
                   icon: Icons.smart_toy_rounded,
                   iconBg: const Color(0xFFF0FDFA),
                   iconColor: const Color(0xFF0D9488),
                   onTap: () => _open(const AiChatScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'وثيقة المساعد',
-                  subtitle: 'دليل التغييرات 📄',
+                  title: l10n.drawerHelpDocTitle,
+                  subtitle: l10n.drawerHelpDocSub,
                   icon: Icons.description_rounded,
                   iconBg: const Color(0xFFFEF9C3),
                   iconColor: const Color(0xFFB45309),
                   onTap: () => _open(const AiChatScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'وضع الأطفال',
-                  subtitle: 'قصص وأذكار مبسطة',
+                  title: l10n.drawerKidsTitle,
+                  subtitle: l10n.drawerKidsSub,
                   icon: Icons.child_care_rounded,
                   iconBg: const Color(0xFFECFDF5),
                   iconColor: const Color(0xFF059669),
                   onTap: () => _open(const KidsModeScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'الصدقة الجارية',
-                  subtitle: 'سقيا وكفالة ووقف',
+                  title: l10n.drawerWaqfTitle,
+                  subtitle: l10n.drawerWaqfSub,
                   icon: Icons.volunteer_activism_rounded,
                   iconBg: const Color(0xFFFEF9C3),
                   iconColor: const Color(0xFFCA8A04),
                   onTap: () => _open(const WaqfScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'شكراً لمساهمينا',
-                  subtitle: 'صنّاع الخير معنا',
+                  title: l10n.drawerContributorsTitle,
+                  subtitle: l10n.drawerContributorsSub,
                   icon: Icons.favorite_rounded,
                   iconBg: const Color(0xFFECFDF5),
                   iconColor: const Color(0xFF059669),
                   onTap: () => _open(const HallOfFameScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'من نحن',
-                  subtitle: 'رؤيتنا وإصدار التطبيق',
+                  title: l10n.aboutWhoWeAre,
+                  subtitle: l10n.drawerAboutSub,
                   icon: Icons.info_outline_rounded,
                   iconBg: const Color(0xFFECFDF5),
                   iconColor: const Color(0xFF059669),
@@ -440,13 +451,13 @@ class _CustomDrawerState extends ConsumerState<CustomDrawer> {
                 const SizedBox(height: 12),
 
                 // Section Title 2
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
                   child: Align(
-                    alignment: Alignment.centerRight,
+                    alignment: AlignmentDirectional.centerStart,
                     child: Text(
-                      'الحساب',
-                      style: TextStyle(
+                      l10n.drawerAccountSection,
+                      style: const TextStyle(
                         fontFamily: 'Tajawal',
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -460,10 +471,10 @@ class _CustomDrawerState extends ConsumerState<CustomDrawer> {
 
                 // Profile Card
                 _buildDrawerCard(
-                  title: 'الملف الشخصي',
+                  title: l10n.settingsProfile,
                   subtitle: _user != null
-                      ? '$userName • مكة المكرمة'
-                      : 'زائر إتقان • انقر للتسجيل',
+                      ? l10n.drawerUserLocationSub(userName)
+                      : l10n.drawerGuestSub,
                   icon: Icons.person_rounded,
                   iconBg: const Color(0xFFECFDF5),
                   iconColor: const Color(0xFF059669),
@@ -506,8 +517,8 @@ class _CustomDrawerState extends ConsumerState<CustomDrawer> {
                             children: [
                               Text(
                                 _user == null
-                                    ? 'تسجيل الدخول'
-                                    : 'تسجيل الخروج',
+                                    ? l10n.loginSignIn
+                                    : l10n.drawerLogout,
                                 style: const TextStyle(
                                   fontFamily: 'Tajawal',
                                   fontSize: 14,
@@ -518,8 +529,8 @@ class _CustomDrawerState extends ConsumerState<CustomDrawer> {
                               const SizedBox(height: 2),
                               Text(
                                 _user == null
-                                    ? 'احفظ وردك وتابع مهامك'
-                                    : 'نراكم على خير',
+                                    ? l10n.drawerLoginHint
+                                    : l10n.drawerLogoutHint,
                                 style: const TextStyle(
                                   fontFamily: 'Tajawal',
                                   fontSize: 11,
@@ -551,10 +562,10 @@ class _CustomDrawerState extends ConsumerState<CustomDrawer> {
                 const SizedBox(height: 14),
 
                 // Footer
-                const Center(
+                Center(
                   child: Text(
-                    'إتقان • رفيق الحياة الإسلامية v2.5 🕌',
-                    style: TextStyle(
+                    l10n.drawerFooterVersion,
+                    style: const TextStyle(
                       fontFamily: 'Tajawal',
                       fontSize: 11,
                       color: ItqanColors.muted,

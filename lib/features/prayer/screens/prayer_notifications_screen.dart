@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import '../../../core/theme/colors.dart';
-import '../../../core/notification/notification_service.dart';
+import 'package:just_audio/just_audio.dart';
 
-/// صفحة إشعارات مواقيت الصلاة المخصصة
-/// تتيح تفعيل الأذان والتنبيهات المسبقة لكل صلاة واختبار الإشعارات
+import '../services/prayer_times_service.dart';
+
 class PrayerNotificationsScreen extends StatefulWidget {
   const PrayerNotificationsScreen({super.key});
 
@@ -12,252 +11,174 @@ class PrayerNotificationsScreen extends StatefulWidget {
 }
 
 class _PrayerNotificationsScreenState extends State<PrayerNotificationsScreen> {
-  bool _allPrayersEnabled = true;
-  bool _prePrayerReminder = true;
-  bool _playAzanSound = true;
+  final AudioPlayer _player = AudioPlayer();
+  int _method = 0;
+  int _madhab = 0;
+  String _soundMode = 'short';
+  final List<bool> _enabled = List<bool>.filled(5, true);
+  (double?, double?) _coordinates = (null, null);
+  bool _loading = true;
+  bool _busy = false;
 
-  final Map<String, bool> _prayerToggles = {
-    'الفجر': true,
-    'الظهر': true,
-    'العصر': true,
-    'المغرب': true,
-    'العشاء': true,
-  };
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
 
-  bool _isTesting = false;
+  Future<void> _load() async {
+    final values = await Future.wait<Object>([
+      PrayerTimesService.calculationMethod(),
+      PrayerTimesService.asrMadhab(),
+      PrayerTimesService.soundMode(),
+      PrayerTimesService.savedCoordinates(),
+      ...List.generate(5, PrayerTimesService.prayerEnabled),
+    ]);
+    if (!mounted) return;
+    setState(() {
+      _method = values[0] as int;
+      _madhab = values[1] as int;
+      _soundMode = values[2] as String;
+      _coordinates = values[3] as (double?, double?);
+      for (var i = 0; i < 5; i++) {
+        _enabled[i] = values[4 + i] as bool;
+      }
+      _loading = false;
+    });
+  }
 
-  Future<void> _testPrayerNotification() async {
-    setState(() => _isTesting = true);
+  Future<void> _saveAndReschedule() async {
     try {
-      await NotificationService().showSystemNotification(
-        id: 1001,
-        title: '🕌 حان الآن وقت أذان المغرب',
-        body: 'الله أكبر الله أكبر.. حيّ على الصلاة حيّ على الفلاح',
-      );
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('تم إرسال إشعار تجريبي لمواقيت الصلاة بنجاح'),
-          backgroundColor: ItqanColors.emerald,
-        ),
-      );
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('تعذر إرسال الإشعار: $e'),
-          backgroundColor: ItqanColors.roseGold,
-        ),
-      );
-    } finally {
-      if (mounted) setState(() => _isTesting = false);
+      await PrayerTimesService.saveCalculationSettings(method: _method, madhab: _madhab);
+      await PrayerTimesService.setSoundMode(_soundMode);
+      await PrayerTimesService.scheduleUpcomingNotifications();
+      _message('حُفظت الإعدادات وأُعيدت جدولة التنبيهات محلياً.');
+    } catch (error) {
+      _message(error.toString().replaceFirst('Bad state: ', ''));
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: ItqanColors.cream,
-        appBar: AppBar(
-          backgroundColor: const Color(0xFF064E3B),
-          foregroundColor: Colors.white,
-          elevation: 0,
-          title: const Row(
-            children: [
-              Icon(Icons.access_alarms_rounded, size: 24, color: Color(0xFFFBBF24)),
-              SizedBox(width: 10),
-              Text(
-                'إشعارات مواقيت الصلاة',
-                style: TextStyle(
-                  fontFamily: 'Tajawal',
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-        ),
-        body: ListView(
-          padding: const EdgeInsets.all(18),
-          children: [
-            // بطاقة التنبيه العام
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFFE5E7EB)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.04),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  SwitchListTile.adaptive(
-                    value: _allPrayersEnabled,
-                    activeTrackColor: const Color(0xFF064E3B),
-                    title: const Text(
-                      'تفعيل تنبيهات الصلاة',
-                      style: TextStyle(
-                        fontFamily: 'Tajawal',
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
-                      ),
-                    ),
-                    subtitle: const Text(
-                      'تشغيل التنبيهات والأذان عند حلول وقت الصلاة',
-                      style: TextStyle(fontFamily: 'Tajawal', fontSize: 13),
-                    ),
-                    onChanged: (val) {
-                      setState(() {
-                        _allPrayersEnabled = val;
-                      });
-                    },
-                  ),
-                  const Divider(),
-                  SwitchListTile.adaptive(
-                    value: _prePrayerReminder,
-                    activeTrackColor: const Color(0xFF064E3B),
-                    title: const Text(
-                      'تذكير مسبق بـ 15 دقيقة',
-                      style: TextStyle(
-                        fontFamily: 'Tajawal',
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                      ),
-                    ),
-                    subtitle: const Text(
-                      'إشعار خفيف للاستعداد والوضوء قبل دخول الوقت',
-                      style: TextStyle(fontFamily: 'Tajawal', fontSize: 12),
-                    ),
-                    onChanged: (val) {
-                      setState(() {
-                        _prePrayerReminder = val;
-                      });
-                    },
-                  ),
-                  const Divider(),
-                  SwitchListTile.adaptive(
-                    value: _playAzanSound,
-                    activeTrackColor: const Color(0xFF064E3B),
-                    title: const Text(
-                      'تشغيل صوت الأذان',
-                      style: TextStyle(
-                        fontFamily: 'Tajawal',
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                      ),
-                    ),
-                    subtitle: const Text(
-                      'سماع صوت الأذان كاملاً عند دخول وقت الفريضة',
-                      style: TextStyle(fontFamily: 'Tajawal', fontSize: 12),
-                    ),
-                    onChanged: (val) {
-                      setState(() {
-                        _playAzanSound = val;
-                      });
-                    },
-                  ),
-                ],
-              ),
-            ),
+  Future<void> _useGps() async {
+    setState(() => _busy = true);
+    try {
+      await PrayerTimesService.useCurrentLocation();
+      _coordinates = await PrayerTimesService.savedCoordinates();
+      await _saveAndReschedule();
+    } catch (error) {
+      _message(error.toString().replaceFirst('Bad state: ', ''));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
 
-            const SizedBox(height: 20),
-
-            // تخصيص الصلوات الفردية
-            const Text(
-              'تخصيص الصلوات الخمس',
-              style: TextStyle(
-                fontFamily: 'Tajawal',
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: ItqanColors.ink,
-              ),
-            ),
-            const SizedBox(height: 10),
-
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFFE5E7EB)),
-              ),
-              child: Column(
-                children: _prayerToggles.entries.map((entry) {
-                  return Column(
-                    children: [
-                      SwitchListTile.adaptive(
-                        value: entry.value && _allPrayersEnabled,
-                        activeTrackColor: const Color(0xFF064E3B),
-                        title: Text(
-                          'صلاة ${entry.key}',
-                          style: const TextStyle(
-                            fontFamily: 'Tajawal',
-                            fontWeight: FontWeight.w700,
-                            fontSize: 15,
-                          ),
-                        ),
-                        secondary: Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF064E3B).withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: const Icon(
-                            Icons.nights_stay_rounded,
-                            color: Color(0xFF064E3B),
-                            size: 20,
-                          ),
-                        ),
-                        onChanged: _allPrayersEnabled
-                            ? (val) {
-                                setState(() {
-                                  _prayerToggles[entry.key] = val;
-                                });
-                              }
-                            : null,
-                      ),
-                      if (entry.key != 'العشاء') const Divider(height: 1),
-                    ],
-                  );
-                }).toList(),
-              ),
-            ),
-
-            const SizedBox(height: 24),
-
-            // زر اختبار الإشعار
-            SizedBox(
-              height: 52,
-              child: ElevatedButton.icon(
-                onPressed: _isTesting ? null : _testPrayerNotification,
-                icon: const Icon(Icons.notifications_active_rounded),
-                label: Text(
-                  _isTesting ? 'جارٍ الإرسال...' : 'تجربة إشعار الأذان الآن',
-                  style: const TextStyle(
-                    fontFamily: 'Tajawal',
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF064E3B),
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-              ),
-            ),
+  Future<void> _chooseCoordinates() async {
+    final latController = TextEditingController(text: _coordinates.$1?.toString() ?? '');
+    final lonController = TextEditingController(text: _coordinates.$2?.toString() ?? '');
+    final result = await showDialog<(double, double)>(
+      context: context,
+      builder: (dialogContext) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: AlertDialog(
+          title: const Text('إدخال موقع المدينة'),
+          content: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Text('أدخل خط العرض والطول للمدينة (مثال مكة: 21.4225، 39.8262).'),
+            const SizedBox(height: 12),
+            TextField(controller: latController, keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true), decoration: const InputDecoration(labelText: 'خط العرض')),
+            TextField(controller: lonController, keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true), decoration: const InputDecoration(labelText: 'خط الطول')),
+          ]),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('إلغاء')),
+            FilledButton(onPressed: () {
+              final lat = double.tryParse(latController.text.trim());
+              final lon = double.tryParse(lonController.text.trim());
+              if (lat == null || lon == null || lat < -90 || lat > 90 || lon < -180 || lon > 180) return;
+              Navigator.pop(dialogContext, (lat, lon));
+            }, child: const Text('حفظ')),
           ],
         ),
       ),
     );
+    latController.dispose();
+    lonController.dispose();
+    if (result == null) return;
+    await PrayerTimesService.saveCoordinates(result.$1, result.$2);
+    setState(() => _coordinates = result);
+    await _saveAndReschedule();
   }
+
+  Future<void> _testSound() async {
+    try {
+      await _player.stop();
+      await _player.setAsset('assets/audio/adhan.mp3');
+      await _player.play();
+    } catch (error) {
+      _message('تعذر تشغيل ملف الأذان: $error');
+    }
+  }
+
+  void _message(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text), duration: const Duration(seconds: 4)));
+  }
+
+  @override
+  void dispose() {
+    _player.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        appBar: AppBar(title: const Text('الأذان والتنبيهات'), centerTitle: true),
+        body: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : ListView(padding: const EdgeInsets.all(16), children: [
+                _section(colorScheme, 'الموقع والحساب', Icons.location_on_rounded, [
+                  ListTile(contentPadding: EdgeInsets.zero, title: const Text('موقع الحساب'), subtitle: Text(_coordinates.$1 == null ? 'لم يُحدد بعد — اختر GPS أو أدخل الإحداثيات' : '${_coordinates.$1!.toStringAsFixed(4)}, ${_coordinates.$2!.toStringAsFixed(4)}'), leading: const Icon(Icons.place_outlined)),
+                  Wrap(spacing: 8, runSpacing: 8, children: [
+                    OutlinedButton.icon(onPressed: _busy ? null : _useGps, icon: const Icon(Icons.my_location), label: const Text('استخدام موقعي')),
+                    OutlinedButton.icon(onPressed: _chooseCoordinates, icon: const Icon(Icons.edit_location_alt_outlined), label: const Text('مدينة / إحداثيات يدوية')),
+                  ]),
+                  const SizedBox(height: 12),
+                  DropdownButtonFormField<int>(value: _method, decoration: const InputDecoration(labelText: 'طريقة حساب المواقيت'), items: List.generate(PrayerTimesService.methodNames.length, (i) => DropdownMenuItem(value: i, child: Text(PrayerTimesService.methodNames[i]))), onChanged: (value) { if (value != null) setState(() => _method = value); }),
+                  const SizedBox(height: 12),
+                  DropdownButtonFormField<int>(value: _madhab, decoration: const InputDecoration(labelText: 'طريقة حساب العصر'), items: const [DropdownMenuItem(value: 0, child: Text('الشافعي / المالكي / الحنبلي')), DropdownMenuItem(value: 1, child: Text('الحنفي'))], onChanged: (value) { if (value != null) setState(() => _madhab = value); }),
+                ]),
+                const SizedBox(height: 14),
+                _section(colorScheme, 'تنبيهات الصلوات', Icons.notifications_active_outlined, [
+                  for (var i = 0; i < 5; i++) SwitchListTile.adaptive(contentPadding: EdgeInsets.zero, title: Text('صلاة ${PrayerTimesService.prayerLabels[i]}'), subtitle: Text(_enabled[i] ? 'إشعار عند دخول الوقت' : 'متوقف'), value: _enabled[i], onChanged: (value) async { setState(() => _enabled[i] = value); await PrayerTimesService.setPrayerEnabled(i, value); await _saveAndReschedule(); }),
+                ]),
+                const SizedBox(height: 14),
+                _section(colorScheme, 'الصوت', Icons.volume_up_rounded, [
+                  const Text('اختيار نوع التنبيه الصوتي'),
+                  const SizedBox(height: 8),
+                  SegmentedButton<String>(segments: const [ButtonSegment(value: 'short', label: Text('تنبيه قصير'), icon: Icon(Icons.notifications_active_outlined)), ButtonSegment(value: 'full', label: Text('الأذان الكامل'), icon: Icon(Icons.mosque_outlined))], selected: {_soundMode}, onSelectionChanged: (value) { setState(() => _soundMode = value.first); }),
+                  const SizedBox(height: 8),
+                  const Text('الصوت المحلي المتاح: الأذان المرفق بالتطبيق. في الخلفية يعتمد تشغيل الصوت ومدته على نظام التشغيل وإعدادات القناة والصامت؛ لا يمكن ضمان الأذان الكامل على كل جهاز.', style: TextStyle(fontSize: 12)),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(onPressed: _testSound, icon: const Icon(Icons.play_arrow_rounded), label: const Text('تجربة صوت الأذان')),
+                ]),
+                const SizedBox(height: 16),
+                FilledButton.icon(onPressed: _busy ? null : _saveAndReschedule, icon: const Icon(Icons.sync_rounded), label: const Text('حفظ وإعادة جدولة التنبيهات')),
+                const SizedBox(height: 12),
+                Text('تُحسب المواقيت محلياً دون اتصال. تُجدول التنبيهات لستة أيام؛ يتطلب Android إذن الإشعارات والسماح بالتنبيهات الدقيقة، وقد يقيّد توفير الطاقة التنفيذ. بعد تغيير المنطقة الزمنية أو الموقع افتح هذه الصفحة وأعد الجدولة.', style: TextStyle(color: colorScheme.onSurfaceVariant, fontSize: 12, height: 1.5)),
+              ]),
+      ),
+    );
+  }
+
+  Widget _section(ColorScheme scheme, String title, IconData icon, List<Widget> children) => Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [Icon(icon, color: scheme.primary), const SizedBox(width: 8), Text(title, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold))]),
+            const SizedBox(height: 12),
+            ...children,
+          ]),
+        ),
+      );
 }

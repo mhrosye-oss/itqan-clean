@@ -28,7 +28,7 @@ class NotificationService {
     }
 
     const AndroidInitializationSettings initializationSettingsAndroid =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
+        AndroidInitializationSettings('@drawable/ic_notification');
     const InitializationSettings initializationSettings = InitializationSettings(
       android: initializationSettingsAndroid,
     );
@@ -82,13 +82,13 @@ class NotificationService {
           channelDescription: 'إشعارات الأذان وتذكيرات مواقيت الصلوات الخمس',
           importance: Importance.max,
           priority: Priority.high,
+          icon: '@drawable/ic_notification',
           playSound: true,
         ),
       ),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       uiLocalNotificationDateInterpretation:
           UILocalNotificationDateInterpretation.absoluteTime,
-      matchDateTimeComponents: DateTimeComponents.time,
     );
   }
 
@@ -111,6 +111,7 @@ class NotificationService {
           channelDescription: 'إشعارات الحلقات والهمسات وتحديثات التطبيق العامة',
           importance: Importance.high,
           priority: Priority.high,
+          icon: '@drawable/ic_notification',
           playSound: true,
         ),
       ),

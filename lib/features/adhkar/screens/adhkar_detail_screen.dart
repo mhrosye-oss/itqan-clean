@@ -66,7 +66,7 @@ class _AdhkarDetailScreenState extends State<AdhkarDetailScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text('التكرار: ${item['count']}', style: TextStyle(color: theme.textTheme.bodySmall?.color)),
+                            Text('${AppLocalizations.of(context)!.adhkarRepeatCount}: ${item['count']}', style: TextStyle(color: theme.textTheme.bodySmall?.color)),
                             ElevatedButton(
                               style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF1B5E20), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20))),
                               onPressed: () {

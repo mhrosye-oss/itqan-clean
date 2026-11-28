@@ -191,10 +191,11 @@ class _AudioQuranScreenState extends State<AudioQuranScreen> {
         theme.textTheme.bodyLarge?.color ?? theme.colorScheme.onSurface;
     final reciters = _filteredReciters;
 
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('القرآن الصوتي'),
+        title: Text(l10n.audioQuranTitle),
         centerTitle: true,
       ),
       body: Column(
@@ -203,12 +204,11 @@ class _AudioQuranScreenState extends State<AudioQuranScreen> {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
             child: TextField(
               controller: _searchController,
-              textDirection: TextDirection.rtl,
               onChanged: (value) => setState(() => _searchQuery = value),
               decoration: InputDecoration(
-                hintText: 'ابحث عن قارئ',
+                hintText: l10n.audioQuranSearchHint,
                 prefixIcon: IconButton(
-                  tooltip: 'البحث الصوتي',
+                  tooltip: l10n.audioQuranSearchTooltip,
                   onPressed: _showVoiceSearchMessage,
                   icon: const Icon(Icons.mic_none_rounded, color: _green),
                 ),

@@ -7,6 +7,495 @@
   "navSettings": "Pengaturan",
   "homeGreeting": "Assalamu Alaikum",
   "homeSubtitle": "Selamat datang di Itqan",
+  "homeContinueReading": "Lanjutkan Membaca",
+  "homeStartReading": "Mulai dengan Al-Fatihah",
+  "homeContinueBtn": "Lanjutkan →",
+  "homeStartFromBeginning": "Dari awal ١",
+  "homeLastRead": "Terakhir Dibaca",
+  "homePracticeMode": "Latihan",
+  "homeReadMode": "Membaca",
+  "homeListenMode": "Mendengar",
+  "homeProgressMode": "Kemajuan",
+  "quranTitle": "Al-Quran Al-Karim",
+  "quranSurahsTab": "Surah",
+  "quranJuzTab": "Juz",
+  "quranSearchHint": "Cari surah...",
+  "quranAyahCount": "{count} ayat",
+  "@quranAyahCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quranMakki": "Makkiyah",
+  "quranMadani": "Madaniyah",
+  "quranJuzLabel": "Juz {number}",
+  "@quranJuzLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "quranReadBtn": "Baca",
+  "quranPracticeBtn": "Latihan",
+  "mushafPage": "Halaman {page}",
+  "@mushafPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafJuz": "Juz {number}",
+  "@mushafJuz": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "mushafBookmarkSaved": "Penanda tersimpan ✓",
+  "mushafBookmarkRemoved": "Penanda dihapus",
+  "mushafJumpToPage": "Ke halaman",
+  "mushafJumpConfirm": "Pergi",
+  "mushafJumpCancel": "Batal",
+  "mushafTranslationToggle": "Terjemahan",
+  "mushafTajweedToggle": "Tajwid",
+  "recitationTitle": "Tilawah",
+  "recitationListenFirst": "Dengarkan Dulu",
+  "recitationRecord": "Rekam",
+  "recitationStop": "Berhenti",
+  "recitationRetry": "Coba Lagi",
+  "expected_text_label": "Teks yang Diharapkan",
+  "retry_button": "Coba Lagi",
+  "save_progress_button": "Simpan Kemajuan",
+  "progress_saved_message": "Kemajuan tersimpan",
+  "transcript_label": "Transkrip",
+  "recitationNextAyah": "Ayat Selanjutnya →",
+  "recitationRecording": "Merekam",
+  "recitationProcessing": "Menganalisis...",
+  "recitationNextAyahLabel": "Ayat Selanjutnya",
+  "recitationLastAyah": "Ini ayat terakhir",
+  "resultsTitle": "Hasil",
+  "resultsOverallScore": "Skor Keseluruhan",
+  "resultsWordAccuracy": "Akurasi Kata",
+  "resultsLetterAccuracy": "Akurasi Huruf",
+  "resultsTajweed": "Tajwid",
+  "resultsFluency": "Kelancaran",
+  "resultsExcellent": "Luar biasa! Masyaa Allah",
+  "resultsGood": "Kemajuan bagus! Terus semangat",
+  "resultsNeedsWork": "Mari kita tingkatkan bersama",
+  "resultsMistakeCards": "Kesalahan",
+  "resultsHearCorrect": "Dengar yang benar",
+  "resultsMyAudio": "Rekaman saya",
+  "progressTitle": "Kemajuan",
+  "progressWeeklySummary": "Minggu Ini",
+  "progressSessions": "sesi",
+  "progressMinutes": "menit",
+  "progressAvgScore": "Skor rata-rata",
+  "progressStreak": "Beruntun {days} hari",
+  "@progressStreak": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "progressActivity": "Aktivitas",
+  "progressSurahsMastery": "Penguasaan Surah",
+  "progressFocusAreas": "Area Peningkatan",
+  "progressNoData": "Mulai tilawah untuk melihat kemajuan Anda",
+  "progressTajweedMastery": "Penguasaan Tajwid",
+  "teacher_home_title": "Guru Al-Quran Pintar",
+  "settingsTitle": "Pengaturan",
+  "settingsProfile": "Profil",
+  "settingsName": "Nama",
+  "settingsLevel": "Tingkat Tilawah",
+  "settingsLevelBeginner": "Pemula",
+  "settingsLevelIntermediate": "Menengah",
+  "settingsLevelAdvanced": "Lanjutan",
+  "settingsDailyGoal": "Target Harian",
+  "settingsQuranDisplay": "Tampilan Al-Quran",
+  "settingsScript": "Jenis Tulisan",
+  "settingsFontSize": "Ukuran Font",
+  "settingsTajweedColors": "Warna Tajwid",
+  "settingsTranslationLanguage": "Bahasa Terjemahan",
+  "settingsAudio": "Audio",
+  "settingsQari": "Qari",
+  "settingsPlaybackSpeed": "Kecepatan Putar",
+  "settingsScoring": "Penilaian",
+  "settingsDifficulty": "Tingkat Kesulitan",
+  "settingsApp": "Aplikasi",
+  "settingsTheme": "Tema",
   "settingsLanguage": "Bahasa",
-  "settingsTitle": "Pengaturan"
+  "settingsNotifications": "Notifikasi",
+  "settingsAbout": "Tentang",
+  "settingsVersion": "Versi",
+  "settingsOpenSource": "Sumber Terbuka — Lisensi MIT",
+  "settingsCredits": "Data: quran.com • EveryAyah.com",
+  "settingsBookmarks": "Penanda",
+  "settingsSaveLanguageError": "Bahasa tidak dapat disimpan",
+  "settingsLangArabic": "Arab",
+  "settingsLangEnglish": "Inggris",
+  "settingsLangFrench": "Prancis",
+  "settingsLangTurkish": "Turki",
+  "settingsLangUrdu": "Urdu",
+  "settingsLangBengali": "Bengali",
+  "settingsLangHindi": "Hindi",
+  "settingsLangSpanish": "Spanyol",
+  "settingsLangIndonesian": "Indonesia",
+  "settingsLangUzbek": "Uzbek",
+  "bookmarksTitle": "Penanda",
+  "bookmarksEmpty": "Belum ada penanda",
+  "bookmarksEmptyHint": "Ketuk ⊕ saat membaca untuk menyimpan posisi Anda",
+  "bookmarksPageLabel": "Halaman {page}",
+  "@bookmarksPageLabel": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "timeJustNow": "baru saja",
+  "timeMinutesAgo": "{minutes} menit lalu",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "{hours} jam lalu",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "timeYesterday": "kemarin",
+  "timeDaysAgo": "{days} hari lalu",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "errorLoadFailed": "Gagal memuat",
+  "errorRetry": "Coba Lagi",
+  "errorNoInternet": "Tidak ada koneksi internet",
+  "onboardingWelcomeTitle": "Selamat Datang di Itqan",
+  "onboardingWelcomeSubtitle": "Sempurnakan bacaan Al-Quran Anda",
+  "onboardingLevelTitle": "Apa level Anda?",
+  "onboardingLevelBeginner": "Pemula — Sedang belajar membaca",
+  "onboardingLevelIntermediate": "Menengah — Ingin memperbaiki tajwid",
+  "onboardingLevelAdvanced": "Lanjutan — Ingin menyempurnakan tilawah",
+  "onboardingGoalTitle": "Berapa menit per hari?",
+  "onboardingStartBtn": "Mulai dengan Al-Fatihah",
+  "onboardingContinue": "Lanjutkan",
+  "wordDetailClose": "Tutup",
+  "wordDetailYouSaid": "Yang Anda ucapkan",
+  "wordDetailCorrect": "Yang benar",
+  "wordDetailTajweedRule": "Aturan Tajwid",
+  "wordDetailPracticeAyah": "Latih ayat ini",
+  "aboutTitle": "Tentang Aplikasi",
+  "aboutWhoWeAre": "Tentang Kami",
+  "aboutContact": "Kontak",
+  "aboutWhatsapp": "WhatsApp",
+  "aboutEmail": "Email",
+  "adhkarMorning": "Dzikir Pagi",
+  "adhkarEvening": "Dzikir Sore",
+  "adhkarSleep": "Dzikir Tidur",
+  "adhkarRepeatCount": "Jumlah pengulangan",
+  "duasTitle": "Doa-doa",
+  "duasCopied": "Doa disalin",
+  "smartAdhkarTitle": "Dzikir Pintar",
+  "aiChatTitle": "Asisten AI",
+  "aiChatHint": "Tulis pertanyaan Anda...",
+  "aiChatSend": "Kirim",
+  "audioQuranTitle": "Quran Audio",
+  "audioQuranSearchHint": "Cari surah...",
+  "audioQuranSearchTooltip": "Cari",
+  "loginEmail": "Email",
+  "loginPassword": "Kata Sandi",
+  "loginSignIn": "Masuk",
+  "loginOr": "atau",
+  "registerTitle": "Buat Akun",
+  "registerFullName": "Nama Lengkap",
+  "registerEmail": "Email",
+  "registerPhone": "Nomor Telepon",
+  "registerPassword": "Kata Sandi",
+  "registerReferralCode": "Kode Referral",
+  "registerValidation": "Silakan lengkapi semua kolom",
+  "registerGoogleError": "Gagal masuk dengan Google",
+  "registerError": "Gagal membuat akun",
+  "registerNotifError": "Gagal mengaktifkan notifikasi",
+  "prayerTimesTitle": "Waktu Sholat",
+  "prayerFajr": "Subuh",
+  "prayerDhuhr": "Dzuhur",
+  "prayerAsr": "Ashar",
+  "prayerMaghrib": "Maghrib",
+  "prayerIsha": "Isya",
+  "prayerSunrise": "Terbit",
+  "qiblaTitle": "Kiblat",
+  "qiblaDirection": "Arah Kiblat",
+  "qiblaLoading": "Menentukan arah...",
+  "qiblaError": "Tidak dapat menentukan arah kiblat",
+  "nearbyMosquesTitle": "Masjid Terdekat",
+  "nearbyMosquesLoading": "Mencari masjid...",
+  "nearbyMosquesError": "Gagal memuat masjid",
+  "nearbyMosquesEmpty": "Tidak ada masjid terdekat",
+  "hijriCalendarTitle": "Kalender Hijriyah",
+  "tasbihTitle": "Tasbih",
+  "tasbihReset": "Reset",
+  "tasbihResetConfirm": "Apakah Anda ingin mereset penghitung?",
+  "tasbihResetYes": "Ya",
+  "tasbihResetCancel": "Batal",
+  "tafsirTitle": "Tafsir",
+  "tafsirNoSurahs": "Tidak ada surah",
+  "tafsirNoAyahs": "Tidak ada ayat",
+  "tafsirRetry": "Coba Lagi",
+  "zakatTitle": "Kalkulator Zakat",
+  "zakatCurrency": "Mata Uang",
+  "zakatWaterMethod": "Metode Irigasi",
+  "zakatRain": "Air hujan",
+  "zakatCost": "Biaya",
+  "waqfTitle": "Wakaf",
+  "waqfSubtitle": "Donasi Wakaf",
+  "waqfStats": "Statistik Wakaf",
+  "sacredPlacesTitle": "Tempat Suci",
+  "sacredPlacesComingSoon": "Segera hadir...",
+  "tajweedLessonsTitle": "Pelajaran Tajwid",
+  "tajweedMushafTooltip": "Buka Mushaf",
+  "hadithadTitle": "Hadits Nabi",
+  "loginSessionExpired": "Sesi Anda telah berakhir. Silakan masuk kembali.",
+  "loginRestoreCredentialsError": "Tidak dapat memulihkan data masuk tersimpan.",
+  "loginEnterEmailPassword": "Masukkan email dan kata sandi Anda.",
+  "loginGoogleFailed": "Gagal masuk dengan Google: {message}",
+  "@loginGoogleFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "loginGoogleSuccess": "Berhasil masuk dengan Google.",
+  "loginGoogleError": "Terjadi kesalahan saat masuk dengan Google: {error}",
+  "@loginGoogleError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loginNotifDisabled": "Tidak dapat mengaktifkan notifikasi perangkat.",
+  "loginNotifError": "Tidak dapat mendaftarkan perangkat ini untuk notifikasi: {error}",
+  "@loginNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "loginSubtitle": "Sempurnakan bacaan Al-Quran Anda",
+  "loginTitle": "Masuk",
+  "loginRememberMe": "Ingat saya",
+  "loginCreateAccount": "Buat akun",
+  "loginContinueAsGuest": "Lanjutkan sebagai tamu",
+  "navPrayer": "Salat",
+  "navTasbih": "Tasbih",
+  "navMore": "Lainnya",
+  "prayerBannerLive": "Langsung",
+  "prayerBannerRemaining": "Tersisa menuju Azan {time}",
+  "@prayerBannerRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "unitSecond": "Detik",
+  "unitMinute": "Menit",
+  "unitHour": "Jam",
+  "prayerBannerTimetable": "Jadwal",
+  "prayerBannerListenAdhan": "Dengar Azan",
+  "prayerBannerStopAdhan": "Hentikan Azan",
+  "prayerBannerAdhanError": "Gagal memutar Azan: {error}",
+  "@prayerBannerAdhanError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "homeDailySpace": "Ruang Harian Anda",
+  "homeViewAll": "Lihat semua",
+  "homeAllServices": "Semua Layanan Islami",
+  "homeServicesCount": "{count} layanan",
+  "@homeServicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSearchServicesHint": "Cari layanan, surah, atau zikir...",
+  "homeNoMatchingServices": "Tidak ada layanan yang cocok dengan pencarian Anda",
+  "homeFooterMotivation": "Langkah kecil setiap hari memberi dampak besar",
+  "homeDailyWirdTag": "Wirid Harian",
+  "homeSampleSurah": "Surah Al-Kahfi",
+  "homeSamplePageProgress": "Halaman 293 dari 604 • Hizb 30",
+  "homeContinueReadingShort": "Lanjutkan membaca",
+  "homeQuranTeacherTitle": "Guru Al-Qur'an",
+  "homeQuranTeacherSub": "Hafal, setor & murojaah",
+  "homeTasbihSubSample": "Subhanallah 33/100",
+  "homeAdhkarEveningSub": "2 dari 5 selesai",
+  "homeDuaOfDay": "Doa Hari Ini",
+  "homeDuaOfDaySub": "Doa kemudahan dan kelapangan",
+  "homeEveningAdhkarFortress": "Benteng harian & ketenangan",
+  "svcPrayerSub": "Jadwal azan dan salat",
+  "svcMushafTitle": "Mushaf Al-Qur'an",
+  "svcMushafSub": "Baca & tadaburi ayat",
+  "svcQiblaSub": "Penentu arah kiblat akurat",
+  "svcTasbihSub": "Penghitung tasbih & istigfar",
+  "svcAdhkarTitle": "Zikir & Doa",
+  "svcAdhkarSub": "Pagi, petang & doa",
+  "svcHadithTitle": "Hadis Hari Ini",
+  "svcHadithSub": "Hadis-hadis Nabi",
+  "svcZakatSub": "Hitung zakat harta",
+  "svcCalendarSub": "Hari besar & ayyamul bidh",
+  "svcPrayerScheduleTitle": "Jadwal Salat Bulanan",
+  "svcPrayerScheduleSub": "Jadwal waktu bulanan",
+  "svcNearbyMosquesSub": "Temukan masjid terdekat",
+  "svcFastingTitle": "Puasa",
+  "svcFastingSub": "Imsak, buka & pengingat",
+  "svcHajjTitle": "Haji & Umrah",
+  "svcHajjSub": "Langkah & manasik",
+  "svcRuqyahTitle": "Perlindungan & Ruqyah",
+  "svcRuqyahSub": "Zikir dan doa perlindungan",
+  "svcAsmaTitle": "Asmaul Husna",
+  "svcAsmaSub": "99 Nama & maknanya",
+  "svcSeerahTitle": "Sirah Nabawiyah",
+  "svcSeerahSub": "Kisah perjalanan Nabi",
+  "svcPrayerGuideTitle": "Belajar Salat",
+  "svcPrayerGuideSub": "Langkah demi langkah",
+  "svcWaqfTitle": "Sedekah & Wakaf",
+  "svcWaqfSub": "Pintu kebaikan & berbagi",
+  "svcAudioSub": "Tilawah para qari",
+  "svcDuasTitle": "Doa Pilihan",
+  "svcDuasSub": "Doa ma'tsur & lengkap",
+  "svcSettingsSub": "Sesuaikan aplikasi",
+  "svcScreenshotTitle": "Kartu Bagikan 📸",
+  "svcScreenshotSub": "Bagikan kartu & ayat",
+  "svcAiDocTitle": "Panduan Asisten 📄",
+  "svcAiDocSub": "Panduan & layanan AI",
+  "settingsThemeLight": "Terang",
+  "settingsPrayerNotifError": "Gagal mengatur notifikasi salat: {error}",
+  "@settingsPrayerNotifError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsViewSourceGithub": "Lihat kode sumber di GitHub",
+  "drawerDefaultUser": "Abdullah",
+  "drawerDefaultSubtitle": "Level 7 • Pencari • 860 poin",
+  "drawerMainNav": "Navigasi Utama",
+  "drawerHomeSub": "Dasbor harian",
+  "drawerScreenshotTitle": "Tangkapan Layar",
+  "drawerScreenshotSub": "Cuplikan halaman penuh 📸",
+  "drawerCirclesTitle": "Lingkaran Saya",
+  "drawerCirclesSub": "Lingkaran keluarga & teman",
+  "drawerTasksTitle": "Tugas Lingkaran Saya",
+  "drawerTasksSub": "4 dari 9 tugas selesai",
+  "drawerInvitationsTitle": "Undangan Saya",
+  "drawerInvitationsSub": "Ajak orang tercinta & raih pahala",
+  "drawerFazakkirTitle": "Fazakkir",
+  "drawerFazakkirSub": "Pengingat pribadi cerdas",
+  "drawerNearbyMosquesSub": "Lokasi masjid & waktu salat",
+  "drawerPrayerNotifTitle": "Notifikasi Waktu Salat",
+  "drawerPrayerNotifSub": "Azan & pengingat 5 salat",
+  "drawerSysNotifTitle": "Notifikasi Sistem & Pesan",
+  "drawerSysNotifSub": "Pesan sistem & tugas lingkaran",
+  "drawerItqanWorldTitle": "Dunia Itqan",
+  "drawerItqanWorldSub": "20 Misi • Kumpulkan poin",
+  "drawerProfileRefTitle": "Profil & Kode Referral",
+  "drawerProfileRefSub": "ITQ-8X4K2 • Salin & bagikan",
+  "drawerShareCardsTitle": "Kartu Bagikan",
+  "drawerShareCardsSub": "Gambar dakwah untuk dibagikan",
+  "drawerTopTenTitle": "10 Besar Peringkat",
+  "drawerTopTenSub": "Papan peringkat minggu ini",
+  "drawerBadgesTitle": "Lencana & Pencapaian",
+  "drawerBadgesSub": "12 lencana menanti Anda",
+  "drawerSettingsSub": "Notifikasi, lokasi & tema",
+  "drawerLanguageSub": "10 bahasa didukung",
+  "drawerAiSub": "Tanya tentang ibadah & fikih",
+  "drawerHelpDocTitle": "Dokumen Asisten",
+  "drawerHelpDocSub": "Panduan & catatan 📄",
+  "drawerKidsTitle": "Mode Anak",
+  "drawerKidsSub": "Kisah & zikir sederhana",
+  "drawerWaqfTitle": "Sedekah Jariyah",
+  "drawerWaqfSub": "Air, santunan & wakaf",
+  "drawerContributorsTitle": "Terima Kasih Kontributor",
+  "drawerContributorsSub": "Penggerak kebaikan bersama",
+  "drawerAboutSub": "Visi kami & versi aplikasi",
+  "drawerAccountSection": "Akun",
+  "drawerUserLocationSub": "{name} • Makkah",
+  "@drawerUserLocationSub": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerGuestSub": "Tamu Itqan • Ketuk untuk masuk",
+  "drawerLogout": "Keluar",
+  "drawerLoginHint": "Simpan wirid & pantau tugas",
+  "drawerLogoutHint": "Sampai jumpa",
+  "drawerFooterVersion": "Itqan • Sahabat Hidup Islami v2.5 🕌",
+  "svcUmrahTitle": "Umrah",
+  "svcUmrahSub": "Manasik, penghitung & doa",
+  "svcInheritanceTitle": "Waris",
+  "svcInheritanceSub": "Hitung warisan & ahli waris",
+  "smartAdhkarTraveler": "Musafir",
+  "smartAdhkarTravelerDesc": "Doa & zikir bepergian",
+  "smartAdhkarSick": "Sakit",
+  "smartAdhkarSickDesc": "Doa kesembuhan & penyakit",
+  "smartAdhkarRain": "Hujan",
+  "smartAdhkarRainDesc": "Zikir hujan & guntur",
+  "smartAdhkarMosque": "Di Masjid",
+  "smartAdhkarMosqueDesc": "Doa masuk & keluar masjid",
+  "smartAdhkarHome": "Di Rumah",
+  "smartAdhkarHomeDesc": "Zikir masuk & keluar rumah",
+  "smartAdhkarSadness": "Sedih atau Gelisah",
+  "smartAdhkarSadnessDesc": "Doa penghilang duka & gelisah",
+  "smartAdhkarHeaderDesc": "Pilih situasi atau lokasi Anda, dan kami akan tampilkan zikir serta doa yang sesuai.",
+  "zakatTabMoney": "Harta",
+  "zakatTabCrops": "Pertanian",
+  "zakatTabMinerals": "Barang Tambang",
+  "zakatTabLivestock": "Ternak",
+  "zakatSelectCurrency": "Pilih mata uang (Bawaan: Rial Yaman)",
+  "waqfYouMakeDiff": "Anda membuat perubahan",
+  "waqfEveryPage": "Setiap halaman yang dibaca dan setiap tasbih bernilai kebaikan abadi.",
+  "waqfYourStats": "Statistik Nyata Anda:",
+  "waqfAyahRead": "Ayat Dibaca",
+  "waqfKhatmahCompleted": "Khatam Selesai",
+  "waqfTasbihUnit": "Tasbih",
+  "waqfReadAyahBtn": "+ Baca Ayat",
+  "waqfTasbihBtn": "+ Tasbih",
+  "waqfFetchError": "Gagal mengambil data",
+  "waqfConnectionError": "Kesalahan koneksi",
+  "nearbyMosquesDiscovered": "Masjid Ditemukan ({count})",
+  "@nearbyMosquesDiscovered": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyMosquesClosestFirst": "Terdekat dahulu"
 }
