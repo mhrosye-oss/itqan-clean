@@ -1,8 +1,15 @@
 import 'package:adhan/adhan.dart' as adhan;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:itqan/features/prayer/services/prayer_times_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+  });
+
   group('PrayerTimesService', () {
     test('calculates five ordered daily prayers for explicit coordinates',
         () async {

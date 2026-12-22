@@ -10,6 +10,7 @@ import '../ai/screens/ai_chat_screen.dart';
 import '../asma/screens/asma_screen.dart';
 import '../audio/screens/audio_quran_screen.dart';
 import '../calendar/screens/hijri_calendar_screen.dart';
+import '../circles/presentation/circles_intro_screen.dart';
 import '../engagement/presentation/widgets/banner_slider_widget.dart';
 import '../engagement/presentation/widgets/dynamic_popup_widget.dart';
 import '../engagement/presentation/widgets/engagement_widgets.dart';
@@ -116,6 +117,9 @@ class _HomeScreenState extends State<HomeScreen> {
         break;
       case 'duas':
         page = const DuasScreen();
+        break;
+      case 'circles':
+        page = const CirclesIntroScreen();
         break;
       case 'tasbih':
         page = const SmartTasbihScreen();
@@ -368,6 +372,14 @@ class _HomeScreenState extends State<HomeScreen> {
         icon: Icons.graphic_eq_rounded,
         bg: const Color(0xFFCCFBF1),
         iconColor: const Color(0xFF0F766E),
+      ),
+      (
+        title: 'الإذاعة القرآنية',
+        subtitle: 'بث مباشر على مدار الساعة',
+        route: 'radio',
+        icon: Icons.radio_rounded,
+        bg: const Color(0xFFECFDF5),
+        iconColor: const Color(0xFF0A5C36),
       ),
       (
         title: l10n.svcDuasTitle,
@@ -893,13 +905,23 @@ class _HomeScreenState extends State<HomeScreen> {
     return Row(
       children: [
         Expanded(
-          child: _buildSmallHorizontalCard(
-            title: l10n.homeDuaOfDay,
-            subtitle: l10n.homeDuaOfDaySub,
-            icon: Icons.pan_tool_rounded,
-            iconBg: const Color(0xFFF3E8FF),
-            iconColor: const Color(0xFF7E22CE),
-            onTap: () => _open(context, 'duas'),
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              _buildSmallHorizontalCard(
+                title: l10n.drawerCirclesTitle,
+                subtitle: l10n.drawerCirclesSub,
+                icon: Icons.diversity_3_rounded,
+                iconBg: const Color(0xFFFEF3C7),
+                iconColor: const Color(0xFFD97706),
+                onTap: () => _open(context, 'circles'),
+              ),
+              const Positioned(
+                top: -6,
+                left: 8,
+                child: _PulsingNewBadge(),
+              ),
+            ],
           ),
         ),
         const SizedBox(width: 10),
@@ -1124,6 +1146,95 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(width: 8),
           const Icon(Icons.auto_awesome_rounded,
               color: ItqanColors.emerald, size: 18),
+        ],
+      ),
+    );
+  }
+}
+
+class _PulsingNewBadge extends StatefulWidget {
+  const _PulsingNewBadge();
+
+  @override
+  State<_PulsingNewBadge> createState() => _PulsingNewBadgeState();
+}
+
+class _PulsingNewBadgeState extends State<_PulsingNewBadge>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _scaleAnimation;
+  late final Animation<double> _glowAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 950),
+    )..repeat(reverse: true);
+
+    _scaleAnimation = Tween<double>(begin: 0.96, end: 1.08).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+    _glowAnimation = Tween<double>(begin: 0.25, end: 0.65).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        return Transform.scale(
+          scale: _scaleAnimation.value,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+            decoration: BoxDecoration(
+              color: const Color(0xFFEF4444),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: Colors.white, width: 1.2),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFFEF4444)
+                      .withValues(alpha: _glowAnimation.value),
+                  blurRadius: 8 * _scaleAnimation.value,
+                  spreadRadius: 1.2 * _controller.value,
+                ),
+              ],
+            ),
+            child: child,
+          ),
+        );
+      },
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 5,
+            height: 5,
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: 4),
+          const Text(
+            'جديد',
+            style: TextStyle(
+              fontFamily: 'Tajawal',
+              fontSize: 9,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
+              height: 1.2,
+            ),
+          ),
         ],
       ),
     );

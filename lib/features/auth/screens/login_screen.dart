@@ -149,34 +149,71 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 32),
+            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // ── Top Skip Button ───────────────────────────────────────
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton.icon(
+                    onPressed: _busy
+                        ? null
+                        : () => Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute<void>(
+                                builder: (_) => const HomeScreen(),
+                              ),
+                              (_) => false,
+                            ),
+                    style: TextButton.styleFrom(
+                      foregroundColor: ItqanColors.emeraldDark,
+                      backgroundColor: ItqanColors.emerald.withValues(alpha: 0.08),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                    icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                    label: const Text(
+                      'تخطي',
+                      style: TextStyle(
+                        fontFamily: 'Tajawal',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+
                 // ── Logo / Brand ──────────────────────────────────────────
                 Center(
                   child: Column(
                     children: [
                       Container(
-                        width: 88,
-                        height: 88,
+                        width: 96,
+                        height: 96,
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [ItqanColors.emerald, ItqanColors.emeraldDark],
-                          ),
-                          borderRadius: BorderRadius.circular(28),
+                          borderRadius: BorderRadius.circular(24),
                           boxShadow: [
                             BoxShadow(
-                              color: ItqanColors.emerald.withValues(alpha: 0.3),
-                              blurRadius: 24,
-                              offset: const Offset(0, 10),
+                              color: ItqanColors.emerald.withValues(alpha: 0.25),
+                              blurRadius: 20,
+                              offset: const Offset(0, 8),
                             ),
                           ],
                         ),
-                        child: const Icon(Icons.auto_awesome_rounded,
-                            color: ItqanColors.white, size: 44),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(24),
+                          child: Image.asset(
+                            'assets/image/icon.png',
+                            fit: BoxFit.cover,
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 18),
                       Text(
@@ -423,39 +460,64 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
 
+                const SizedBox(height: 14),
+
+                // ── Prominent Guest Login ─────────────────────────────────
+                SizedBox(
+                  height: 54,
+                  child: OutlinedButton.icon(
+                    onPressed: _busy
+                        ? null
+                        : () => Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute<void>(
+                                builder: (_) => const HomeScreen(),
+                              ),
+                              (_) => false,
+                            ),
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: ItqanColors.emerald.withValues(alpha: 0.07),
+                      foregroundColor: ItqanColors.emeraldDark,
+                      side: const BorderSide(
+                        color: ItqanColors.emerald,
+                        width: 1.4,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    icon: const Icon(Icons.person_outline_rounded, size: 22),
+                    label: Text(
+                      context.l10n.loginContinueAsGuest,
+                      style: const TextStyle(
+                        fontFamily: 'Tajawal',
+                        fontSize: 15.5,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ),
+
                 const SizedBox(height: 16),
 
                 // ── Secondary actions ─────────────────────────────────────
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    TextButton(
-                      onPressed: () => Navigator.push(
-                          context,
-                          MaterialPageRoute<void>(
-                              builder: (_) => const RegisterScreen())),
-                      child: Text(
-                          context.l10n.loginCreateAccount,
-                          style: TextStyle(color: ItqanColors.emerald, fontWeight: FontWeight.w600),
-                        ),
+                Center(
+                  child: TextButton(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => const RegisterScreen(),
+                      ),
                     ),
-                    Container(
-                      width: 1,
-                      height: 16,
-                      color: ItqanColors.border,
-                      margin: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Text(
+                      context.l10n.loginCreateAccount,
+                      style: const TextStyle(
+                        color: ItqanColors.emerald,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 15,
+                      ),
                     ),
-                    TextButton(
-                      onPressed: () => Navigator.pushAndRemoveUntil(
-                          context,
-                          MaterialPageRoute<void>(builder: (_) => const HomeScreen()),
-                          (_) => false),
-                      child: Text(
-                          context.l10n.loginContinueAsGuest,
-                          style: TextStyle(color: ItqanColors.inkSoft, fontWeight: FontWeight.w500),
-                        ),
-                    ),
-                  ],
+                  ),
                 ),
               ],
             ),

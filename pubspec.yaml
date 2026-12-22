@@ -53,8 +53,6 @@ dependency_overrides:
   record: 5.0.4
 
 dev_dependencies:
-  flutter:
-    sdk: flutter
   flutter_test:
     sdk: flutter
   integration_test:
@@ -69,6 +67,7 @@ flutter:
   assets:
     - assets/data/
     - assets/audio/
+    - assets/image/
   fonts:
     - family: Tajawal
       fonts:

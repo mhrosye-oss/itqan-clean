@@ -59,7 +59,7 @@ class _InheritanceScreenState extends State<InheritanceScreen> {
       setState(() { _result = result; _error = null; _page = 3; });
     } on InheritanceException catch (e) { setState(() => _error = e.message); }
   }
-  String _currency(int cents) => '${(cents / 100).toStringAsFixed(2)}';
+  String _currency(int cents) => (cents / 100).toStringAsFixed(2);
   Future<void> _share() async {
     final r = _result; if (r == null) return;
     final text = StringBuffer('حاسبة المواريث الشرعية\nصافي التركة: ${_currency(r.netEstateCents)}\n${r.method}\n');

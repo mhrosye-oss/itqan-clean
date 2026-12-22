@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/colors.dart';
 import '../domain/circles_providers.dart';
+import 'circles_intro_screen.dart';
 
 class CreateCircleScreen extends ConsumerStatefulWidget {
   const CreateCircleScreen({super.key});
@@ -52,14 +55,105 @@ class _CreateCircleScreenState extends ConsumerState<CreateCircleScreen> {
 
       if (mounted) {
         ref.read(myCirclesProvider.notifier).addCircle(newCircle);
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('✅ تم إنشاء الدائرة بنجاح'),
-            backgroundColor: ItqanColors.emerald,
-            behavior: SnackBarBehavior.floating,
+        await showDialog<void>(
+          context: context,
+          builder: (dialogContext) => Directionality(
+            textDirection: TextDirection.rtl,
+            child: AlertDialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              title: const Row(
+                children: [
+                  Icon(Icons.check_circle_rounded, color: ItqanColors.emerald),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'تم إنشاء الدائرة بنجاح',
+                      style: TextStyle(
+                        fontFamily: 'Tajawal',
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'يمكن للقائد إدارة الخدمة المتكاملة من رابط الموقع عبر لوحة تحكم متكاملة:',
+                    style: TextStyle(
+                      fontFamily: 'Tajawal',
+                      fontSize: 13.5,
+                      height: 1.55,
+                      color: ItqanColors.inkSoft,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: ItqanColors.cream,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: ItqanColors.border),
+                    ),
+                    child: const SelectableText(
+                      CirclesIntroScreen.leaderDashboardUrl,
+                      textDirection: TextDirection.ltr,
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w600,
+                        color: ItqanColors.emeraldDark,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton.icon(
+                  onPressed: () async {
+                    await Clipboard.setData(
+                      const ClipboardData(
+                        text: CirclesIntroScreen.leaderDashboardUrl,
+                      ),
+                    );
+                    if (dialogContext.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('تم نسخ رابط لوحة تحكم القائد'),
+                          backgroundColor: ItqanColors.emerald,
+                          behavior: SnackBarBehavior.floating,
+                        ),
+                      );
+                    }
+                  },
+                  icon: const Icon(Icons.copy_rounded, size: 17),
+                  label: const Text('نسخ الرابط'),
+                ),
+                TextButton.icon(
+                  onPressed: () async {
+                    final uri = Uri.parse(CirclesIntroScreen.leaderDashboardUrl);
+                    await launchUrl(uri, mode: LaunchMode.externalApplication);
+                  },
+                  icon: const Icon(Icons.open_in_new_rounded, size: 17),
+                  label: const Text('فتح اللوحة'),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: ItqanColors.emerald,
+                  ),
+                  child: const Text('تم'),
+                ),
+              ],
+            ),
           ),
         );
-        Navigator.pop(context, true);
+        if (mounted) Navigator.pop(context, true);
       }
     } on CirclesApiException catch (e) {
       if (mounted) {

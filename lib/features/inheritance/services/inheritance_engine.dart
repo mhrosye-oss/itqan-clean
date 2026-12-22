@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 /// Exact rational arithmetic used by the inheritance engine.
 class Fraction {
   Fraction(int numerator, [int denominator = 1])

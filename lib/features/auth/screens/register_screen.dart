@@ -190,6 +190,39 @@ class _RegisterScreenState extends State<RegisterScreen> {
         centerTitle: true,
         backgroundColor: Colors.transparent,
         elevation: 0,
+        actions: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 12),
+            child: TextButton.icon(
+              onPressed: _busy
+                  ? null
+                  : () => Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const HomeScreen(),
+                        ),
+                        (_) => false,
+                      ),
+              style: TextButton.styleFrom(
+                foregroundColor: const Color(0xFF0A5C36),
+                backgroundColor: const Color(0xFF0A5C36).withValues(alpha: 0.08),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              icon: const Icon(Icons.arrow_forward_rounded, size: 17),
+              label: const Text(
+                'تخطي',
+                style: TextStyle(
+                  fontFamily: 'Tajawal',
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
       body: SafeArea(
         child: ListView(
@@ -341,6 +374,42 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: Color(0xFF2C3E50),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            SizedBox(
+              height: 52,
+              child: OutlinedButton.icon(
+                onPressed: _busy
+                    ? null
+                    : () => Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (_) => const HomeScreen(),
+                          ),
+                          (_) => false,
+                        ),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor:
+                      const Color(0xFF0A5C36).withValues(alpha: 0.07),
+                  foregroundColor: const Color(0xFF0A5C36),
+                  side: const BorderSide(
+                    color: Color(0xFF0A5C36),
+                    width: 1.4,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                icon: const Icon(Icons.person_outline_rounded, size: 22),
+                label: Text(
+                  context.l10n.loginContinueAsGuest,
+                  style: const TextStyle(
+                    fontFamily: 'Tajawal',
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
             ),

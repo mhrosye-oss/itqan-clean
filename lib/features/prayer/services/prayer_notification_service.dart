@@ -1,7 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
+
+import '../../../core/notification/notification_service.dart';
 
 /// Owns only prayer notification channels, leaving other app notifications intact.
 class PrayerNotificationService {
@@ -10,40 +11,108 @@ class PrayerNotificationService {
   static final PrayerNotificationService instance =
       PrayerNotificationService._();
 
-  final FlutterLocalNotificationsPlugin _plugin =
-      FlutterLocalNotificationsPlugin();
+  FlutterLocalNotificationsPlugin get _plugin => NotificationService().plugin;
   bool _initialized = false;
 
+  static const String _reminderChannelId = 'prayer_reminder_v2';
+  static const String _azanShortChannelId = 'prayer_azan_short_v4';
+  static const String _azanFullChannelId = 'prayer_azan_full_v3';
+  static const String _journeyChannelId = 'journey_reminder_v1';
+
   Future<void> initialize() async {
+    await NotificationService().init();
     if (_initialized) return;
 
-    tz_data.initializeTimeZones();
-    final localZone = await FlutterTimezone.getLocalTimezone();
-    tz.setLocalLocation(tz.getLocation(localZone));
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    if (android != null) {
+      await android.createNotificationChannel(const AndroidNotificationChannel(
+        _reminderChannelId,
+        'تذكير الصلاة',
+        description: 'تنبيه قبل دخول وقت الصلاة بخمس عشرة دقيقة',
+        importance: Importance.high,
+        playSound: true,
+        sound: RawResourceAndroidNotificationSound('adhan'),
+        audioAttributesUsage: AudioAttributesUsage.alarm,
+      ));
+      await android.createNotificationChannel(const AndroidNotificationChannel(
+        _azanShortChannelId,
+        'تنبيه الصلاة القصير',
+        description: 'ملف الأذان المحلي عبر نظام الإشعارات',
+        importance: Importance.max,
+        playSound: true,
+        sound: RawResourceAndroidNotificationSound('adhan'),
+        audioAttributesUsage: AudioAttributesUsage.alarm,
+      ));
+      await android.createNotificationChannel(const AndroidNotificationChannel(
+        _azanFullChannelId,
+        'الأذان المحلي',
+        description: 'ملف الأذان المحلي عبر نظام الإشعارات',
+        importance: Importance.max,
+        playSound: true,
+        sound: RawResourceAndroidNotificationSound('adhan'),
+        audioAttributesUsage: AudioAttributesUsage.alarm,
+      ));
+      await android.createNotificationChannel(const AndroidNotificationChannel(
+        _journeyChannelId,
+        'تذكيرات الرحلة',
+        description:
+            'تذكيرات محلية اختيارية للقرآن والأذكار والأدعية والمهام',
+        importance: Importance.defaultImportance,
+        playSound: true,
+      ));
+    }
 
-    const settings = InitializationSettings(
-      android: AndroidInitializationSettings('@drawable/ic_notification'),
-      iOS: DarwinInitializationSettings(
-        requestAlertPermission: false,
-        requestBadgePermission: false,
-        requestSoundPermission: false,
-      ),
-    );
-    await _plugin.initialize(settings);
     _initialized = true;
   }
 
-  /// Requests only the permissions needed for visible and exact prayer alerts.
-  Future<bool> requestPermissions() async {
+  /// Non-prompting check used during background/startup rescheduling.
+  Future<bool> hasNotificationPermission() async {
+    await initialize();
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    if (android != null) {
+      return await android.areNotificationsEnabled() ?? true;
+    }
+    final ios = _plugin.resolvePlatformSpecificImplementation<
+        IOSFlutterLocalNotificationsPlugin>();
+    if (ios != null) {
+      final perms = await ios.checkPermissions();
+      return perms?.isEnabled ?? false;
+    }
+    return false;
+  }
+
+  Future<bool> canScheduleExactAlarms() async {
+    await initialize();
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    if (android == null) return true;
+    return await android.canScheduleExactNotifications() ?? false;
+  }
+
+  /// Requests notification permission (and optionally exact alarm permission),
+  /// allowing graceful fallback to inexact alarms if exact alarms are denied.
+  Future<bool> requestPermissions({bool requestExactAlarms = true}) async {
     await initialize();
 
     final android = _plugin.resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>();
     if (android != null) {
-      final notificationsGranted =
-          await android.requestNotificationsPermission();
-      final exactAlarmsGranted = await android.requestExactAlarmsPermission();
-      return notificationsGranted != false && exactAlarmsGranted != false;
+      final alreadyEnabled = await android.areNotificationsEnabled() ?? false;
+      final notificationsGranted = alreadyEnabled
+          ? true
+          : (await android.requestNotificationsPermission() ?? false);
+      if (!notificationsGranted) return false;
+
+      if (requestExactAlarms && !await canScheduleExactAlarms()) {
+        try {
+          await android.requestExactAlarmsPermission();
+        } catch (e) {
+          debugPrint('Exact alarm permission request failed: $e');
+        }
+      }
+      return true;
     }
 
     final ios = _plugin.resolvePlatformSpecificImplementation<
@@ -90,11 +159,14 @@ class PrayerNotificationService {
     required String payload,
   }) async {
     await initialize();
+    final tzTime = tz.TZDateTime.from(at, tz.local);
+    if (!tzTime.isAfter(tz.TZDateTime.now(tz.local))) return;
+
     final channelId = !playAzan
-        ? 'prayer_reminder_v1'
+        ? _reminderChannelId
         : soundMode == 'full'
-            ? 'prayer_azan_full_v2'
-            : 'prayer_azan_short_v2';
+            ? _azanFullChannelId
+            : _azanShortChannelId;
     final channelName = !playAzan
         ? 'تذكير الصلاة'
         : soundMode == 'full'
@@ -104,50 +176,50 @@ class PrayerNotificationService {
       channelId,
       channelName,
       channelDescription: playAzan
-          ? soundMode == 'full'
-              ? 'ملف الأذان المحلي عبر نظام الإشعارات'
-              : 'صوت تنبيه النظام الافتراضي'
+          ? 'ملف الأذان المحلي عبر نظام الإشعارات'
           : 'تنبيه قبل دخول وقت الصلاة بخمس عشرة دقيقة',
       importance: Importance.max,
       priority: Priority.high,
       icon: '@drawable/ic_notification',
       playSound: true,
-      sound: playAzan && soundMode == 'full'
-          ? const RawResourceAndroidNotificationSound('adhan')
-          : null,
+      sound: const RawResourceAndroidNotificationSound('adhan'),
       audioAttributesUsage: AudioAttributesUsage.alarm,
     );
-    final iosDetails = DarwinNotificationDetails(
+    const iosDetails = DarwinNotificationDetails(
       presentAlert: true,
       presentBadge: false,
-      presentSound: playAzan,
-      sound: playAzan && soundMode == 'full' ? 'adhan.caf' : null,
+      presentSound: true,
+      sound: 'adhan.caf',
     );
+    final details = NotificationDetails(android: androidDetails, iOS: iosDetails);
 
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
-    if (android != null && playAzan) {
-      await android.createNotificationChannel(AndroidNotificationChannel(
-        channelId,
-        channelName,
-        description: soundMode == 'full'
-            ? 'ملف الأذان المحلي عبر نظام الإشعارات'
-            : 'صوت تنبيه النظام الافتراضي',
-        importance: Importance.max,
-        playSound: true,
-        sound: soundMode == 'full'
-            ? const RawResourceAndroidNotificationSound('adhan')
-            : null,
-      ));
+    final useExact = await canScheduleExactAlarms();
+    if (useExact) {
+      try {
+        await _plugin.zonedSchedule(
+          id,
+          playAzan ? 'حان وقت صلاة $prayerName' : 'اقترب وقت صلاة $prayerName',
+          playAzan ? 'حيّ على الصلاة' : 'بقي 15 دقيقة على الصلاة',
+          tzTime,
+          details,
+          androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+          uiLocalNotificationDateInterpretation:
+              UILocalNotificationDateInterpretation.absoluteTime,
+          payload: payload,
+        );
+        return;
+      } catch (e) {
+        debugPrint('Exact prayer alarm failed, falling back to inexact: $e');
+      }
     }
 
     await _plugin.zonedSchedule(
       id,
       playAzan ? 'حان وقت صلاة $prayerName' : 'اقترب وقت صلاة $prayerName',
       playAzan ? 'حيّ على الصلاة' : 'بقي 15 دقيقة على الصلاة',
-      tz.TZDateTime.from(at, tz.local),
-      NotificationDetails(android: androidDetails, iOS: iosDetails),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      tzTime,
+      details,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       uiLocalNotificationDateInterpretation:
           UILocalNotificationDateInterpretation.absoluteTime,
       payload: payload,
@@ -159,6 +231,8 @@ class PrayerNotificationService {
     final android = _plugin.resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>();
     if (android != null) {
+      final alreadyEnabled = await android.areNotificationsEnabled() ?? false;
+      if (alreadyEnabled) return true;
       return await android.requestNotificationsPermission() != false;
     }
     final ios = _plugin.resolvePlatformSpecificImplementation<
@@ -203,7 +277,7 @@ class PrayerNotificationService {
     }
     const details = NotificationDetails(
       android: AndroidNotificationDetails(
-        'journey_reminder_v1',
+        _journeyChannelId,
         'تذكيرات الرحلة',
         channelDescription:
             'تذكيرات محلية اختيارية للقرآن والأذكار والأدعية والمهام',

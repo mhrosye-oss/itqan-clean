@@ -16,6 +16,9 @@ build/
 android/.gradle/
 android/app/build/
 android/local.properties
+android/key.properties
+*.jks
+*.keystore
 
 # iOS
 ios/Flutter/.last_build_id
@@ -29,3 +32,7 @@ ios/.symlinks/
 android/replay_pid*.log
 hs_err_pid*.log
 .manus/
+blobs/
+manifests/
+manifests-v2/
+metadata/

@@ -1,40 +1,133 @@
+import 'dart:async';
+import 'dart:ui' show DartPluginRegistrant;
+
+import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
+
+import '../../features/fazakkir/application/fazakkir_notification_service.dart';
+
+@pragma('vm:entry-point')
+Future<void> itqanBackgroundNotificationResponse(
+  NotificationResponse response,
+) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  DartPluginRegistrant.ensureInitialized();
+  await NotificationService().ensureTimeZoneInitialized();
+  await FazakkirNotificationService.handleNotificationResponse(response);
+}
 
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
   factory NotificationService() => _instance;
   NotificationService._internal();
 
-  final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _plugin =
+      FlutterLocalNotificationsPlugin();
 
-  static const String _prayerChannelId = 'prayer_times_v2';
+  FlutterLocalNotificationsPlugin get plugin => _plugin;
+
+  static const String _prayerChannelId = 'prayer_times_v3';
   static const String _systemChannelId = 'system_events_v2';
 
+  static const Map<String, String> _legacyTimeZoneAliases = {
+    'Asia/Calcutta': 'Asia/Kolkata',
+    'Asia/Katmandu': 'Asia/Kathmandu',
+    'Asia/Rangoon': 'Asia/Yangon',
+    'Asia/Saigon': 'Asia/Ho_Chi_Minh',
+    'Asia/Chungking': 'Asia/Shanghai',
+    'Europe/Kiev': 'Europe/Kyiv',
+    'America/Buenos_Aires': 'America/Argentina/Buenos_Aires',
+    'Africa/Asmera': 'Africa/Asmara',
+  };
+
   bool _initialized = false;
+  bool _timeZoneInitialized = false;
+  Future<void>? _initFuture;
+  final Map<String, void Function(NotificationResponse)> _responseHandlers =
+      {};
 
-  Future<void> init() async {
-    if (_initialized) return;
+  void setNotificationResponseHandler(
+    String key,
+    void Function(NotificationResponse) handler,
+  ) {
+    _responseHandlers[key] = handler;
+  }
 
-    // تهيئة المناطق الزمنية
-    tz_data.initializeTimeZones();
-    try {
-      final String timeZoneName = await FlutterTimezone.getLocalTimezone();
-      tz.setLocalLocation(tz.getLocation(timeZoneName));
-    } catch (_) {
-      // احتياطي في حال تعذر الحصول على المنطقة الزمنية
+  void removeNotificationResponseHandler(String key) {
+    _responseHandlers.remove(key);
+  }
+
+  Future<void> ensureTimeZoneInitialized({bool forceRefresh = false}) async {
+    if (!_timeZoneInitialized) {
+      tz_data.initializeTimeZones();
+      _timeZoneInitialized = true;
+    } else if (!forceRefresh) {
+      return;
     }
+
+    try {
+      final String rawZone = await FlutterTimezone.getLocalTimezone();
+      final String resolvedZone = _legacyTimeZoneAliases[rawZone] ?? rawZone;
+      tz.setLocalLocation(tz.getLocation(resolvedZone));
+    } catch (e) {
+      debugPrint('Failed to resolve local timezone, keeping ${tz.local.name}: $e');
+    }
+  }
+
+  Future<void> init() {
+    if (_initialized) return Future.value();
+    final active = _initFuture;
+    if (active != null) return active;
+
+    final task = _initInternal().catchError((Object error, StackTrace stack) {
+      _initFuture = null;
+      Error.throwWithStackTrace(error, stack);
+    });
+    _initFuture = task;
+    return task;
+  }
+
+  Future<void> _initInternal() async {
+    await ensureTimeZoneInitialized();
 
     const AndroidInitializationSettings initializationSettingsAndroid =
         AndroidInitializationSettings('@drawable/ic_notification');
+    const DarwinInitializationSettings initializationSettingsDarwin =
+        DarwinInitializationSettings(
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
+    );
     const InitializationSettings initializationSettings = InitializationSettings(
       android: initializationSettingsAndroid,
+      iOS: initializationSettingsDarwin,
     );
-    await _plugin.initialize(initializationSettings);
+
+    await _plugin.initialize(
+      initializationSettings,
+      onDidReceiveNotificationResponse: _dispatchNotificationResponse,
+      onDidReceiveBackgroundNotificationResponse:
+          itqanBackgroundNotificationResponse,
+    );
     await _createChannels();
     _initialized = true;
+  }
+
+  void _dispatchNotificationResponse(NotificationResponse response) {
+    for (final handler in _responseHandlers.values.toList()) {
+      try {
+        handler(response);
+      } catch (e) {
+        debugPrint('Notification response handler error: $e');
+      }
+    }
+    final payload = response.payload ?? '';
+    if (payload.startsWith('fazakkir:')) {
+      unawaited(FazakkirNotificationService.handleNotificationResponse(response));
+    }
   }
 
   Future<void> _createChannels() async {
@@ -44,6 +137,8 @@ class NotificationService {
       description: 'إشعارات الأذان وتذكيرات مواقيت الصلوات الخمس',
       importance: Importance.max,
       playSound: true,
+      sound: RawResourceAndroidNotificationSound('adhan'),
+      audioAttributesUsage: AudioAttributesUsage.alarm,
     );
     const AndroidNotificationChannel systemChannel = AndroidNotificationChannel(
       _systemChannelId,
@@ -70,26 +165,45 @@ class NotificationService {
     final tz.TZDateTime tzTime = tz.TZDateTime.from(scheduledDate, tz.local);
     if (tzTime.isBefore(tz.TZDateTime.now(tz.local))) return;
 
-    await _plugin.zonedSchedule(
-      id,
-      title,
-      body,
-      tzTime,
-      const NotificationDetails(
-        android: AndroidNotificationDetails(
-          _prayerChannelId,
-          'مواقيت الصلاة والأذان',
-          channelDescription: 'إشعارات الأذان وتذكيرات مواقيت الصلوات الخمس',
-          importance: Importance.max,
-          priority: Priority.high,
-          icon: '@drawable/ic_notification',
-          playSound: true,
-        ),
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        _prayerChannelId,
+        'مواقيت الصلاة والأذان',
+        channelDescription: 'إشعارات الأذان وتذكيرات مواقيت الصلوات الخمس',
+        importance: Importance.max,
+        priority: Priority.high,
+        icon: '@drawable/ic_notification',
+        playSound: playSound,
+        sound: playSound
+            ? const RawResourceAndroidNotificationSound('adhan')
+            : null,
+        audioAttributesUsage: AudioAttributesUsage.alarm,
       ),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
     );
+
+    try {
+      await _plugin.zonedSchedule(
+        id,
+        title,
+        body,
+        tzTime,
+        details,
+        androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+      );
+    } catch (_) {
+      await _plugin.zonedSchedule(
+        id,
+        title,
+        body,
+        tzTime,
+        details,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+      );
+    }
   }
 
   /// إشعار فوري من نظام (Firebase) أو أي مصدر آخر

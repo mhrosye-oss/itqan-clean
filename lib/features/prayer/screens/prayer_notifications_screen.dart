@@ -144,9 +144,9 @@ class _PrayerNotificationsScreenState extends State<PrayerNotificationsScreen> {
                     OutlinedButton.icon(onPressed: _chooseCoordinates, icon: const Icon(Icons.edit_location_alt_outlined), label: const Text('مدينة / إحداثيات يدوية')),
                   ]),
                   const SizedBox(height: 12),
-                  DropdownButtonFormField<int>(value: _method, decoration: const InputDecoration(labelText: 'طريقة حساب المواقيت'), items: List.generate(PrayerTimesService.methodNames.length, (i) => DropdownMenuItem(value: i, child: Text(PrayerTimesService.methodNames[i]))), onChanged: (value) { if (value != null) setState(() => _method = value); }),
+                  DropdownButtonFormField<int>(initialValue: _method, decoration: const InputDecoration(labelText: 'طريقة حساب المواقيت'), items: List.generate(PrayerTimesService.methodNames.length, (i) => DropdownMenuItem(value: i, child: Text(PrayerTimesService.methodNames[i]))), onChanged: (value) { if (value != null) setState(() => _method = value); }),
                   const SizedBox(height: 12),
-                  DropdownButtonFormField<int>(value: _madhab, decoration: const InputDecoration(labelText: 'طريقة حساب العصر'), items: const [DropdownMenuItem(value: 0, child: Text('الشافعي / المالكي / الحنبلي')), DropdownMenuItem(value: 1, child: Text('الحنفي'))], onChanged: (value) { if (value != null) setState(() => _madhab = value); }),
+                  DropdownButtonFormField<int>(initialValue: _madhab, decoration: const InputDecoration(labelText: 'طريقة حساب العصر'), items: const [DropdownMenuItem(value: 0, child: Text('الشافعي / المالكي / الحنبلي')), DropdownMenuItem(value: 1, child: Text('الحنفي'))], onChanged: (value) { if (value != null) setState(() => _madhab = value); }),
                 ]),
                 const SizedBox(height: 14),
                 _section(colorScheme, 'تنبيهات الصلوات', Icons.notifications_active_outlined, [

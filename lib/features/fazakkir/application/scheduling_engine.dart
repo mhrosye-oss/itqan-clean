@@ -61,9 +61,10 @@ class SchedulingEngine {
 
       switch (rule.frequency) {
         case RecurrenceFrequency.once:
-          isMatch = cursor.year == from.year &&
-              cursor.month == from.month &&
-              cursor.day == from.day;
+          final targetDate = rule.startDate ?? from;
+          isMatch = cursor.year == targetDate.year &&
+              cursor.month == targetDate.month &&
+              cursor.day == targetDate.day;
           break;
 
         case RecurrenceFrequency.daily:
@@ -71,7 +72,6 @@ class SchedulingEngine {
           break;
 
         case RecurrenceFrequency.everyXHours:
-          // سيتم اشتقاق الساعات لاحقاً لكل هدف
           isMatch = true;
           break;
 
@@ -86,8 +86,10 @@ class SchedulingEngine {
           break;
 
         case RecurrenceFrequency.biweekly:
-          final diffWeeks = cursor.difference(from).inDays ~/ 7;
-          isMatch = (diffWeeks % 2 == 0) &&
+          final anchor = rule.startDate ?? reminder.createdAt;
+          final anchorDay = DateTime(anchor.year, anchor.month, anchor.day);
+          final diffWeeks = cursor.difference(anchorDay).inDays ~/ 7;
+          isMatch = (diffWeeks >= 0 && diffWeeks % 2 == 0) &&
               (rule.weekdays.isEmpty || rule.weekdays.contains(cursor.weekday));
           break;
 
@@ -103,17 +105,40 @@ class SchedulingEngine {
       }
 
       if (isMatch) {
-        for (final targetTime in reminder.targetTimes) {
-          final candidate = DateTime(
+        if (rule.frequency == RecurrenceFrequency.everyXHours) {
+          final stepHours = rule.interval.clamp(1, 24);
+          final baseTime = reminder.targetTimes.isNotEmpty
+              ? reminder.targetTimes.first
+              : null;
+          final startHour = baseTime?.hour ?? 8;
+          final startMinute = baseTime?.minute ?? 0;
+          var candidate = DateTime(
             cursor.year,
             cursor.month,
             cursor.day,
-            targetTime.hour,
-            targetTime.minute,
+            startHour,
+            startMinute,
           );
+          final dayEnd = cursor.add(const Duration(days: 1));
+          while (candidate.isBefore(dayEnd)) {
+            if (candidate.isAfter(from) && candidate.isBefore(until)) {
+              occurrences.add(candidate);
+            }
+            candidate = candidate.add(Duration(hours: stepHours));
+          }
+        } else {
+          for (final targetTime in reminder.targetTimes) {
+            final candidate = DateTime(
+              cursor.year,
+              cursor.month,
+              cursor.day,
+              targetTime.hour,
+              targetTime.minute,
+            );
 
-          if (candidate.isAfter(from) && candidate.isBefore(until)) {
-            occurrences.add(candidate);
+            if (candidate.isAfter(from) && candidate.isBefore(until)) {
+              occurrences.add(candidate);
+            }
           }
         }
       }
@@ -133,11 +158,16 @@ class SchedulingEngine {
   /// إعادة بناء المواعيد لجميع التذكيرات النشطة وجدولة الإشعارات الحقيقية
   Future<List<ScheduledOccurrence>> rebuildSchedule({
     Duration window = const Duration(hours: 72),
+    bool cancelExisting = true,
   }) async {
     final now = DateTime.now();
     final reminders = await _repository.getReminders();
     final programs = await _repository.getPrograms();
     final quietHours = await _repository.getQuietHours();
+
+    if (cancelExisting) {
+      await _notificationService.cancelAllFazakkirNotifications();
+    }
 
     // خريطة البرامج المعلقة
     final pausedProgramIds = programs

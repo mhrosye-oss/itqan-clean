@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/colors.dart';
 import '../../../../core/theme/typography.dart';
+import '../../application/fazakkir_notification_service.dart';
 import '../../application/intelligence_engine.dart';
 import '../../application/scheduling_engine.dart';
 import '../../data/fazakkir_repository.dart';
@@ -45,6 +46,7 @@ class _FazakkirDashboardScreenState extends State<FazakkirDashboardScreen> {
   Future<void> _loadDashboardData() async {
     setState(() => _isLoading = true);
     await _repository.ensureInitialized();
+    await FazakkirNotificationService.instance.checkAndRequestPermissions();
 
     final programs = await _repository.getPrograms();
     final reminders = await _repository.getReminders();

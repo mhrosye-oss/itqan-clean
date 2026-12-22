@@ -5,6 +5,7 @@ import '../domain/circles_providers.dart';
 import 'create_circle_screen.dart';
 import 'join_circle_screen.dart';
 import 'circle_dashboard_screen.dart';
+import 'circles_intro_screen.dart';
 import 'owner_dashboard_screen.dart';
 import 'my_tasks_screen.dart';
 import 'widgets/circle_card.dart';
@@ -29,7 +30,7 @@ class _MyCirclesScreenState extends ConsumerState<MyCirclesScreen> {
         backgroundColor: ItqanColors.cream,
         elevation: 0,
         title: const Text(
-          'دوائري',
+          'الرفقة الصالحة',
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -37,9 +38,23 @@ class _MyCirclesScreenState extends ConsumerState<MyCirclesScreen> {
           ),
         ),
         actions: [
+          IconButton(
+            tooltip: 'عن خدمة الدوائر ولوحة القائد',
+            icon: const Icon(Icons.info_outline_rounded,
+                color: ItqanColors.emerald),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) =>
+                      const CirclesIntroScreen(fromCirclesScreen: true),
+                ),
+              );
+            },
+          ),
           // Button to open MyTasksScreen
           IconButton(
-            tooltip: 'مهامي في الدوائر',
+            tooltip: 'مهام الرفيق الصالح',
             icon: const Icon(Icons.assignment_turned_in_outlined,
                 color: ItqanColors.emerald),
             onPressed: () {

@@ -26,7 +26,7 @@ class _MyTasksScreenState extends ConsumerState<MyTasksScreen> {
         backgroundColor: ItqanColors.cream,
         elevation: 0,
         title: const Text(
-          'مهامي في الدوائر',
+          'مهام الرفيق الصالح',
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,

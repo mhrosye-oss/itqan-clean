@@ -82,10 +82,20 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
     _isLoading = true;
     _currentIndex = 0;
 
-    final items = await EngagementService.instance.fetchEngagementItems(
+    var items = await EngagementService.instance.fetchEngagementItems(
       placementKey,
       localeOverride: locale,
     );
+
+    // Some production edges can serve /all while a placement route is stale.
+    // Keep the public placement request first, then recover without requiring
+    // authentication so guests and signed-in users render the same banner.
+    if (items.isEmpty) {
+      final all = await EngagementService.instance.fetchAllEngagementItems(
+        localeOverride: locale,
+      );
+      items = all[placementKey] ?? const <EngagementItem>[];
+    }
 
     if (!mounted ||
         _activePlacementKey != placementKey ||
@@ -201,7 +211,15 @@ class _BannerSliderWidgetState extends State<BannerSliderWidget> {
     required bool isRtl,
     required bool isArabic,
   }) {
-    final imageUrl = item.media.primaryImageUrl;
+    final rawImageUrl = item.media.primaryImageUrl;
+    final imageUrl = rawImageUrl == null || rawImageUrl.trim().isEmpty
+        ? null
+        : Uri.parse(rawImageUrl).replace(
+            queryParameters: {
+              ...Uri.parse(rawImageUrl).queryParameters,
+              'engagement': item.uuid,
+            },
+          ).toString();
     final hasImage = imageUrl != null && imageUrl.isNotEmpty;
     final hasText = item.text.title.isNotEmpty ||
         item.text.subtitle.isNotEmpty ||

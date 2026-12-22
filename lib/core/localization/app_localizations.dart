@@ -12,7 +12,7 @@ class AppLocalizations {
 
   static final Map<String, Map<String, String>> _localizedValues = {
     'ar': {
-      'app_title': 'إتقان',
+      'app_title': 'المصحف المتكامل',
       'home': 'الرئيسية', 'services': 'الخدمات', 'discover_more': 'اكتشف المزيد',
       'quran': 'اقرأ القرآن', 'recitation': 'التلاوة الذكية', 'prayer': 'مواقيت الصلاة',
       'qibla': 'القبلة', 'tasbih': 'المسبحة', 'zakat': 'الزكاة', 'adhkar': 'الأذكار',

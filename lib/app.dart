@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'core/theme/app_theme.dart';
 import 'core/localization/app_localizations.dart';
+import 'core/notification/local_notifications_coordinator.dart';
 import 'core/services/auth_service.dart';
 import 'core/services/fcm_service.dart';
 import 'core/settings/app_settings_provider.dart';
@@ -98,6 +99,7 @@ class _ItqanAppState extends State<ItqanApp> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       _refreshAuthState();
+      LocalNotificationsCoordinator.rescheduleAll(forceRefreshTimezone: true);
     }
   }
 
@@ -314,6 +316,7 @@ class _ItqanAppState extends State<ItqanApp> with WidgetsBindingObserver {
         debugPrint('FCM device registration failed: $error');
       }
     }
+    await LocalNotificationsCoordinator.rescheduleAll();
   }
 
   ThemeData get _lightTheme => AppTheme.light;
@@ -328,7 +331,7 @@ class _ItqanAppState extends State<ItqanApp> with WidgetsBindingObserver {
           settings: _settings,
           child: MaterialApp(
             navigatorKey: _navigatorKey,
-            title: 'إتقان',
+            title: 'المصحف المتكامل',
             debugShowCheckedModeBanner: false,
             themeMode: ThemeMode.light,
             theme: _lightTheme,
@@ -372,37 +375,37 @@ class _SplashScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     // AppLocalizations.tr يستخدم الـ locale المحدد تلقائياً
     final appName = AppLocalizations.tr(context, 'app_title');
-    final displayName = appName == 'app_title' ? 'إتقان' : appName;
+    final displayName = appName == 'app_title' ? 'المصحف المتكامل' : appName;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF1B5E20),
+      backgroundColor: const Color(0xFFF9F6F0),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.menu_book_rounded, size: 72, color: Colors.white),
-            const SizedBox(height: 18),
+            Image.asset(
+              'assets/image/logo.png',
+              width: 190,
+              height: 190,
+              fit: BoxFit.contain,
+            ),
+            const SizedBox(height: 16),
             Text(
               displayName,
               style: const TextStyle(
-                color: Colors.white,
-                fontSize: 32,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 1.2,
+                fontFamily: 'Tajawal',
+                color: Color(0xFF0A5C36),
+                fontSize: 28,
+                fontWeight: FontWeight.w800,
               ),
             ),
-            const SizedBox(height: 8),
-            const Text(
-              'Itqan',
-              style: TextStyle(color: Colors.white54, fontSize: 16),
-            ),
-            const SizedBox(height: 32),
+            const SizedBox(height: 28),
             const SizedBox(
               width: 24,
               height: 24,
               child: CircularProgressIndicator(
-                color: Colors.white,
-                strokeWidth: 2,
+                color: Color(0xFF0A5C36),
+                strokeWidth: 2.2,
               ),
             ),
           ],

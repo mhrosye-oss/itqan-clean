@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appName => 'إتقان';
+  String get appName => 'المصحف المتكامل';
 
   @override
   String get navHome => 'الرئيسية';
@@ -931,13 +931,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get drawerScreenshotSub => 'لقطة كاملة للصفحة 📸';
 
   @override
-  String get drawerCirclesTitle => 'دوائري';
+  String get drawerCirclesTitle => 'الرفقة الصالحة';
 
   @override
   String get drawerCirclesSub => 'حلقات العائلة والأصدقاء';
 
   @override
-  String get drawerTasksTitle => 'مهامي في الدوائر';
+  String get drawerTasksTitle => 'مهام الرفيق الصالح';
 
   @override
   String get drawerTasksSub => '4 من 9 مهام منجزة';

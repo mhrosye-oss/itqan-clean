@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:itqan/features/inheritance/services/inheritance_engine.dart';
 
 void main() {
-  const engine = InheritanceEngine();
+  final engine = InheritanceEngine();
   test('wife, one son and one daughter: 1/8 then residuary 2:1', () {
     final result = engine.calculate(const InheritanceInput(estateCents: 120000,
       deceasedMale: true, wives: 1, sons: 1, daughters: 1));

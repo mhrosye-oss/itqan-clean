@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
+import '../../../core/notification/local_notifications_coordinator.dart';
 import '../../prayer/services/prayer_notification_service.dart';
 
 class JourneyReminderSettingsScreen extends StatefulWidget {
@@ -13,40 +14,15 @@ class JourneyReminderSettingsScreen extends StatefulWidget {
 
 class _JourneyReminderSettingsScreenState
     extends State<JourneyReminderSettingsScreen> {
-  static const _reminders = <_ReminderDefinition>[
-    _ReminderDefinition(
-      key: 'quran',
-      id: 910001,
-      title: 'ورد القرآن',
-      body: 'حان وقت وردك من القرآن الكريم.',
-      defaultTime: '20:00',
-      icon: Icons.menu_book_outlined,
-    ),
-    _ReminderDefinition(
-      key: 'adhkar',
-      id: 910002,
-      title: 'الأذكار',
-      body: 'خصص وقتاً لأذكارك اليومية.',
-      defaultTime: '08:00',
-      icon: Icons.spa_outlined,
-    ),
-    _ReminderDefinition(
-      key: 'dua',
-      id: 910003,
-      title: 'الأدعية',
-      body: 'تذكّر قراءة دعاء اليوم.',
-      defaultTime: '19:00',
-      icon: Icons.volunteer_activism_outlined,
-    ),
-    _ReminderDefinition(
-      key: 'tasks',
-      id: 910004,
-      title: 'مهام الرحلة',
-      body: 'تحقق من مهام رحلتك غير المكتملة.',
-      defaultTime: '18:00',
-      icon: Icons.checklist_rounded,
-    ),
-  ];
+  static const _icons = <String, IconData>{
+    'quran': Icons.menu_book_outlined,
+    'adhkar': Icons.spa_outlined,
+    'dua': Icons.volunteer_activism_outlined,
+    'tasks': Icons.checklist_rounded,
+  };
+
+  static List<JourneyReminderDefinition> get _reminders =>
+      LocalNotificationsCoordinator.journeyReminders;
 
   final Map<String, bool> _enabled = {};
   final Map<String, String> _times = {};
@@ -64,7 +40,7 @@ class _JourneyReminderSettingsScreenState
     final saved = raw is Map ? Map<String, dynamic>.from(raw) : const {};
     for (final reminder in _reminders) {
       _enabled[reminder.key] = saved['${reminder.key}_enabled'] == true;
-      _times[reminder.key] = _validTime(
+      _times[reminder.key] = LocalNotificationsCoordinator.validJourneyTime(
         saved['${reminder.key}_time']?.toString(),
         reminder.defaultTime,
       );
@@ -78,20 +54,6 @@ class _JourneyReminderSettingsScreenState
         // Keep the saved choice; the user can revisit the setting to retry.
       }
     }
-  }
-
-  String _validTime(String? value, String fallback) {
-    if (value == null || !RegExp(r'^\d{2}:\d{2}$').hasMatch(value)) {
-      return fallback;
-    }
-    final parts = value.split(':').map(int.tryParse).toList();
-    if (parts[0] == null ||
-        parts[1] == null ||
-        parts[0]! > 23 ||
-        parts[1]! > 59) {
-      return fallback;
-    }
-    return value;
   }
 
   TimeOfDay _timeOf(String key) {
@@ -108,7 +70,7 @@ class _JourneyReminderSettingsScreenState
     });
   }
 
-  Future<void> _schedule(_ReminderDefinition reminder) async {
+  Future<void> _schedule(JourneyReminderDefinition reminder) async {
     final time = _timeOf(reminder.key);
     await PrayerNotificationService.instance.scheduleJourneyReminder(
       id: reminder.id,
@@ -119,7 +81,7 @@ class _JourneyReminderSettingsScreenState
     );
   }
 
-  Future<void> _toggle(_ReminderDefinition reminder, bool enabled) async {
+  Future<void> _toggle(JourneyReminderDefinition reminder, bool enabled) async {
     if (_busy.contains(reminder.key)) return;
     setState(() => _busy.add(reminder.key));
     try {
@@ -155,7 +117,7 @@ class _JourneyReminderSettingsScreenState
     }
   }
 
-  Future<void> _chooseTime(_ReminderDefinition reminder) async {
+  Future<void> _chooseTime(JourneyReminderDefinition reminder) async {
     final selected = await showTimePicker(
       context: context,
       initialTime: _timeOf(reminder.key),
@@ -193,7 +155,7 @@ class _JourneyReminderSettingsScreenState
                 for (final reminder in _reminders)
                   Card(
                     child: ListTile(
-                      leading: Icon(reminder.icon),
+                      leading: Icon(_icons[reminder.key] ?? Icons.notifications_outlined),
                       title: Text(reminder.title),
                       subtitle: Text(
                           'الوقت: ${_times[reminder.key] ?? reminder.defaultTime}'),
@@ -216,22 +178,4 @@ class _JourneyReminderSettingsScreenState
             ),
     );
   }
-}
-
-class _ReminderDefinition {
-  const _ReminderDefinition({
-    required this.key,
-    required this.id,
-    required this.title,
-    required this.body,
-    required this.defaultTime,
-    required this.icon,
-  });
-
-  final String key;
-  final int id;
-  final String title;
-  final String body;
-  final String defaultTime;
-  final IconData icon;
 }

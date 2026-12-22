@@ -117,7 +117,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In ar, this message translates to:
-  /// **'إتقان'**
+  /// **'المصحف المتكامل'**
   String get appName;
 
   /// No description provided for @navHome.
@@ -1893,7 +1893,7 @@ abstract class AppLocalizations {
   /// No description provided for @drawerCirclesTitle.
   ///
   /// In ar, this message translates to:
-  /// **'دوائري'**
+  /// **'الرفقة الصالحة'**
   String get drawerCirclesTitle;
 
   /// No description provided for @drawerCirclesSub.
@@ -1905,7 +1905,7 @@ abstract class AppLocalizations {
   /// No description provided for @drawerTasksTitle.
   ///
   /// In ar, this message translates to:
-  /// **'مهامي في الدوائر'**
+  /// **'مهام الرفيق الصالح'**
   String get drawerTasksTitle;
 
   /// No description provided for @drawerTasksSub.

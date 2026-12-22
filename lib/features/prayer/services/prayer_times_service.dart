@@ -78,7 +78,7 @@ class PrayerTimesService {
       (await SharedPreferences.getInstance()).getBool('$_enabledKey$index') ?? true;
 
   static Future<String> soundMode() async =>
-      (await SharedPreferences.getInstance()).getString(_soundModeKey) ?? 'short';
+      (await SharedPreferences.getInstance()).getString(_soundModeKey) ?? 'full';
 
   static Future<void> saveCalculationSettings({required int method, required int madhab}) async {
     final preferences = await SharedPreferences.getInstance();
@@ -130,15 +130,26 @@ class PrayerTimesService {
     return null;
   }
 
-  static Future<void> scheduleUpcomingNotifications({int days = scheduleDays}) async {
+  static Future<void> scheduleUpcomingNotifications({
+    int days = scheduleDays,
+    bool interactive = true,
+  }) async {
     if (days < 1 || days > scheduleDays) throw ArgumentError.value(days, 'days');
     final saved = await savedCoordinates();
-    if (saved.$1 == null || saved.$2 == null) await useCurrentLocation();
+    if (saved.$1 == null || saved.$2 == null) {
+      if (!interactive) return;
+      await useCurrentLocation();
+    }
     final position = await savedCoordinates();
+    if (position.$1 == null || position.$2 == null) return;
     final coordinates = adhan.Coordinates(position.$1!, position.$2!, validate: true);
     final parameters = await _parameters(await _getDeviceTimeZone());
-    if (!await _notifications.requestPermissions()) {
-      throw StateError('اسمح بالإشعارات والتنبيهات الدقيقة من إعدادات الجهاز لتفعيل الجدولة.');
+    if (interactive) {
+      if (!await _notifications.requestPermissions()) {
+        throw StateError('اسمح بالإشعارات من إعدادات الجهاز لتفعيل الجدولة.');
+      }
+    } else {
+      if (!await _notifications.hasNotificationPermission()) return;
     }
     await _notifications.cancelPrayerNotifications();
     final preferences = await SharedPreferences.getInstance();
@@ -150,8 +161,18 @@ class PrayerTimesService {
         if (!(preferences.getBool('$_enabledKey$index') ?? true)) continue;
         final prayer = prayers[index];
         final id = _notificationId(day, index);
+        final reminderAt = prayer.time.subtract(const Duration(minutes: 15));
+        if (reminderAt.isAfter(now)) {
+          await _notifications.schedulePrayer(
+            id: id,
+            prayerName: prayer.labelAr,
+            at: reminderAt,
+            playAzan: false,
+            payload: 'prayer:${day.toIso8601String()}:$index:reminder',
+          );
+        }
         if (prayer.time.isAfter(now)) {
-          final soundMode = preferences.getString(_soundModeKey) ?? 'short';
+          final soundMode = preferences.getString(_soundModeKey) ?? 'full';
           await _notifications.schedulePrayer(
             id: id + 1,
             prayerName: prayer.labelAr,
@@ -211,7 +232,16 @@ class PrayerTimesService {
       method = adhan.CalculationMethod.muslim_world_league;
     }
     final parameters = method.getParameters();
-    parameters.madhab = (prefs.getInt(_madhabKey) ?? 0) == 1 ? adhan.Madhab.hanafi : adhan.Madhab.shafi;
+    final savedMadhab = prefs.getInt(_madhabKey);
+    if (savedMadhab != null) {
+      parameters.madhab =
+          savedMadhab == 1 ? adhan.Madhab.hanafi : adhan.Madhab.shafi;
+    } else if (method == adhan.CalculationMethod.karachi ||
+        method == adhan.CalculationMethod.turkey) {
+      parameters.madhab = adhan.Madhab.hanafi;
+    } else {
+      parameters.madhab = adhan.Madhab.shafi;
+    }
     return parameters;
   }
 

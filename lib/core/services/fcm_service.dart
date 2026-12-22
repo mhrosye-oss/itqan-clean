@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:http/http.dart' as http;
 
+import '../notification/notification_service.dart';
 import 'auth_service.dart';
 
 const String _notificationChannelId = 'itqan_messages_v1';
@@ -134,17 +135,12 @@ class FcmService {
 
   static Future<void> _initializeLocalNotifications() async {
     if (_localNotificationsInitialized) return;
-    await _localNotifications.initialize(
-      const InitializationSettings(
-        android: AndroidInitializationSettings('@drawable/ic_notification'),
-        iOS: DarwinInitializationSettings(
-          requestAlertPermission: false,
-          requestBadgePermission: false,
-          requestSoundPermission: false,
-        ),
-      ),
-      onDidReceiveNotificationResponse: _handleLocalNotificationTap,
+    final notificationService = NotificationService();
+    notificationService.setNotificationResponseHandler(
+      'fcm',
+      _handleLocalNotificationTap,
     );
+    await notificationService.init();
     final android = _localNotifications.resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin>();
     await android?.createNotificationChannel(

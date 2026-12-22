@@ -27,10 +27,12 @@ class _ReliabilityCheckScreenState extends State<ReliabilityCheckScreen> {
     _checkStatus();
   }
 
-  Future<void> _checkStatus() async {
+  Future<void> _checkStatus({bool requestExactAlarm = false}) async {
     setState(() => _isLoading = true);
     final notifService = FazakkirNotificationService.instance;
-    final perms = await notifService.checkAndRequestPermissions();
+    final perms = await notifService.checkAndRequestPermissions(
+      requestExactAlarm: requestExactAlarm,
+    );
     final repo = FazakkirRepository.instance;
     final lastRebuild = await repo.getLastRebuildTime();
     final reminders = await repo.getReminders();
@@ -149,10 +151,18 @@ class _ReliabilityCheckScreenState extends State<ReliabilityCheckScreen> {
                   const SizedBox(height: 10),
 
                   // فحص التنبيه الدقيق EXACT_ALARM
-                  _buildStatusTile(
-                    title: 'صلاحية التنبيه الدقيق (Exact Alarm)',
-                    subtitle: 'إطلاق الإشعار بالدقيقة المحددة تماماً',
-                    isOk: _exactAlarmGranted,
+                  InkWell(
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: _exactAlarmGranted
+                        ? null
+                        : () => _checkStatus(requestExactAlarm: true),
+                    child: _buildStatusTile(
+                      title: 'صلاحية التنبيه الدقيق (Exact Alarm)',
+                      subtitle: _exactAlarmGranted
+                          ? 'إطلاق الإشعار بالدقيقة المحددة تماماً'
+                          : 'اضغط هنا لطلب صلاحية التنبيه الدقيق من إعدادات النظام',
+                      isOk: _exactAlarmGranted,
+                    ),
                   ),
 
                   const SizedBox(height: 10),

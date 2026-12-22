@@ -25,6 +25,8 @@ class EngagementService {
   }) async {
     final headers = <String, String>{
       'Accept': 'application/json',
+      'Cache-Control': 'no-cache',
+      'Pragma': 'no-cache',
     };
     if (localeOverride != null && localeOverride.trim().isNotEmpty) {
       headers['Accept-Language'] = localeOverride.trim();

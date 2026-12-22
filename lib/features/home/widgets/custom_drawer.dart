@@ -9,8 +9,8 @@ import 'package:itqan/core/theme/colors.dart';
 import 'package:itqan/features/about/screens/about_screen.dart';
 import 'package:itqan/features/ai/screens/ai_chat_screen.dart';
 import 'package:itqan/features/auth/screens/login_screen.dart';
+import 'package:itqan/features/circles/presentation/circles_intro_screen.dart';
 import 'package:itqan/features/circles/presentation/invitations_screen.dart';
-import 'package:itqan/features/circles/presentation/my_circles_screen.dart';
 import 'package:itqan/features/circles/presentation/my_tasks_screen.dart';
 import 'package:itqan/features/circles/presentation/owner_dashboard_screen.dart';
 import 'package:itqan/features/contributors/screens/hall_of_fame_screen.dart';
@@ -22,7 +22,7 @@ import 'package:itqan/features/itqan_journey/social_share/presentation/share_car
 import 'package:itqan/features/itqan_journey/world/presentation/itqan_world_screen.dart';
 import 'package:itqan/features/kids/screens/kids_mode_screen.dart';
 import 'package:itqan/features/nearby_mosques/presentation/nearby_mosques_screen.dart';
-import 'package:itqan/features/notifications/screens/system_notifications_screen.dart';
+// import 'package:itqan/features/notifications/screens/system_notifications_screen.dart';
 import 'package:itqan/features/prayer/screens/prayer_notifications_screen.dart';
 import 'package:itqan/features/settings/settings_screen.dart';
 import 'package:itqan/features/settings/settings_service.dart';
@@ -285,10 +285,10 @@ class _CustomDrawerState extends ConsumerState<CustomDrawer> {
                   icon: Icons.diversity_3_rounded,
                   iconBg: const Color(0xFFFEF3C7),
                   iconColor: const Color(0xFFD97706),
-                  onTap: () => _open(const MyCirclesScreen()),
+                  onTap: () => _open(const CirclesIntroScreen()),
                 ),
                 _buildDrawerCard(
-                  title: 'لوحة الدوائر',
+                  title: 'لوحة قائد الرفقة',
                   subtitle: 'إدارة الدوائر التي تقودها',
                   icon: Icons.admin_panel_settings_rounded,
                   iconBg: const Color(0xFFFFE8E8),
@@ -335,14 +335,14 @@ class _CustomDrawerState extends ConsumerState<CustomDrawer> {
                   iconColor: const Color(0xFFCA8A04),
                   onTap: () => _open(const PrayerNotificationsScreen()),
                 ),
-                _buildDrawerCard(
-                  title: l10n.drawerSysNotifTitle,
-                  subtitle: l10n.drawerSysNotifSub,
-                  icon: Icons.campaign_rounded,
-                  iconBg: const Color(0xFFEEF2FF),
-                  iconColor: const Color(0xFF4F46E5),
-                  onTap: () => _open(const SystemNotificationsScreen()),
-                ),
+                // _buildDrawerCard(
+                //   title: l10n.drawerSysNotifTitle,
+                //   subtitle: l10n.drawerSysNotifSub,
+                //   icon: Icons.campaign_rounded,
+                //   iconBg: const Color(0xFFEEF2FF),
+                //   iconColor: const Color(0xFF4F46E5),
+                //   onTap: () => _open(const SystemNotificationsScreen()),
+                // ),
                 _buildDrawerCard(
                   title: l10n.drawerItqanWorldTitle,
                   subtitle: l10n.drawerItqanWorldSub,
